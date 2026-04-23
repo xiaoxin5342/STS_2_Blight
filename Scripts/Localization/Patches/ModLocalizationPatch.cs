@@ -13,6 +13,9 @@ namespace BlightMod.Localization.Patches
         [HarmonyPostfix]
         public static void Postfix(LocManager __instance, string language)
         {
+            Log.Info($"[Blight][Loc]  lang={language} SetLanguage called, merging mod localization");
+            BlightLocalization.ClearExternalCache();
+            MergeTable(__instance, "events", BlightLocalization.GetCards(language));
             MergeTable(__instance, "relics", BlightLocalization.GetRelics(language));
             MergeTable(__instance, "enchantments", BlightLocalization.GetEnchantments(language));
             MergeTable(__instance, "modifiers", BlightLocalization.GetModifiers(language));
@@ -22,6 +25,7 @@ namespace BlightMod.Localization.Patches
 
         private static void MergeTable(LocManager locManager, string tableName, IReadOnlyDictionary<string, string> entries)
         {
+            Log.Info($"[Blight][Loc] Merging table={tableName} entries={entries.Count}");
             if (entries.Count == 0)
             {
                 return;

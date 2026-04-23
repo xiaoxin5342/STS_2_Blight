@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
@@ -10,6 +11,10 @@ namespace BlightMod.Enchantments.Patches
     [HarmonyPatch(typeof(EnchantmentModel), "get_Icon")]
     public static class BlightEnchantmentIconPatch
     {
+        private delegate void IconResolver(ref CompressedTexture2D result);
+
+        private static readonly Dictionary<string, IconResolver> ExactRules = BuildExactRules();
+
         [HarmonyPrefix]
         public static bool Prefix(EnchantmentModel __instance, ref CompressedTexture2D __result)
         {
@@ -19,325 +24,14 @@ namespace BlightMod.Enchantments.Patches
                 return true;
             }
 
-            if (id.Entry.StartsWith("BLIGHT_SWORD_DANCE", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<DoubleDamagePower>(out CompressedTexture2D? doubleDamageIcon))
-                {
-                    __result = doubleDamageIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
+            string entry = id.Entry;
 
+            if (ExactRules.TryGetValue(entry, out IconResolver? resolver))
+            {
+                resolver(ref __result);
                 return false;
             }
-
-            if (id.Entry.Equals("BLIGHT_COMPOSITE_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<GenesisPower>(out CompressedTexture2D? genesisIcon))
-                {
-                    __result = genesisIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-
-            if (id.Entry.Equals("BLIGHT_DOOM1_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_DOOM6_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_DOOM10_ENCHANTMENT", StringComparison.Ordinal)
-               )
-            {
-                if (TryLoadPowerIcon<DoomPower>(out CompressedTexture2D? doomIcon))
-                {
-                    __result = doomIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_PAIN1_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_PAIN2_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_PAIN3_ENCHANTMENT", StringComparison.Ordinal)
-               )
-            {
-                if (TryLoadPowerIcon<FeralPower>(out CompressedTexture2D? feralIcon))
-                {
-                    __result = feralIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_DOUBLE_PLAY_ENCHANTMENT", StringComparison.Ordinal))
-            {
-               
-                __result = ModelDb.Enchantment<Spiral>().Icon;
-                
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_DAZED1_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_DAZED2_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<KnockdownPower>(out CompressedTexture2D? knockdownIcon))
-                {
-                    __result = knockdownIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_BLOCK2_ENCHANTMENT", StringComparison.Ordinal) || id.Entry.Equals("BLIGHT_BLOCK4_ENCHANTMENT", StringComparison.Ordinal) || id.Entry.Equals("BLIGHT_BLOCK6_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Nimble>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_CORRUPTED_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Corrupted>().Icon;
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_DUPLICATION_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<DuplicationPower>(out CompressedTexture2D? duplicationIcon))
-                {
-                    __result = duplicationIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_TEMPORARY_STRENGTH2_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_TEMPORARY_STRENGTH4_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<StrengthPower>(out CompressedTexture2D? strengthIcon))
-                {
-                    __result = strengthIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_WOUND1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<VulnerablePower>(out CompressedTexture2D? vulnerableIcon))
-                {
-                    __result = vulnerableIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_BROKEN_BLADE1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<WeakPower>(out CompressedTexture2D? weakIcon))
-                {
-                    __result = weakIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_RAVAGE1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<FrailPower>(out CompressedTexture2D? frailIcon))
-                {
-                    __result = frailIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_WEAK_SELF1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<WeakPower>(out CompressedTexture2D? weakIcon))
-                {
-                    __result = weakIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_VULNERABLE_SELF1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<VulnerablePower>(out CompressedTexture2D? vulnerableIcon))
-                {
-                    __result = vulnerableIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_FRAIL_SELF1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<FrailPower>(out CompressedTexture2D? frailIcon))
-                {
-                    __result = frailIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_ADROIT2_ENCHANTMENT", StringComparison.Ordinal)|| id.Entry.Equals("BLIGHT_ADROIT4_ENCHANTMENT", StringComparison.Ordinal) || id.Entry.Equals("BLIGHT_ADROIT1_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Adroit>().Icon;
-
-                return false;
-            }
-            if (id.Entry.Equals("BLIGHT_ENVENOM2_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_ENVENOM3_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_ENVENOM4_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                if (TryLoadPowerIcon<EnvenomPower>(out CompressedTexture2D? envenomIcon))
-                {
-                    __result = envenomIcon!;
-                }
-                else
-                {
-                    __result = ModelDb.Enchantment<Sharp>().Icon;
-                }
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_FAVORED_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Favored>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_GOOPY_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Goopy>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_GLAM_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Glam>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_IMBUED_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Imbued>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_INSTINCT_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Instinct>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_MOMENTUM1_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_MOMENTUM2_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Momentum>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_PERFECT_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<PerfectFit>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_ROYALLY_APPROVED_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<RoyallyApproved>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_SLITHER_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Slither>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_SLUMBERING_ESSENCE_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<SlumberingEssence>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_STEADY_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Steady>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_TEZCATARAS_EMBER_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<TezcatarasEmber>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_SWIFT1_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_SWIFT2_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Swift>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_VIGOROUS3_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_VIGOROUS6_ENCHANTMENT", StringComparison.Ordinal)
-                || id.Entry.Equals("BLIGHT_VIGOROUS9_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Vigorous>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_SOWN_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<Sown>().Icon;
-
-                return false;
-            }
-            if(id.Entry.Equals("BLIGHT_SOULS_POWER_ENCHANTMENT", StringComparison.Ordinal))
-            {
-                __result = ModelDb.Enchantment<SoulsPower>().Icon;
-
-                return false;
-            }
+           
             // If a custom icon exists at images/enchantments/<entry_lowercase>.png, let vanilla logic load it.
             if (ResourceLoader.Exists(__instance.IntendedIconPath))
             {
@@ -346,6 +40,86 @@ namespace BlightMod.Enchantments.Patches
 
             __result = ModelDb.Enchantment<Sharp>().Icon;
             return false;
+        }
+
+        private static Dictionary<string, IconResolver> BuildExactRules()
+        {
+            Dictionary<string, IconResolver> map = new Dictionary<string, IconResolver>(StringComparer.Ordinal);
+
+            AddPowerRule<GenesisPower>(map, "BLIGHT_COMPOSITE_ENCHANTMENT");
+            AddPowerRule<DoomPower>(map, "BLIGHT_DOOM_ENCHANTMENT");
+            AddPowerRule<FeralPower>(map, "BLIGHT_PAIN_ENCHANTMENT");
+            AddPowerRule<KnockdownPower>(map, "BLIGHT_DAZED_ENCHANTMENT");
+            AddPowerRule<DuplicationPower>(map, "BLIGHT_DUPLICATION_ENCHANTMENT");
+            AddPowerRule<StrengthPower>(map, "BLIGHT_TEMPORARY_STRENGTH_ENCHANTMENT");
+            AddPowerRule<VulnerablePower>(map, "BLIGHT_WOUND_ENCHANTMENT", "BLIGHT_VULNERABLE_SELF_ENCHANTMENT");
+            AddPowerRule<WeakPower>(map, "BLIGHT_BROKEN_BLADE_ENCHANTMENT", "BLIGHT_WEAK_SELF_ENCHANTMENT");
+            AddPowerRule<FrailPower>(map, "BLIGHT_RAVAGE_ENCHANTMENT", "BLIGHT_FRAIL_SELF_ENCHANTMENT");
+            AddPowerRule<InfernoPower>(map, "BLIGHT_EXPLOSION_ENCHANTMENT");
+            AddPowerRule<EnvenomPower>(map, "BLIGHT_ENVENOM_ENCHANTMENT");
+            AddPowerRule<DoubleDamagePower>(map, "BLIGHT_SWORD_DANCE_ENCHANTMENT");
+            AddPowerRule<LightningRodPower>(map, "BLIGHT_CURRENT_ENCHANTMENT");
+            
+            
+            AddEnchantmentRule<Spiral>(map, "BLIGHT_DOUBLE_PLAY_ENCHANTMENT");
+            AddEnchantmentRule<Nimble>(map, "BLIGHT_BLOCK_ENCHANTMENT");
+            AddEnchantmentRule<Sharp>(map, "BLIGHT_SHARP_ENCHANTMENT");
+            AddEnchantmentRule<Corrupted>(map, "BLIGHT_CORRUPTED_ENCHANTMENT");
+            AddEnchantmentRule<Adroit>(map, "BLIGHT_ADROIT_ENCHANTMENT");
+            AddEnchantmentRule<Sharp>(map, "BLIGHT_FAVORED_ENCHANTMENT");//Favored
+            AddEnchantmentRule<Goopy>(map, "BLIGHT_GOOPY_ENCHANTMENT");
+            AddEnchantmentRule<Glam>(map, "BLIGHT_GLAM_ENCHANTMENT");
+            AddEnchantmentRule<Imbued>(map, "BLIGHT_IMBUED_ENCHANTMENT");
+            AddEnchantmentRule<Instinct>(map, "BLIGHT_INSTINCT_ENCHANTMENT");
+            AddEnchantmentRule<Momentum>(map, "BLIGHT_MOMENTUM_ENCHANTMENT");
+            AddEnchantmentRule<PerfectFit>(map, "BLIGHT_PERFECT_ENCHANTMENT");
+            AddEnchantmentRule<RoyallyApproved>(map, "BLIGHT_ROYALLY_APPROVED_ENCHANTMENT");
+            AddEnchantmentRule<Slither>(map, "BLIGHT_SLITHER_ENCHANTMENT");
+            AddEnchantmentRule<SlumberingEssence>(map, "BLIGHT_SLUMBERING_ESSENCE_ENCHANTMENT");
+            AddEnchantmentRule<Steady>(map, "BLIGHT_STEADY_ENCHANTMENT");
+            AddEnchantmentRule<TezcatarasEmber>(map, "BLIGHT_TEZCATARAS_EMBER_ENCHANTMENT");
+            AddEnchantmentRule<Swift>(map, "BLIGHT_SWIFT_ENCHANTMENT");
+            AddEnchantmentRule<Vigorous>(map, "BLIGHT_VIGOROUS_ENCHANTMENT");
+            AddEnchantmentRule<Sown>(map, "BLIGHT_SOWN_ENCHANTMENT");
+            AddEnchantmentRule<SoulsPower>(map, "BLIGHT_SOULS_POWER_ENCHANTMENT");
+
+            return map;
+        }
+
+        private static void AddPowerRule<TPower>(Dictionary<string, IconResolver> map, params string[] entries)
+            where TPower : PowerModel
+        {
+            for (int i = 0; i < entries.Length; i++)
+            {
+                map[entries[i]] = ResolvePowerIcon<TPower>;
+            }
+        }
+
+        private static void AddEnchantmentRule<TEnchantment>(Dictionary<string, IconResolver> map, params string[] entries)
+            where TEnchantment : EnchantmentModel
+        {
+            for (int i = 0; i < entries.Length; i++)
+            {
+                map[entries[i]] = ResolveEnchantmentIcon<TEnchantment>;
+            }
+        }
+
+        private static void ResolvePowerIcon<TPower>(ref CompressedTexture2D result)
+            where TPower : PowerModel
+        {
+            if (TryLoadPowerIcon<TPower>(out CompressedTexture2D? icon))
+            {
+                result = icon!;
+                return;
+            }
+
+            result = ModelDb.Enchantment<Sharp>().Icon;
+        }
+
+        private static void ResolveEnchantmentIcon<TEnchantment>(ref CompressedTexture2D result)
+            where TEnchantment : EnchantmentModel
+        {
+            result = ModelDb.Enchantment<TEnchantment>().Icon;
         }
 
         private static bool TryLoadPowerIcon<TPower>(out CompressedTexture2D? icon) where TPower : PowerModel

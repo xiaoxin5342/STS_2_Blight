@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using System.Threading.Tasks;
 using BlightMod.Core;
@@ -140,9 +141,8 @@ namespace BlightMod.Patches
                 bool isBlight = TryGetBlightTagModifier(save, out SerializableModifier? blightTag);
                 if (!isBlight)
                 {
-                    // Fallback: older saves or parsing issues may miss the explicit run tag.
-                    // If the selected continue slot is the blight slot, treat this as a blight run.
-                    isBlight = BlightRunSaveSlotManager.LastContinueSlot == BlightRunSlot.Blight || HasAnyBlightModifier(save);
+                    // Fallback for older saves that may not contain explicit BLIGHT_RUN_TAG.
+                    isBlight = HasAnyBlightModifier(save);
                 }
 
                 int blightAscension = isBlight
@@ -193,19 +193,128 @@ namespace BlightMod.Patches
                 return false;
             }
 
-            return save.Modifiers.Any(m =>
-                m?.Id?.Entry != null &&
-                m.Id.Entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase));
+            try
+            {
+                if (save.Modifiers is IList modifierList)
+                {
+                    for (int i = 0; i < modifierList.Count; i++)
+                    {
+                        if (modifierList[i] is SerializableModifier modifier && IsBlightModifier(modifier))
+                        {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                foreach (SerializableModifier? modifier in save.Modifiers)
+                {
+                    if (modifier != null && IsBlightModifier(modifier))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+            catch (Exception)
+            {
+                return TryFindBlightModifierWithReflection(save, out _);
+            }
         }
 
         public static bool TryGetBlightTagModifier(SerializableRun save, out SerializableModifier? tag)
         {
-            tag = save.Modifiers?.FirstOrDefault(m =>
-                m?.Id != null &&
-            m.Id.Entry != null &&
-            m.Id.Entry.IndexOf(BlightTagEntry, StringComparison.OrdinalIgnoreCase) >= 0);
+            tag = null;
+            if (save.Modifiers == null)
+            {
+                return false;
+            }
 
-            return tag != null;
+            try
+            {
+                if (save.Modifiers is IList modifierList)
+                {
+                    for (int i = 0; i < modifierList.Count; i++)
+                    {
+                        if (modifierList[i] is SerializableModifier modifier && IsBlightTagModifier(modifier))
+                        {
+                            tag = modifier;
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                foreach (SerializableModifier? modifier in save.Modifiers)
+                {
+                    if (modifier != null && IsBlightTagModifier(modifier))
+                    {
+                        tag = modifier;
+                        return true;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                return TryFindBlightModifierWithReflection(save, out tag, requireTag: true);
+            }
+
+            return false;
+        }
+
+        private static bool IsBlightModifier(SerializableModifier modifier)
+        {
+            return modifier.Id?.Entry != null
+                && modifier.Id.Entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsBlightTagModifier(SerializableModifier modifier)
+        {
+            return modifier.Id?.Entry != null
+                && modifier.Id.Entry.IndexOf(BlightTagEntry, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static bool TryFindBlightModifierWithReflection(SerializableRun save, out SerializableModifier? found, bool requireTag = false)
+        {
+            found = null;
+            object? modifiersObj = save.Modifiers;
+            if (modifiersObj == null)
+            {
+                return false;
+            }
+
+            Type modifiersType = modifiersObj.GetType();
+            var countProperty = modifiersType.GetProperty("Count");
+            var indexer = modifiersType.GetProperty("Item", new[] { typeof(int) });
+            if (countProperty == null || indexer == null)
+            {
+                return false;
+            }
+
+            if (countProperty.GetValue(modifiersObj) is not int count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                if (indexer.GetValue(modifiersObj, new object[] { i }) is not SerializableModifier modifier)
+                {
+                    continue;
+                }
+
+                bool matched = requireTag ? IsBlightTagModifier(modifier) : IsBlightModifier(modifier);
+                if (matched)
+                {
+                    found = modifier;
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static int ReadBlightAscensionFromTag(SerializableModifier? tag, int fallback)

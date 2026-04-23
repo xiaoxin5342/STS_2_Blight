@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using BlightMod.Core;
 using BlightMod.Modifiers;
 using HarmonyLib;
@@ -15,59 +16,15 @@ namespace BlightMod.Patches
     {
         public static void Prefix(IReadOnlyList<ModifierModel> modifiers)
         {
-            if (modifiers == null || modifiers.Count == 0)
-            {
-                return;
-            }
-
-            bool isBlight = false;
-            int ascension = 0;
-
-            foreach (ModifierModel modifier in modifiers)
-            {
-                if (modifier == null || modifier.Id?.Entry == null)
-                {
-                    continue;
-                }
-
-                if (!modifier.Id.Entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                isBlight = true;
-                break;
-            }
-
-            if (isBlight)
-            {
-                ascension = ExtractBlightAscension(modifiers);
-            }
-
+            bool isBlight = BlightModeManager.SyncModeSelectionFromModifiers(modifiers);
             if (!isBlight)
             {
+                BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: false);
                 return;
             }
 
-            BlightModeManager.IsBlightModeActive = true;
-            BlightModeManager.BlightAscensionLevel = ascension;
             BlightModeManager.ResetRuntimeState();
             BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: true);
-        }
-
-        private static int ExtractBlightAscension(IReadOnlyList<ModifierModel> modifiers)
-        {
-            foreach (ModifierModel modifier in modifiers)
-            {
-                if (modifier is not BlightMod.Modifiers.BlightRunTagModifier blightTag)
-                {
-                    continue;
-                }
-
-                return Math.Clamp(blightTag.BlightAscensionLevel, 0, 5);
-            }
-
-            return Math.Clamp(BlightModeManager.BlightAscensionLevel, 0, 5);
         }
     }
 
@@ -78,38 +35,18 @@ namespace BlightMod.Patches
         {
             try
             {
-                bool isBlight = false;
-                int ascension = 0;
-
-                if (__0?.Modifiers != null)
-                {
-                    foreach (ModifierModel modifier in __0.Modifiers)
-                    {
-                        if (modifier == null || modifier.Id?.Entry == null)
-                        {
-                            continue;
-                        }
-
-                        if (!modifier.Id.Entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase))
-                        {
-                            continue;
-                        }
-
-                        isBlight = true;
-                        if (modifier is BlightMod.Modifiers.BlightRunTagModifier blightTag)
-                        {
-                            ascension = Math.Clamp(blightTag.BlightAscensionLevel, 0, 5);
-                        }
-                    }
-                }
+                bool isBlight = BlightModeManager.SyncModeSelectionFromModifiers(__0?.Modifiers, __0?.AscensionLevel ?? 0);
+                int ascension = BlightModeManager.BlightAscensionLevel;
 
                 if (isBlight && ascension == 0)
                 {
                     ascension = Math.Clamp(__0.AscensionLevel, 0, 5);
                 }
 
-                BlightModeManager.IsBlightModeActive = isBlight;
-                BlightModeManager.BlightAscensionLevel = ascension;
+                if (!isBlight)
+                {
+                    BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: false);
+                }
 
                 if (isBlight)
                 {
@@ -124,9 +61,32 @@ namespace BlightMod.Patches
         }
     }
 
-    [HarmonyPatch(typeof(StartRunLobby), "BeginRun")]
+    [HarmonyPatch(typeof(StartRunLobby), nameof(StartRunLobby.InitializeFromMessage))]
+    public static class StartRunLobbyInitializeFromMessagePatch
+    {
+        public static void Postfix(MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby.ClientLobbyJoinResponseMessage message)
+        {
+            List<ModifierModel>? deserializedModifiers = message.modifiers?.Select(ModifierModel.FromSerializable).ToList();
+            bool isBlight = BlightModeManager.SyncModeSelectionFromModifiers(deserializedModifiers, message.ascension);
+
+            if (!isBlight)
+            {
+                BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: false);
+                return;
+            }
+
+            BlightModeManager.BlightAscensionLevel = Math.Clamp(message.ascension, 0, 5);
+        }
+    }
+
+    [HarmonyPatch]
     public static class StartRunLobbyBeginRunPatch
     {
+        public static MethodBase TargetMethod()
+        {
+            return AccessTools.Method(typeof(StartRunLobby), "BeginRunForAllPlayers", null, null)?? AccessTools.Method(typeof(StartRunLobby), "BeginRun", null, null);
+        }
+
         public static void Prefix(ref List<ModifierModel> modifiers)
         {
             try
@@ -159,7 +119,7 @@ namespace BlightMod.Patches
             }
             catch (Exception e)
             {
-                MegaCrit.Sts2.Core.Logging.Log.Error($"[Blight] StartRunLobby.BeginRun prefix failed: {e}");
+                MegaCrit.Sts2.Core.Logging.Log.Error($"[Blight] StartRunLobby.BeginRunForAllPlayers prefix failed: {e}");
             }
         }
     }

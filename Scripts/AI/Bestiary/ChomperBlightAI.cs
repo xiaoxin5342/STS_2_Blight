@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
+using BlightMod.Compat;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -53,7 +54,7 @@ public sealed class ChomperBlightAI : IBlightMonsterAI
     private static async Task ScreechMove(Chomper chomper, IReadOnlyList<Creature> targets)
     {
         LocString line = MonsterModel.L10NMonsterLookup("CHOMPER.moves.SCREECH.title");
-        TalkCmd.Play(line, chomper.Creature);
+        BetaCompat.PlayTalk(line, chomper.Creature);
         string castSfx = (string)AccessTools.Property(typeof(MonsterModel), "CastSfx")!.GetValue(chomper)!;
         SfxCmd.Play(castSfx);
         await CreatureCmd.TriggerAnim(chomper.Creature, "Cast", 1f);

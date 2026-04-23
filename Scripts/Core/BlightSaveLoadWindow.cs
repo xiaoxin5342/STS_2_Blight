@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using BlightMod.Enchantments;
+using BlightMod.Neow.Patches;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -50,6 +51,7 @@ namespace BlightMod.Core
 
                 InjectSavedPropertyTypesFromAssembly(Assembly.GetExecutingAssembly());
                 Register(new BlightCompositeEnchantmentSaveExtension());
+                Register(new BlightCardKeywordSaveExtension());
 
                 _initialized = true;
                 Log.Info($"[Blight][SaveLoad] Initialized save/load window with {_extensions.Count} extension(s).");

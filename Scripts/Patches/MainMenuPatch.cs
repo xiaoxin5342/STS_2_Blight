@@ -10,6 +10,23 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlightMod.Patches
 {
+    internal static class MultiplayerHostStartModeContext
+    {
+        private static bool _pendingBlightHostStart;
+
+        public static void MarkPendingBlightHostStart()
+        {
+            _pendingBlightHostStart = true;
+        }
+
+        public static bool ConsumePendingBlightHostStart()
+        {
+            bool pending = _pendingBlightHostStart;
+            _pendingBlightHostStart = false;
+            return pending;
+        }
+    }
+
     [HarmonyPatch(typeof(NSingleplayerSubmenu), "RefreshButtons")]
     public class MainMenuPatch
     {
@@ -173,6 +190,7 @@ namespace BlightMod.Patches
                 {
                     BlightModeManager.IsBlightModeActive = true;
                     BlightModeManager.BlightAscensionLevel = Math.Max(BlightModeManager.BlightAscensionLevel, 1);
+                    MultiplayerHostStartModeContext.MarkPendingBlightHostStart();
                     AccessTools.Method(typeof(NMultiplayerHostSubmenu), "StartHost")?.Invoke(__instance, new object[] { GameMode.Standard });
                 }));
 
@@ -215,6 +233,26 @@ namespace BlightMod.Patches
 
             MainMenuPatch.ApplyBlightModeLabels(__instance);
             return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(NMultiplayerHostSubmenu), "StartHost")]
+    public class MultiplayerHostStartHostModeGuardPatch
+    {
+        public static void Prefix(GameMode __0)
+        {
+            bool shouldStartAsBlight = MultiplayerHostStartModeContext.ConsumePendingBlightHostStart();
+            if (shouldStartAsBlight)
+            {
+                BlightModeManager.IsBlightModeActive = true;
+                BlightModeManager.BlightAscensionLevel = Math.Max(BlightModeManager.BlightAscensionLevel, 1);
+                BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: true);
+                return;
+            }
+
+            // Any host start path not explicitly marked as blight must be treated as vanilla/standard.
+            BlightModeManager.ClearModeSelection();
+            BlightRunSaveSlotManager.SetCurrentRunSlotByMode(isBlight: false);
         }
     }
 

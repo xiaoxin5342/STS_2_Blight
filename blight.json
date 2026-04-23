@@ -4,8 +4,11 @@
   "author": "tongs",
   "description": "荒疫再临",
   "version": "1.0",
-  "has_pck": false,        
-  "has_dll": true,        
-  "dependencies": [],     
-  "affects_gameplay": true
+  "has_pck": false,
+  "has_dll": true,
+  "hasPck": false,
+  "hasDll": true,
+  "dependencies": ["BaseLib"],     
+  "affects_gameplay": true,
+  "affectsGameplay": true
 }

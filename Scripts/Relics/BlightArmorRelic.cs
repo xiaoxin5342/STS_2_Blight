@@ -17,7 +17,7 @@ namespace BlightMod.Relics
     {
         private int _platingAmount = 3;
 
-        public override RelicRarity Rarity => RelicRarity.Common;
+        public override RelicRarity Rarity => RelicRarity.Event;
 
         public override string PackedIconPath => ModelDb.Power<PlatingPower>().IconPath;
 

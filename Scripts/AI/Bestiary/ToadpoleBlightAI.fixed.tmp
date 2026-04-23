@@ -1,0 +1,263 @@
+using System.Collections.Generic;
+using BlightMod.Core;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Monsters;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Runs;
+
+namespace BlightMod.AI.Bestiary
+{
+    internal static class ToadpoleBlightNumbers
+    {
+        private const int BaseWhirlDamage = 8;
+        private const int BaseSpikeSpitDamage = 4;
+        private const int MutantSpikeSpitDamage = 5;
+
+        public static int GetHpAdd(int ascensionLevel, bool mutant)
+        {
+            int hpAdd = ascensionLevel switch
+            {
+                <= 0 => 2,
+                <= 2 => 4,
+                <= 4 => 6,
+                _ => 100
+            };
+
+            if (mutant)
+            {
+                hpAdd += 5;
+            }
+
+            return hpAdd;
+        }
+
+        public static int GetDamageAdd(int ascensionLevel, bool mutant)
+        {
+            int damageAdd = ascensionLevel switch
+            {
+                <= 0 => 1,
+                <= 2 => 2,
+                <= 4 => 3,
+                _ => 4
+            };
+
+            if (mutant)
+            {
+                damageAdd += 2;
+            }
+
+            return damageAdd;
+        }
+
+        public static int GetWhirlDamage(int ascensionLevel, bool mutant)
+        {
+            return BaseWhirlDamage + GetDamageAdd(ascensionLevel, mutant);
+        }
+
+        public static int GetSpikeSpitDamage(int ascensionLevel, bool mutant)
+        {
+            if (mutant)
+            {
+                return MutantSpikeSpitDamage;
+            }
+
+            return BaseSpikeSpitDamage + GetDamageAdd(ascensionLevel, false);
+        }
+
+        public static int GetSpikeSpitHits(int ascensionLevel, bool mutant)
+        {
+            if (mutant)
+            {
+                return 3;
+            }
+
+            return ascensionLevel >= 5 ? 4 : 3;
+        }
+
+        public static int GetSpikenThornsGain(int ascensionLevel, bool mutant)
+        {
+            if (mutant)
+            {
+                return ascensionLevel >= 3 ? 20 : 5;
+            }
+
+            return ascensionLevel >= 3 ? 3 : 2;
+        }
+
+        public static bool IsCurrentNodeMutant()
+        {
+            if (!BlightModeManager.IsAtLeastAscension(1))
+            {
+                return false;
+            }
+
+            var state = RunManager.Instance?.DebugOnlyGetState();
+            var point = state?.CurrentMapPoint;
+            string seed = state?.Rng.StringSeed ?? string.Empty;
+            if (point == null || string.IsNullOrEmpty(seed))
+            {
+                return false;
+            }
+
+            return BlightModeManager.IsNodeMutant(point, seed);
+        }
+    }
+
+    public sealed class ToadpoleBlightAI : IBlightMonsterAI
+    {
+        public string TargetMonsterId => "Toadpole";
+
+        public void ApplyBlightStartBuffs(MonsterModel monster, int ascensionLevel)
+        {
+            if (monster?.Creature == null)
+            {
+                return;
+            }
+
+            if (ToadpoleBlightNumbers.IsCurrentNodeMutant())
+            {
+                _ = PowerCmd.Apply<ThornsPower>(monster.Creature, 2m, monster.Creature, null);
+            }
+        }
+
+        public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
+        {
+            bool mutant = ToadpoleBlightNumbers.IsCurrentNodeMutant();
+            int attackDamage = ToadpoleBlightNumbers.GetWhirlDamage(blightAscensionLevel, mutant);
+            int multiDamage = ToadpoleBlightNumbers.GetSpikeSpitDamage(blightAscensionLevel, mutant);
+            int multiHits = ToadpoleBlightNumbers.GetSpikeSpitHits(blightAscensionLevel, mutant);
+            int thornsGain = ToadpoleBlightNumbers.GetSpikenThornsGain(blightAscensionLevel, mutant);
+
+            var states = new List<MonsterState>();
+
+            var buffMove = new MoveState(
+                "BLIGHT_SPIKEN",
+                async _ =>
+                {
+                    await PowerCmd.Apply<ThornsPower>(monster.Creature, thornsGain, monster.Creature, null);
+                },
+                new BuffIntent());
+
+            var singleAttackMove = new MoveState(
+                "BLIGHT_WHIRL",
+                async targets =>
+                {
+                    foreach (Creature target in targets)
+                    {
+                        await DamageCmd.Attack(attackDamage).FromMonster(monster).Targeting(target).Execute(null);
+                    }
+                },
+                new SingleAttackIntent(attackDamage));
+
+            var multiAttackMove = new MoveState(
+                "BLIGHT_SPIKE_SPIT",
+                async targets =>
+                {
+                    foreach (Creature target in targets)
+                    {
+                        await DamageCmd.Attack(multiDamage).WithHitCount(multiHits).FromMonster(monster).Targeting(target).Execute(null);
+                    }
+
+                    if (monster.Creature.HasPower<ThornsPower>())
+                    {
+                        ThornsPower? thorns = monster.Creature.GetPower<ThornsPower>();
+                        if (thorns != null)
+                        {
+                            int lossAmount = System.Math.Min(thorns.Amount, thornsGain);
+                            if (lossAmount > 0)
+                            {
+                                await PowerCmd.ModifyAmount(thorns, -lossAmount, monster.Creature, null);
+                            }
+                        }
+                    }
+                },
+                new MultiAttackIntent(multiDamage, multiHits));
+
+            if (mutant)
+            {
+                singleAttackMove.FollowUpState = buffMove;
+                buffMove.FollowUpState = multiAttackMove;
+                multiAttackMove.FollowUpState = singleAttackMove;
+
+                states.Add(singleAttackMove);
+                states.Add(buffMove);
+                states.Add(multiAttackMove);
+                return new MonsterMoveStateMachine(states, singleAttackMove);
+            }
+
+            buffMove.FollowUpState = singleAttackMove;
+            singleAttackMove.FollowUpState = multiAttackMove;
+            multiAttackMove.FollowUpState = buffMove;
+
+            states.Add(buffMove);
+            states.Add(singleAttackMove);
+            states.Add(multiAttackMove);
+            return new MonsterMoveStateMachine(states, buffMove);
+        }
+    }
+
+    [HarmonyPatch(typeof(Toadpole), "get_MinInitialHp")]
+    public static class ToadpoleMinHpPatch
+    {
+        public static void Postfix(ref int __result)
+        {
+            if (!BlightModeManager.IsBlightModeActive)
+            {
+                return;
+            }
+
+            bool mutant = ToadpoleBlightNumbers.IsCurrentNodeMutant();
+            __result += ToadpoleBlightNumbers.GetHpAdd(BlightModeManager.BlightAscensionLevel, mutant);
+        }
+    }
+
+    [HarmonyPatch(typeof(Toadpole), "get_MaxInitialHp")]
+    public static class ToadpoleMaxHpPatch
+    {
+        public static void Postfix(ref int __result)
+        {
+            if (!BlightModeManager.IsBlightModeActive)
+            {
+                return;
+            }
+
+            bool mutant = ToadpoleBlightNumbers.IsCurrentNodeMutant();
+            __result += ToadpoleBlightNumbers.GetHpAdd(BlightModeManager.BlightAscensionLevel, mutant);
+        }
+    }
+
+    [HarmonyPatch(typeof(Toadpole), "get_WhirlDamage")]
+    public static class ToadpoleWhirlDamagePatch
+    {
+        public static void Postfix(ref int __result)
+        {
+            if (!BlightModeManager.IsBlightModeActive)
+            {
+                return;
+            }
+
+            bool mutant = ToadpoleBlightNumbers.IsCurrentNodeMutant();
+            __result += ToadpoleBlightNumbers.GetDamageAdd(BlightModeManager.BlightAscensionLevel, mutant);
+        }
+    }
+
+    [HarmonyPatch(typeof(Toadpole), "get_SpikeSpitDamage")]
+    public static class ToadpoleSpikeSpitDamagePatch
+    {
+        public static void Postfix(ref int __result)
+        {
+            if (!BlightModeManager.IsBlightModeActive)
+            {
+                return;
+            }
+
+            bool mutant = ToadpoleBlightNumbers.IsCurrentNodeMutant();
+            __result = ToadpoleBlightNumbers.GetSpikeSpitDamage(BlightModeManager.BlightAscensionLevel, mutant);
+        }
+    }
+}

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
+using BlightMod.Compat;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -47,7 +48,7 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
                     {
                         _hasSpoken = true;
                         LocString line = MonsterModel.L10NMonsterLookup("GREMLIN_MERC.moves.GIMME.banter");
-                        TalkCmd.Play(line, gremlinMerc.Creature);
+                        BetaCompat.PlayTalk(line, gremlinMerc.Creature);
                     }
 
                     VfxCmd.PlayOnCreatureCenters(targets, "vfx/vfx_coin_explosion_regular");
@@ -76,7 +77,7 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
                     {
                         _hasSpoken = true;
                         LocString line = MonsterModel.L10NMonsterLookup("GREMLIN_MERC.moves.GIMME.banter");
-                        TalkCmd.Play(line, gremlinMerc.Creature);
+                        BetaCompat.PlayTalk(line, gremlinMerc.Creature);
                     }
 
                     VfxCmd.PlayOnCreatureCenters(targets, "vfx/vfx_coin_explosion_regular");

@@ -1,5 +1,7 @@
 using HarmonyLib;
+using BlightMod.AI.Buffs;
 using BlightMod.Core;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -8,10 +10,18 @@ namespace BlightMod.AI.Bestiary;
 
 public sealed class SoulNexusBlightAI : IBlightMonsterAI
 {
+    private const decimal MutantStartLimit = 60m;
+
     public string TargetMonsterId => "SoulNexus";
 
     public void ApplyBlightStartBuffs(MonsterModel monster, int blightAscensionLevel)
     {
+        if (monster is not SoulNexus soulNexus || !BlightAIContext.ShouldOverrideMonsterAi(monster) || !BlightAIContext.IsCurrentNodeMutant())
+        {
+            return;
+        }
+
+        _ = PowerCmd.Apply<LimitPower>(soulNexus.Creature, MutantStartLimit, soulNexus.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -185,8 +185,8 @@ namespace BlightMod.Enchantments
             }
 
             EnchantmentModel enchantment = card.Enchantment;
-            BlightEnchantmentRarity rarity = enchantment is IBlightEnchantment metadata
-                ? metadata.Rarity
+            BlightEnchantmentRarity rarity = BlightEnchantmentRegistry.TryGet(enchantment.Id, Math.Max(1, decimal.ToInt32(decimal.Round(enchantment.Amount))), out BlightEnchantmentDefinition definition)
+                ? definition.Rarity
                 : BlightEnchantmentRarity.Common;
 
             return new[]
@@ -227,15 +227,23 @@ namespace BlightMod.Enchantments
                 return false;
             }
 
-            IBlightEnchantment? metadata = enchantment as IBlightEnchantment;
-            BlightEnchantmentRarity finalRarity = metadata?.Rarity ?? rarity;
-            bool isNegative = metadata?.Rarity == BlightEnchantmentRarity.Negative || finalRarity == BlightEnchantmentRarity.Negative;
+            BlightEnchantmentRarity finalRarity = BlightEnchantmentRegistry.TryGet(enchantment.Id, rarity, out BlightEnchantmentDefinition definition)
+                ? definition.Rarity
+                : rarity;
+            bool isNegative = finalRarity == BlightEnchantmentRarity.Negative;
             int amount = DetermineAmount(enchantment, finalRarity);
             return TryApply(card, enchantment, amount, finalRarity, isNegative, source);
         }
 
         private static bool CanApplySingle(CardModel card, EnchantmentModel enchantment)
         {
+            if (enchantment != null
+                && BlightEnchantmentRegistry.TryGet(enchantment, out _)
+                && !enchantment.CanEnchantCardType(card.Type))
+            {
+                return false;
+            }
+
             if (enchantment is IBlightEnchantment metadata)
             {
                 return metadata.CanApplyTo(card);
@@ -246,20 +254,30 @@ namespace BlightMod.Enchantments
 
         private static bool CanAddEntry(BlightCompositeEnchantment composite, CardModel card, EnchantmentModel enchantment)
         {
+            if (BlightEnchantmentRegistry.TryGet(enchantment.Id, Math.Max(1, decimal.ToInt32(decimal.Round(enchantment.Amount))), out BlightEnchantmentDefinition definition))
+            {
+                if (!CanApplySingle(card, enchantment))
+                {
+                    return false;
+                }
+
+                int duplicateCount = CountDuplicateEntries(composite, enchantment, definition);
+                if (!definition.AllowDuplicateInstances && duplicateCount > 0)
+                {
+                    return false;
+                }
+
+                if (definition.MaxDuplicateInstancesPerCard.HasValue && duplicateCount >= definition.MaxDuplicateInstancesPerCard.Value)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
             if (enchantment is IBlightEnchantment metadata)
             {
                 if (!metadata.CanApplyTo(card))
-                {
-                    return false;
-                }
-
-                int duplicateCount = composite.Entries.Count(e => e.EnchantmentId.Equals(enchantment.Id));
-                if (!metadata.AllowDuplicateInstances && duplicateCount > 0)
-                {
-                    return false;
-                }
-
-                if (metadata.MaxDuplicateInstancesPerCard.HasValue && duplicateCount >= metadata.MaxDuplicateInstancesPerCard.Value)
                 {
                     return false;
                 }
@@ -270,8 +288,20 @@ namespace BlightMod.Enchantments
             return enchantment.CanEnchantCardType(card.Type);
         }
 
+        private static int CountDuplicateEntries(BlightCompositeEnchantment composite, EnchantmentModel enchantment, BlightEnchantmentDefinition definition)
+        {
+            int requestedAmount = Math.Max(1, decimal.ToInt32(decimal.Round(enchantment.Amount)));
+            return composite.Entries.Count(entry => entry.EnchantmentId.Equals(enchantment.Id)
+                && (!definition.DistinguishDuplicatesByAmount || entry.Amount == requestedAmount));
+        }
+
         private static int DetermineAmount(EnchantmentModel enchantment, BlightEnchantmentRarity rarity)
         {
+            if (BlightEnchantmentRegistry.TryGet(enchantment.Id, rarity, out BlightEnchantmentDefinition definition))
+            {
+                return definition.DefaultAmount;
+            }
+
             int baseAmount = rarity switch
             {
                 BlightEnchantmentRarity.Common => 1,
@@ -312,8 +342,12 @@ namespace BlightMod.Enchantments
                 {
                     EnchantmentId = previous.Id,
                     Amount = previous.Amount,
-                    Rarity = previous is IBlightEnchantment metadata ? metadata.Rarity : BlightEnchantmentRarity.Common,
-                    IsNegative = previous is IBlightEnchantment negativeMeta && negativeMeta.Rarity == BlightEnchantmentRarity.Negative,
+                    Rarity = BlightEnchantmentRegistry.TryGet(previous.Id, Math.Max(1, decimal.ToInt32(decimal.Round(previous.Amount))), out BlightEnchantmentDefinition definition)
+                        ? definition.Rarity
+                        : BlightEnchantmentRarity.Common,
+                    IsNegative = BlightEnchantmentRegistry.TryGet(previous.Id, Math.Max(1, decimal.ToInt32(decimal.Round(previous.Amount))), out BlightEnchantmentDefinition negativeDefinition)
+                        ? negativeDefinition.Rarity == BlightEnchantmentRarity.Negative
+                        : false,
                 });
             }
 
@@ -338,7 +372,7 @@ namespace BlightMod.Enchantments
                 return false;
             }
 
-            return TryApply(card, curse, amount: 1, rarity: curseTier, isNegative: true, source: source);
+            return TryApply(card, curse, amount: Math.Max(1, decimal.ToInt32(decimal.Round(curse.Amount))), rarity: curseTier, isNegative: true, source: source);
         }
 
         private static void ApplyCompositeEntryCardMutation(CardModel card, EnchantmentModel enchantment, int amount)

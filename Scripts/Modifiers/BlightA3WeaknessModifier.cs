@@ -1,11 +1,12 @@
 using System.Threading.Tasks;
 using BlightMod.Modifiers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.Rooms;
 
 namespace BlightMod.Modifiers.A3
 {
@@ -21,19 +22,30 @@ namespace BlightMod.Modifiers.A3
 
         protected override string IconPath => ModelDb.Power<WeakPower>().ResolvedBigIconPath;
 
-        // 游戏进房时会调用的事件钩子
-        public override async Task AfterRoomEntered(AbstractRoom room)
+        public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
         {
-            // 只有进入战斗房间时生效
-            if (!(room is CombatRoom combatRoom))
+            if (player?.Creature?.CombatState == null)
             {
                 return;
             }
 
-            // 遍历并给予所有玩家虚弱 buff
-            foreach (Creature playerCreature in combatRoom.CombatState.PlayerCreatures)
+            if (player.Creature.CombatState.RoundNumber != 1)
             {
-                await PowerCmd.Apply<WeakPower>(playerCreature, 1m, null, null);
+                return;
+            }
+
+            if (!ReferenceEquals(player, RunState.Players[0]))
+            {
+                return;
+            }
+
+            foreach (Creature playerCreature in player.Creature.CombatState.PlayerCreatures)
+            {
+                PowerModel? power = await PowerCmd.Apply<WeakPower>(playerCreature, 1m, null, null);
+                if (power != null)
+                {
+                    power.SkipNextDurationTick = false;
+                }
             }
         }
     }

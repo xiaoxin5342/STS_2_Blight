@@ -11,17 +11,22 @@ namespace BlightMod.Modifiers
         private static readonly List<Func<ModifierModel>> A3_Modifiers = new List<Func<ModifierModel>> {
             static () => ModelDb.Modifier<A3.BlightA3WeaknessModifier>().ToMutable(),
             static () => ModelDb.Modifier<A3.BlightA3EnemyStrengthModifier>().ToMutable(),
+            static () => ModelDb.Modifier<A3.BlightA3AscendersBaneModifier>().ToMutable(),
         };
 
         // A4 开局 buff 池：先留空，后续可直接在此增加新 Modifier。
         private static readonly List<Func<ModifierModel>> A4_Modifiers = new List<Func<ModifierModel>> {
             static () => ModelDb.Modifier<A4.BlightA4EnemyMaxHpModifier>().ToMutable(),
+            static () => ModelDb.Modifier<A3.BlightA3WeaknessModifier>().ToMutable(),
+            static () => ModelDb.Modifier<A3.BlightA3EnemyStrengthModifier>().ToMutable(),
+            static () => ModelDb.Modifier<A3.BlightA3AscendersBaneModifier>().ToMutable(),
         };
 
         // A5 开局 buff 池：先留空，后续可直接在此增加新 Modifier。
         private static readonly List<Func<ModifierModel>> A5_Modifiers = new List<Func<ModifierModel>>{
             static () => ModelDb.Modifier<A3.BlightA3EnemyStrengthModifier>().ToMutable(),
             static () => ModelDb.Modifier<A3.BlightA3WeaknessModifier>().ToMutable(),
+            static () => ModelDb.Modifier<A3.BlightA3AscendersBaneModifier>().ToMutable(),
             static () => ModelDb.Modifier<A4.BlightA4EnemyMaxHpModifier>().ToMutable(),
         };
 

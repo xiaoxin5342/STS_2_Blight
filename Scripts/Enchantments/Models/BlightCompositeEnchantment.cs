@@ -190,53 +190,58 @@ namespace BlightMod.Enchantments
 
         public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
         {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
             EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
             for (int i = 0; i < subEnchantments.Length; i++)
             {
                 EnchantmentModel sub = subEnchantments[i];
-                await sub.OnPlay(choiceContext, cardPlay);
+                await sub.OnPlay(stableContext, cardPlay);
                 PersistRuntimeSubEnchantmentState(i, sub);
             }
         }
         public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
         {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
             EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
             for (int i = 0; i < subEnchantments.Length; i++)
             {
                 EnchantmentModel sub = subEnchantments[i];
-                await sub.AfterCardDrawn(choiceContext, card, fromHandDraw);
+                await sub.AfterCardDrawn(stableContext, card, fromHandDraw);
                 PersistRuntimeSubEnchantmentState(i, sub);
             }
         }
 
         public override async Task BeforeFlush(PlayerChoiceContext choiceContext, Player player)
         {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
             EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
             for (int i = 0; i < subEnchantments.Length; i++)
             {
                 EnchantmentModel sub = subEnchantments[i];
-                await sub.BeforeFlush(choiceContext, player);
+                await sub.BeforeFlush(stableContext, player);
                 PersistRuntimeSubEnchantmentState(i, sub);
             }
         }
         public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
         {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
             EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
             for (int i = 0; i < subEnchantments.Length; i++)
             {
                 EnchantmentModel sub = subEnchantments[i];
-                await sub.AfterPlayerTurnStart(choiceContext, player);
+                await sub.AfterPlayerTurnStart(stableContext, player);
                 PersistRuntimeSubEnchantmentState(i, sub);
             }
         }
 
         public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
         {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(context);
             EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
             for (int i = 0; i < subEnchantments.Length; i++)
             {
                 EnchantmentModel sub = subEnchantments[i];
-                await sub.AfterCardPlayed(context, cardPlay);
+                await sub.AfterCardPlayed(stableContext, cardPlay);
 
                 PersistRuntimeSubEnchantmentState(i, sub);
             }
@@ -504,6 +509,19 @@ namespace BlightMod.Enchantments
 
             modelId = new ModelId(parts[0], parts[1]);
             return true;
+        }
+
+        private static PlayerChoiceContext GetStableSubEnchantmentContext(PlayerChoiceContext context)
+        {
+            if (context == null)
+            {
+                return new BlockingPlayerChoiceContext();
+            }
+
+            // Avoid polluting the active action's choice stack with nested sub-enchantment side effects.
+            return context is BlockingPlayerChoiceContext
+                ? context
+                : new BlockingPlayerChoiceContext();
         }
     }
 }

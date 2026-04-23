@@ -17,8 +17,6 @@ namespace BlightMod.Patches
         private static readonly StringName BaseIconScaleMeta = new StringName("blight_base_icon_scale");
         private static readonly Color MutantColor = new Color(0.912f, 0f, 0f,1f);
         private static readonly Color DoubleWaveColor = new Color(1f, 0.55f, 0.12f, 1f);
-        private static bool _loggedAutoBlightSync;
-        private static bool _loggedNoBlightContext;
         // Manual tweak for enemy/elite double-wave icon layout. Adjust this value as needed.
         public static Vector2 DoubleWaveIconOffsetTweak = Vector2.Zero;
 
@@ -98,61 +96,14 @@ namespace BlightMod.Patches
 
         private static bool EnsureBlightContext(RunState? state)
         {
-            if (BlightModeManager.IsBlightModeActive)
-            {
-                return true;
-            }
-
-            bool slotSaysBlight = BlightRunSaveSlotManager.CurrentRunSlot == BlightRunSlot.Blight
-                || BlightRunSaveSlotManager.LastContinueSlot == BlightRunSlot.Blight;
-            bool runHasBlightModifier = state?.Modifiers?.Any(IsBlightModifier) == true;
-
-            if (!slotSaysBlight && !runHasBlightModifier)
-            {
-                if (BlightRunSaveSlotManager.TryInferBlightFromAnyRunSave(out int inferredAscension))
-                {
-                    BlightModeManager.IsBlightModeActive = true;
-                    BlightModeManager.BlightAscensionLevel = inferredAscension;
-                    if (!_loggedAutoBlightSync)
-                    {
-                        _loggedAutoBlightSync = true;
-                        MegaCrit.Sts2.Core.Logging.Log.Info($"[Blight] Auto-synced blight context from raw save json, asc={inferredAscension}.");
-                    }
-                    return true;
-                }
-
-                if (!_loggedNoBlightContext)
-                {
-                    _loggedNoBlightContext = true;
-                    MegaCrit.Sts2.Core.Logging.Log.Info("[Blight] Map marker skipped: no blight context detected from slot or run modifiers.");
-                }
-                return false;
-            }
-
-            BlightModeManager.IsBlightModeActive = true;
-            if (BlightModeManager.BlightAscensionLevel <= 0 && state != null)
-            {
-                BlightModeManager.BlightAscensionLevel = Math.Clamp(state.AscensionLevel, 1, 5);
-            }
-
-            if (!_loggedAutoBlightSync)
-            {
-                _loggedAutoBlightSync = true;
-                MegaCrit.Sts2.Core.Logging.Log.Info($"[Blight] Auto-synced blight map context: slotBlight={slotSaysBlight}, modifierBlight={runHasBlightModifier}, asc={BlightModeManager.BlightAscensionLevel}.");
-            }
-
-            return true;
-        }
-
-        private static bool IsBlightModifier(ModifierModel modifier)
-        {
-            string? entry = modifier?.Id?.Entry;
-            if (string.IsNullOrEmpty(entry))
+            if (state == null)
             {
                 return false;
             }
 
-            return entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase);
+            // Only use active run modifiers to decide map styling.
+            // Do not infer from historical save slots to avoid cross-run/multiplayer contamination.
+            return BlightModeManager.SyncModeSelectionFromModifiers(state.Modifiers, state.AscensionLevel);
         }
 
         private static void CacheBaseTransform(TextureRect icon)

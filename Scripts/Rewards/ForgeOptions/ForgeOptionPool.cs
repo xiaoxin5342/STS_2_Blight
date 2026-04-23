@@ -177,7 +177,7 @@ namespace BlightMod.Rewards.ForgeOptions
             IReadOnlyList<ModelId> enchantIds = BlightEnchantmentPool.GetForgeIdsByRarity(rarity);
             foreach (ModelId id in enchantIds)
             {
-                string enchantName = ResolveEnchantDisplayName(id);
+                string enchantName = ResolveEnchantDisplayName(id, rarity);
                 result.Add(new ForgeOptionAddEnchant(rarity, id, enchantName));
             }
 
@@ -214,11 +214,17 @@ namespace BlightMod.Rewards.ForgeOptions
             return result;
         }
 
-        private static string ResolveEnchantDisplayName(ModelId enchantId)
+        private static string ResolveEnchantDisplayName(ModelId enchantId, BlightEnchantmentRarity rarity)
         {
             try
             {
-                return SaveUtil.EnchantmentOrDeprecated(enchantId).Title.GetFormattedText();
+                EnchantmentModel enchantment = SaveUtil.EnchantmentOrDeprecated(enchantId).ToMutable();
+                if (BlightEnchantmentRegistry.TryGet(enchantId, rarity, out BlightEnchantmentDefinition definition))
+                {
+                    enchantment.Amount = definition.DefaultAmount;
+                }
+
+                return enchantment.Title.GetFormattedText();
             }
             catch (LocException)
             {

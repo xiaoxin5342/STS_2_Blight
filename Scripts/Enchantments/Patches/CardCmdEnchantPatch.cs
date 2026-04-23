@@ -1,5 +1,6 @@
 using System;
 using BlightMod.Core;
+using MegaCrit.Sts2.Core.Logging;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -22,25 +23,38 @@ namespace BlightMod.Enchantments.Patches
                 return true;
             }
 
-            // Only intercept blight enchantments. Let vanilla flow handle all other enchant types.
-            if (enchantment is not IBlightEnchantment metadata)
+            int requestedAmount = Math.Max(1, decimal.ToInt32(decimal.Round(amount)));
+            bool hasDefinition = BlightEnchantmentRegistry.TryGet(enchantment.Id, requestedAmount, out BlightEnchantmentDefinition definition);
+            bool requiresCompositeCompatibility = card.Enchantment is BlightCompositeEnchantment
+                || (card.Enchantment != null && BlightEnchantmentRegistry.TryGet(card.Enchantment, out _));
+
+            if (!requiresCompositeCompatibility && !hasDefinition && enchantment is not IBlightEnchantment)
             {
                 return true;
             }
 
-            var rarity = metadata?.Rarity ?? BlightEnchantmentRarity.Common;
+            if (!requiresCompositeCompatibility && hasDefinition && !definition.SupportsComposite)
+            {
+                return true;
+            }
+
+            var rarity = hasDefinition
+                ? definition.Rarity
+                : BlightEnchantmentRarity.Common;
             bool isNegative = rarity == BlightEnchantmentRarity.Negative;
 
             bool applied = BlightEnchantmentManager.TryApply(
                 card,
                 enchantment,
-                Math.Max(1, (int)Math.Round(amount)),
+                requestedAmount,
                 rarity,
                 isNegative);
 
             if (!applied)
             {
-                return true;
+                Log.Info($"[Blight][EnchantTrace] CardCmd.Enchant short-circuit: composite-compatible apply rejected, card={card.Id}, enchant={enchantment.Id}, amount={requestedAmount}");
+                __result = card.Enchantment;
+                return false;
             }
 
             __result = card.Enchantment;

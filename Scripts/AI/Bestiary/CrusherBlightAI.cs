@@ -1,4 +1,5 @@
 using HarmonyLib;
+using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -14,11 +15,18 @@ public sealed class CrusherBlightAI : IBlightMonsterAI
 {
     private const int BugStingTimes = 2;
     private const decimal AdaptExtraPlating = 5m;
+    private const int EnragedDamage = 40;
 
     public string TargetMonsterId => "Crusher";
 
     public void ApplyBlightStartBuffs(MonsterModel monster, int blightAscensionLevel)
     {
+        if (!BlightAIContext.ShouldOverrideMonsterAi(monster) || monster is not Crusher crusher)
+        {
+            return;
+        }
+
+        _ = PowerCmd.Apply<CrabHeartPower>(crusher.Creature, 1m, crusher.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -44,16 +52,35 @@ public sealed class CrusherBlightAI : IBlightMonsterAI
         var bugStingMove = new MoveState("BUG_STING_MOVE", targets => InvokeOriginalMove(crusher, "BugStingMove", targets), new MultiAttackIntent(bugStingDamage, BugStingTimes), new DebuffIntent());
         var adaptMove = new MoveState("ADAPT_MOVE", targets => AdaptMove(crusher, targets), new BuffIntent());
         var guardedStrikeMove = new MoveState("GUARDED_STRIKE_MOVE", targets => InvokeOriginalMove(crusher, "GuardedStrikeMove", targets), new SingleAttackIntent(guardedStrikeDamage), new DefendIntent());
+        var twinRageMove = new MoveState(CrabHeartPower.RageMoveId, targets => TwinRageMove(crusher, targets), new BuffIntent(), new DebuffIntent());
+        var enragedStrikeMove = new MoveState("ENRAGED_STRIKE_MOVE", targets => EnragedStrikeMove(crusher, targets), new SingleAttackIntent(EnragedDamage));
 
         thrashMove.FollowUpState = enlargingStrikeMove;
         enlargingStrikeMove.FollowUpState = bugStingMove;
         bugStingMove.FollowUpState = adaptMove;
         adaptMove.FollowUpState = guardedStrikeMove;
         guardedStrikeMove.FollowUpState = thrashMove;
+        twinRageMove.FollowUpState = enragedStrikeMove;
+        enragedStrikeMove.FollowUpState = enragedStrikeMove;
 
         return new MonsterMoveStateMachine(
-            new System.Collections.Generic.List<MonsterState> { thrashMove, enlargingStrikeMove, bugStingMove, adaptMove, guardedStrikeMove },
+            new System.Collections.Generic.List<MonsterState> { thrashMove, enlargingStrikeMove, bugStingMove, adaptMove, guardedStrikeMove, twinRageMove, enragedStrikeMove },
             thrashMove);
+    }
+
+    private static async System.Threading.Tasks.Task TwinRageMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)
+    {
+        await PowerCmd.Apply<BloodragePower>(targets, 1m, crusher.Creature, null);
+        await PowerCmd.Apply<FrailPower>(targets, 99m, crusher.Creature, null);
+        await PowerCmd.Apply<HardenedShellPower>(crusher.Creature, 60m, crusher.Creature, null);
+    }
+
+    private static async System.Threading.Tasks.Task EnragedStrikeMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)
+    {
+        string? attackSfx = (string?)AccessTools.Property(typeof(MonsterModel), "AttackSfx")?.GetValue(crusher);
+        await DamageCmd.Attack(EnragedDamage).FromMonster(crusher).WithAttackerFx(null, attackSfx)
+            .WithHitFx("vfx/vfx_attack_blunt", null, "heavy_attack.mp3")
+            .Execute(null);
     }
 
     private static async System.Threading.Tasks.Task AdaptMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)

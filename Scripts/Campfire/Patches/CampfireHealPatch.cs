@@ -3,6 +3,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
@@ -11,7 +12,8 @@ namespace BlightMod.Campfire.Patches
     [HarmonyPatch(typeof(HealRestSiteOption), nameof(HealRestSiteOption.GetHealAmount))]
     public static class CampfireHealPatch
     {
-        private const decimal CampfireHealPercent = 0.5m;
+        private const decimal VanillaCampfireHealPercent = 0.3m;
+        private const decimal CampfireHealPercent = 0.4m;
 
         [HarmonyPostfix]
         public static void Postfix(Player player, ref decimal __result)
@@ -21,7 +23,20 @@ namespace BlightMod.Campfire.Patches
                 return;
             }
 
-            __result = GetBlightCampfireHealAmount(player.Creature);
+            decimal vanillaBaseHeal = GetVanillaCampfireBaseHealAmount(player.Creature);
+            decimal blightBaseHeal = GetBlightCampfireHealAmount(player.Creature);
+            decimal extraHeal = __result - vanillaBaseHeal;
+            if (extraHeal < 0m)
+            {
+                extraHeal = 0m;
+            }
+
+            __result = blightBaseHeal + extraHeal;
+        }
+
+        internal static decimal GetVanillaCampfireBaseHealAmount(Creature creature)
+        {
+            return (decimal)creature.MaxHp * VanillaCampfireHealPercent;
         }
 
         internal static decimal GetBlightCampfireHealAmount(Creature creature)
@@ -56,7 +71,17 @@ namespace BlightMod.Campfire.Patches
             HealVar healVar = new HealVar(CampfireHealPatch.GetBlightCampfireHealAmount(owner.Creature));
             description.Add("HealPercent", CampfireHealPatch.GetDisplayedHealPercent());
             description.Add(healVar);
-            description.Add("ExtraText", string.Empty);
+
+            IReadOnlyList<LocString> source = Hook.ModifyExtraRestSiteHealText(owner.RunState, owner, Array.Empty<LocString>());
+            if (source.Any())
+            {
+                description.Add("ExtraText", "\n" + string.Join("\n", source.Select((LocString s) => s.GetFormattedText())));
+            }
+            else
+            {
+                description.Add("ExtraText", string.Empty);
+            }
+
             __result = description;
         }
     }

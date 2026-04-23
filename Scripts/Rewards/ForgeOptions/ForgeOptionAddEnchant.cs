@@ -1,9 +1,11 @@
 using System.Linq;
 using System.Threading.Tasks;
+using BlightMod.Core;
 using BlightMod.Enchantments;
 using BlightMod.Rewards;
 using BlightMod.Localization;
 using MegaCrit.Sts2.Core.CardSelection;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -47,7 +49,13 @@ namespace BlightMod.Rewards.ForgeOptions
 
                 try
                 {
-                    return SaveUtil.EnchantmentOrDeprecated(_enchantmentId).HoverTips;
+                    EnchantmentModel enchantment = SaveUtil.EnchantmentOrDeprecated(_enchantmentId).ToMutable();
+                    if (BlightEnchantmentRegistry.TryGet(_enchantmentId, _rarity, out BlightEnchantmentDefinition definition))
+                    {
+                        enchantment.Amount = definition.DefaultAmount;
+                    }
+
+                    return enchantment.HoverTips;
                 }
                 catch
                 {
@@ -85,11 +93,48 @@ namespace BlightMod.Rewards.ForgeOptions
                 RequireManualConfirmation = true,
             };
 
-            var target = await ForgeLocalSelection.SelectDeckGeneric(
-                player,
-                prefs,
-                c => c.IsRemovable
-                    && CanApplyToCard(c));
+            CardModel? target;
+
+            if (_enchantmentId != null)
+            {
+                if (BlightModeManager.IsBlightModeActive)
+                {
+                    target = await ForgeLocalSelection.SelectDeckGeneric(
+                        player,
+                        prefs,
+                        c => c.IsRemovable
+                            && CanApplyToCard(c));
+                }
+                else
+                {
+                    // Keep vanilla behavior outside Blight mode.
+                    EnchantmentModel previewEnchantment = SaveUtil.EnchantmentOrDeprecated(_enchantmentId);
+                    int previewAmount = 1;
+
+                    if (BlightEnchantmentRegistry.TryGet(previewEnchantment.Id, _rarity, out BlightEnchantmentDefinition previewDefinition))
+                    {
+                        previewAmount = Math.Max(1, decimal.ToInt32(decimal.Round(previewDefinition.DefaultAmount)));
+                    }
+
+                    target = (await CardSelectCmd.FromDeckForEnchantment(
+                        player,
+                        previewEnchantment,
+                        previewAmount,
+                        c => c != null
+                            && c.IsRemovable
+                            && CanApplyToCard(c),
+                        prefs)).FirstOrDefault();
+                }
+            }
+            else
+            {
+                target = await ForgeLocalSelection.SelectDeckGeneric(
+                    player,
+                    prefs,
+                    c => c.IsRemovable
+                        && CanApplyToCard(c));
+            }
+
             if (target == null)
             {
                 Log.Info($"[Blight][Forge] Enchant option canceled or no valid card: rarity={_rarity}, enchantId={_enchantmentId}");
@@ -106,8 +151,14 @@ namespace BlightMod.Rewards.ForgeOptions
             if (_enchantmentId != null)
             {
                 var enchantment = SaveUtil.EnchantmentOrDeprecated(_enchantmentId).ToMutable();
+                if (BlightEnchantmentRegistry.TryGet(enchantment.Id, _rarity, out BlightEnchantmentDefinition definition))
+                {
+                    enchantment.Amount = definition.DefaultAmount;
+                }
+
                 bool isNegative = _rarity == BlightEnchantmentRarity.Negative;
-                bool applied = BlightEnchantmentManager.TryApply(target, enchantment, 1, _rarity, isNegative, source: "ForgeOptionAddEnchant.Specific");
+                int amount = Math.Max(1, decimal.ToInt32(decimal.Round(enchantment.Amount)));
+                bool applied = BlightEnchantmentManager.TryApply(target, enchantment, amount, _rarity, isNegative, source: "ForgeOptionAddEnchant.Specific");
                 int afterSpecificEntries = BlightEnchantmentManager.GetEntries(target).Count(e => e.EnchantmentId.Equals(enchantment.Id));
                 bool effectiveSuccess = applied || afterSpecificEntries > beforeSpecificEntries;
                 Log.Info($"[Blight][Forge] Apply specific enchant result={applied}, effectiveSuccess={effectiveSuccess}, card={target.Id}, enchant={enchantment.Id}, rarity={_rarity}");
@@ -166,9 +217,14 @@ namespace BlightMod.Rewards.ForgeOptions
         private bool CanApplyToCard(CardModel card)
         {
             var existingEntries = BlightEnchantmentManager.GetEntries(card);
+            if (existingEntries.Count >= BlightCompositeEnchantment.MaxEntries)
+            {
+                return false;
+            }
+
             if (_enchantmentId != null)
             {
-                return BlightEnchantmentPool.CanApplySpecificForForge(card, _enchantmentId, existingEntries);
+                return BlightEnchantmentPool.CanApplySpecificForForge(card, _enchantmentId, _rarity, existingEntries);
             }
 
             return BlightEnchantmentPool.CanApplyAnyFromForgeRarity(card, _rarity, existingEntries);

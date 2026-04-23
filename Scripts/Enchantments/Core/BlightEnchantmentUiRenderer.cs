@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Enchantments;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Saves;
 using System.Linq;
@@ -89,7 +88,8 @@ namespace BlightMod.Enchantments
                 return;
             }
 
-            if (cardView.Model.Enchantment is IBlightEnchantment metadata)
+            if (BlightEnchantmentRegistry.TryGet(cardView.Model.Enchantment.Id, decimal.ToInt32(decimal.Round(cardView.Model.Enchantment.Amount)), out BlightEnchantmentDefinition definition)
+                || cardView.Model.Enchantment is IBlightEnchantment)
             {
                 if (!IsModelVisuallyApplicable(cardView.Model, cardView.Model.Enchantment))
                 {
@@ -101,8 +101,8 @@ namespace BlightMod.Enchantments
                 {
                     EnchantmentId = cardView.Model.Enchantment.Id,
                     Amount = cardView.Model.Enchantment.Amount,
-                    Rarity = metadata.Rarity,
-                    IsNegative = metadata.Rarity == BlightEnchantmentRarity.Negative,
+                    Rarity = definition?.Rarity ?? BlightEnchantmentRarity.Common,
+                    IsNegative = (definition?.Rarity ?? BlightEnchantmentRarity.Common) == BlightEnchantmentRarity.Negative,
                 };
 
                 ApplyTabVisual(baseTab, singleEntry, cardView.Model.Enchantment.Status == EnchantmentStatus.Disabled);
@@ -138,7 +138,7 @@ namespace BlightMod.Enchantments
 
             if (icon != null)
             {
-                icon.Texture = ResolveIcon(model, entry);
+                icon.Texture = model.Icon;
             }
 
             if (label != null)
@@ -254,25 +254,6 @@ namespace BlightMod.Enchantments
             };
         }
 
-        private static Texture2D ResolveIcon(MegaCrit.Sts2.Core.Models.EnchantmentModel model, BlightEnchantmentEntry entry)
-        {
-            if (entry.EnchantmentId.Equals(ModelDb.Enchantment<CustomEnchantments.BlightSwordDance1Enchantment>().Id)
-                || entry.EnchantmentId.Equals(ModelDb.Enchantment<CustomEnchantments.BlightSwordDance2Enchantment>().Id)
-                || entry.EnchantmentId.Equals(ModelDb.Enchantment<CustomEnchantments.BlightSwordDance3Enchantment>().Id))
-            {
-                return ModelDb.Power<DoubleDamagePower>().Icon;
-            }
-
-            // Demo: Sharp2/Sharp4 reuse vanilla Sharp icon so they don't show missing placeholders.
-            if (entry.EnchantmentId.Equals(ModelDb.Enchantment<CustomEnchantments.BlightSharp2Enchantment>().Id)
-                || entry.EnchantmentId.Equals(ModelDb.Enchantment<CustomEnchantments.BlightSharp4Enchantment>().Id))
-            {
-                return ModelDb.Enchantment<Sharp>().Icon;
-            }
-
-            return model.Icon;
-        }
-
         private static bool IsEntryVisuallyApplicable(CardModel card, BlightEnchantmentEntry entry)
         {
             if (entry?.EnchantmentId == null)
@@ -319,7 +300,7 @@ namespace BlightMod.Enchantments
                     && (card.Pile == null || card.Pile.Type != PileType.Deck || !card.Keywords.Contains(CardKeyword.Unplayable));
             }
 
-            if (model is CustomEnchantments.BlightMomentum1Enchantment || model is CustomEnchantments.BlightMomentum2Enchantment)
+            if (model is CustomEnchantments.BlightMomentumEnchantment)
             {
                 return model.CanEnchantCardType(card.Type)
                     && (card.Pile == null || card.Pile.Type != PileType.Deck || !card.Keywords.Contains(CardKeyword.Unplayable));

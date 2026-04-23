@@ -27,17 +27,17 @@ public sealed class FrogKnightBlightAI : IBlightMonsterAI
     {
         if (monster is not FrogKnight frogKnight)
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
         if (!BlightAIContext.ShouldOverrideMonsterAi(monster) || !BlightAIContext.IsCurrentNodeMutant())
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
-        int strikeDownEvilDamage = (int)AccessTools.Property(typeof(FrogKnight), "StrikeDownEvilDamage")!.GetValue(frogKnight)!;
-        int tongueLashDamage = (int)AccessTools.Property(typeof(FrogKnight), "TongueLashDamage")!.GetValue(frogKnight)!;
-        int beetleChargeDamage = (int)AccessTools.Property(typeof(FrogKnight), "BeetleChargeDamage")!.GetValue(frogKnight)!;
+        int strikeDownEvilDamage = BlightBestiaryCompat.GetRequiredIntProperty(frogKnight, "StrikeDownEvilDamage");
+        int tongueLashDamage = BlightBestiaryCompat.GetRequiredIntProperty(frogKnight, "TongueLashDamage");
+        int beetleChargeDamage = BlightBestiaryCompat.GetRequiredIntProperty(frogKnight, "BeetleChargeDamage");
 
         var forTheQueen = new MoveState("FOR_THE_QUEEN", targets => InvokeOriginalMove(frogKnight, "ForTheQueenMove", targets), new BuffIntent());
         var strikeDownEvil = new MoveState("STRIKE_DOWN_EVIL", targets => InvokeOriginalMove(frogKnight, "StrikeDownEvilMove", targets), new SingleAttackIntent(strikeDownEvilDamage));
@@ -67,12 +67,12 @@ public sealed class FrogKnightBlightAI : IBlightMonsterAI
 
     private static bool HasBeetleCharged(FrogKnight frogKnight)
     {
-        return (bool)AccessTools.Property(typeof(FrogKnight), "HasBeetleCharged")!.GetValue(frogKnight)!;
+        return BlightBestiaryCompat.GetRequiredBoolProperty(frogKnight, "HasBeetleCharged");
     }
 
     private static Task InvokeOriginalMove(FrogKnight frogKnight, string methodName, IReadOnlyList<Creature> targets)
     {
-        return (Task)AccessTools.Method(typeof(FrogKnight), methodName)!.Invoke(frogKnight, new object[] { targets })!;
+        return BlightBestiaryCompat.InvokeRequiredTaskMethod(frogKnight, targets, methodName);
     }
 }
 

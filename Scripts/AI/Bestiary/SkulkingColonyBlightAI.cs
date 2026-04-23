@@ -21,6 +21,7 @@ internal static class SkulkingColonyBlightNumbers
     public const string InertiaMoveName = "INERTIA_MOVE";
     public const string ZoomMoveName = "ZOOM_MOVE";
     public const string SuperCrabMoveName = "SUPER_CRAB_MOVE";
+    public const string PiercingStabsMoveName = "PIERCING_STABS_MOVE";
     public const string SmashMoveName = "SMASH_MOVE";
 }
 
@@ -75,12 +76,17 @@ public sealed class SkulkingColonyBlightAI : IBlightMonsterAI
             targets => InvokeOriginalMoveAsync(skulkingColony, "ZoomMove", targets),
             new SingleAttackIntent(GetPrivateIntProperty(skulkingColony, "ZoomDamage")));
 
-        var superCrabMove = new MoveState(
-            SkulkingColonyBlightNumbers.SuperCrabMoveName,
-            targets => InvokeOriginalMoveAsync(skulkingColony, "SuperCrabMove", targets),
-            new MultiAttackIntent(
-                GetPrivateIntProperty(skulkingColony, "SuperCrabDamage"),
-                GetPrivateIntProperty(skulkingColony, "SuperCrabRepeat")));
+        int multiHitDamage = GetPrivateIntProperty(skulkingColony, "SuperCrabDamage", "PiercingStabsDamage");
+        int multiHitRepeat = GetPrivateIntProperty(skulkingColony, "SuperCrabRepeat", "PiercingStabsRepeat");
+        string multiHitMethod = ResolveFirstAvailableMethodName(skulkingColony, "SuperCrabMove", "PiercingStabsMove");
+        string multiHitStateName = multiHitMethod == "PiercingStabsMove"
+            ? SkulkingColonyBlightNumbers.PiercingStabsMoveName
+            : SkulkingColonyBlightNumbers.SuperCrabMoveName;
+
+        var multiHitMove = new MoveState(
+            multiHitStateName,
+            targets => InvokeOriginalMoveAsync(skulkingColony, multiHitMethod, targets),
+            new MultiAttackIntent(multiHitDamage, multiHitRepeat));
 
         var smashMove = new MoveState(
             SkulkingColonyBlightNumbers.SmashMoveName,
@@ -90,18 +96,41 @@ public sealed class SkulkingColonyBlightAI : IBlightMonsterAI
 
         smashMove.FollowUpState = zoomMove;
         zoomMove.FollowUpState = inertiaMove;
-        inertiaMove.FollowUpState = superCrabMove;
-        superCrabMove.FollowUpState = smashMove;
+        inertiaMove.FollowUpState = multiHitMove;
+        multiHitMove.FollowUpState = smashMove;
 
         return new MonsterMoveStateMachine(
-            new List<MonsterState> { inertiaMove, zoomMove, superCrabMove, smashMove },
+            new List<MonsterState> { inertiaMove, zoomMove, multiHitMove, smashMove },
             smashMove);
     }
 
-    private static int GetPrivateIntProperty(object target, string propertyName)
+    private static int GetPrivateIntProperty(object target, params string[] propertyNames)
     {
-        return (int)(AccessTools.Property(target.GetType(), propertyName)?.GetValue(target)
-            ?? throw new MissingMemberException(target.GetType().FullName, propertyName));
+        for (int i = 0; i < propertyNames.Length; i++)
+        {
+            string propertyName = propertyNames[i];
+            object? value = AccessTools.Property(target.GetType(), propertyName)?.GetValue(target);
+            if (value is int intValue)
+            {
+                return intValue;
+            }
+        }
+
+        throw new MissingMemberException(target.GetType().FullName, string.Join("/", propertyNames));
+    }
+
+    private static string ResolveFirstAvailableMethodName(object target, params string[] methodNames)
+    {
+        for (int i = 0; i < methodNames.Length; i++)
+        {
+            string methodName = methodNames[i];
+            if (AccessTools.Method(target.GetType(), methodName) != null)
+            {
+                return methodName;
+            }
+        }
+
+        throw new MissingMethodException(target.GetType().FullName, string.Join("/", methodNames));
     }
 
     private static Task InvokeOriginalMoveAsync(SkulkingColony skulkingColony, string methodName, IReadOnlyList<Creature> targets)

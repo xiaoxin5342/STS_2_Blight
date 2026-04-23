@@ -104,12 +104,12 @@ internal static class BlightBestiaryHpRegistry
         ["MechaKnight"] = new(0, 20, 40, 60, 50), // 机械骑士
         ["SoulNexus"] = new(0, 25, 45, 65, 40), // 灵魂枢纽
 
-        ["FlailKnight"] = new(0, 10, 20, 30, 20), // 链锤骑士
-        ["MagiKnight"] = new(0, 8, 16, 25, 20), // 法师骑士
-        ["SpectralKnight"] = new(0, 9, 18, 27, 20), // 幽魂骑士
-        ["Doormaker"] = new(0, 30, 60, 100, 0), // 造门者
-        ["Queen"] = new(0, 30, 60, 100, 0), // 女王
-        ["TestSubject"] = new(0, 20, 40, 70, 0), // 实验体
+        ["FlailKnight"] = new(0, 10, 20, 30, 0), // 链锤骑士
+        ["MagiKnight"] = new(0, 8, 16, 25, 0), // 法师骑士
+        ["SpectralKnight"] = new(0, 9, 18, 27, 0), // 幽魂骑士
+        ["Doormaker"] = new(0, 30, 60,200, 0), // 造门者
+        ["Queen"] = new(0, 30, 60, 200, 0), // 女王
+        ["TestSubject"] = new(0, 20, 40, 60, 0), // 实验体
 
 
 

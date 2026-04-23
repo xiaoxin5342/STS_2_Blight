@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
+using BlightMod.Compat;
 using BlightMod.Core;
 using Godot;
 using MegaCrit.Sts2.Core.Context;
@@ -42,7 +43,8 @@ namespace BlightMod.Patches
                     return true;
                 }
 
-                __result = TaskHelper.RunSafely(__instance.EnterMapPointInternal(
+                __result = TaskHelper.RunSafely(BetaCompat.EnterMapPointInternalCompat(
+                    __instance,
                     currentCoord.Value.row + 1,
                     currentPoint.PointType,
                     currentCoord,
@@ -273,7 +275,8 @@ namespace BlightMod.Patches
 
                 await Task.Yield();
 
-                await RunManager.Instance.EnterMapPointInternal(
+                await BetaCompat.EnterMapPointInternalCompat(
+                    RunManager.Instance,
                     currentCoord.row + 1,
                     pointType,
                     currentCoord,
@@ -293,8 +296,8 @@ namespace BlightMod.Patches
         private static readonly AccessTools.FieldRef<ScreenStateTracker, NetScreenType> OverlayScreenRef =
             AccessTools.FieldRefAccess<ScreenStateTracker, NetScreenType>("_overlayScreen");
 
-        private static readonly AccessTools.FieldRef<ScreenStateTracker, NRewardsScreen> ConnectedRewardsScreenRef =
-            AccessTools.FieldRefAccess<ScreenStateTracker, NRewardsScreen>("_connectedRewardsScreen");
+        private static readonly System.Reflection.FieldInfo? RewardsCompletedCallbackField =
+            AccessTools.Field(typeof(ScreenStateTracker), "_onRewardsScreenCompleted");
 
         public static bool Prefix(ScreenStateTracker __instance)
         {
@@ -306,16 +309,12 @@ namespace BlightMod.Patches
             IOverlayScreen overlayScreen = NOverlayStack.Instance.Peek();
             if (overlayScreen is NRewardsScreen rewardsScreen)
             {
-                ConnectedRewardsScreenRef(__instance) = rewardsScreen;
-                Callable completedCallback = Callable.From(new Action(SyncLocalScreen));
+                Callable completedCallback = RewardsCompletedCallbackField?.GetValue(__instance) as Callable?
+                    ?? Callable.From(new Action(SyncLocalScreen));
                 if (!rewardsScreen.IsConnected(NRewardsScreen.SignalName.Completed, completedCallback))
                 {
                     rewardsScreen.Connect(NRewardsScreen.SignalName.Completed, completedCallback);
                 }
-            }
-            else
-            {
-                ConnectedRewardsScreenRef(__instance) = null;
             }
 
             OverlayScreenRef(__instance) = overlayScreen?.ScreenType ?? NetScreenType.None;

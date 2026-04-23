@@ -30,7 +30,8 @@ namespace BlightMod.Patches
                     return;
                 }
 
-                int ascension = Math.Clamp(BlightModeManager.BlightAscensionLevel, 0, 5);
+                int ascension = Math.Clamp(screen.Lobby.Ascension, 0, 5);
+                BlightModeManager.BlightAscensionLevel = ascension;
                 screen.Lobby.NetService.SendMessage(new LobbyAscensionChangedMessage
                 {
                     ascension = ascension

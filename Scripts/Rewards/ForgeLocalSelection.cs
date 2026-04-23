@@ -64,6 +64,18 @@ namespace BlightMod.Rewards
             return (await SelectDeckCards(player, cards, prefs, DeckSelectionScreenType.Generic)).FirstOrDefault();
         }
 
+        public static async Task<IReadOnlyList<CardModel>> SelectDeckGenericMany(Player player, CardSelectorPrefs prefs, Func<CardModel, bool>? filter = null, Func<CardModel, int>? sortingOrder = null)
+        {
+            List<CardModel> source = PileType.Deck.GetPile(player).Cards.ToList();
+            List<CardModel> cards = (filter == null ? source : source.Where(filter)).ToList();
+            if (sortingOrder != null)
+            {
+                cards = cards.OrderBy(sortingOrder).ToList();
+            }
+
+            return (await SelectDeckCards(player, cards, prefs, DeckSelectionScreenType.Generic)).ToList();
+        }
+
         private static async Task<IEnumerable<CardModel>> SelectDeckCards(Player player, IReadOnlyList<CardModel> cards, CardSelectorPrefs prefs, DeckSelectionScreenType screenType)
         {
             if (player.Creature.IsDead)

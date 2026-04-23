@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BlightMod.Enchantments.CustomEnchantments;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Saves;
@@ -10,80 +9,11 @@ namespace BlightMod.Enchantments
 {
     public static class BlightEnchantmentPool
     {
-        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> CardRewardPoolByRarity = CreateEmptyPool();
+        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> CardRewardPoolByRarity = CreatePool(BlightEnchantmentPoolType.CardReward);
 
-        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> ForgePoolByRarity = CreateEmptyPool();
+        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> ForgePoolByRarity = CreatePool(BlightEnchantmentPoolType.Forge);
 
-        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> CursePoolByRarity = CreateEmptyPool();
-
-        static BlightEnchantmentPool()
-        {
-            // 显式配置正向/共享附魔池层级，避免依赖附魔类内部 Rarity 决定入池。
-
-            RegisterShared<BlightSwordDance1Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightSwordDance2Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightSwordDance3Enchantment>(BlightEnchantmentRarity.Rare);
-
-            RegisterShared<BlightBlock2Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightBlock4Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightBlock6Enchantment>(BlightEnchantmentRarity.Rare);
-
-            RegisterShared<BlightSharp2Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightSharp4Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightSharp6Enchantment>(BlightEnchantmentRarity.Rare);
-
-            RegisterShared<BlightEnvenom2Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightEnvenom3Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightEnvenom4Enchantment>(BlightEnchantmentRarity.Rare);
-
-            RegisterShared<BlightAdroit1Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightAdroit2Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightAdroit4Enchantment>(BlightEnchantmentRarity.Rare);
-
-            RegisterShared<BlightInstinctEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterShared<BlightMomentum1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightMomentum2Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterShared<BlightGlamEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterShared<BlightDoublePlayEnchantment>(BlightEnchantmentRarity.UltraRare);
-            RegisterShared<BlightPerfectEnchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightSteadyEnchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightSwift1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightSwift2Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterShared<BlightTezcatarasEmberEnchantment>(BlightEnchantmentRarity.UltraRare);
-            RegisterShared<BlightVigorous3Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterShared<BlightVigorous6Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterShared<BlightVigorous9Enchantment>(BlightEnchantmentRarity.Rare);
-
-            //只进入卡牌附魔池
-            RegisterCardReward<BlightImbuedEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCardReward<BlightCorruptedEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCardReward<BlightDuplicationEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCardReward<BlightTemporaryStrength2Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCardReward<BlightTemporaryStrength4Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCardReward<BlightWound1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCardReward<BlightBrokenBlade1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCardReward<BlightRavage1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            //只进锻造附魔池
-            RegisterForge<BlightGoopyEnchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterForge<BlightRoyallyApprovedEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterForge<BlightSownEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterForge<BlightSlitherEnchantment>(BlightEnchantmentRarity.Rare);
-            RegisterForge<BlightSlumberingEssenceEnchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterForge<BlightFavoredEnchantment>(BlightEnchantmentRarity.UltraRare);
-            RegisterForge<BlightSoulsPowerEnchantment>(BlightEnchantmentRarity.Rare);
-            // 独立诅咒池：按“普通/罕见/稀有诅咒层级”注册，避免逻辑写死到具体附魔ID。
-            RegisterCurse<BlightDoom1Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterCurse<BlightDoom6Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCurse<BlightDoom10Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCurse<BlightPain1Enchantment>(BlightEnchantmentRarity.Common);
-            RegisterCurse<BlightPain2Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCurse<BlightPain3Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCurse<BlightDazed1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCurse<BlightDazed2Enchantment>(BlightEnchantmentRarity.Rare);
-            RegisterCurse<BlightWeakSelf1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCurse<BlightVulnerableSelf1Enchantment>(BlightEnchantmentRarity.Uncommon);
-            RegisterCurse<BlightFrailSelf1Enchantment>(BlightEnchantmentRarity.Uncommon);
-        }
+        private static readonly Dictionary<BlightEnchantmentRarity, List<ModelId>> CursePoolByRarity = CreatePool(BlightEnchantmentPoolType.Curse);
 
         public static BlightEnchantmentRarity RollCardRewardRarity(Rng rng, bool isElite, bool isMutant, int actIndex)
         {
@@ -96,7 +26,7 @@ namespace BlightMod.Enchantments
             {
                 float commonThreshold = Math.Max(0.02f, 0.20f - rareBoost - ultraBoost);
                 float ultraThreshold = Math.Max(commonThreshold, 0.70f + ultraBoost);
-                float uncommonThreshold = Math.Max(ultraThreshold, 0.90f - rareBoost);
+                float uncommonThreshold = Math.Max(ultraThreshold, 0.96f - rareBoost);
 
                 if (roll < commonThreshold)
                 {
@@ -116,7 +46,7 @@ namespace BlightMod.Enchantments
             {
                 float commonThreshold = Math.Max(0.45f, 0.65f - rareBoost - ultraBoost);
                 float ultraThreshold = Math.Max(commonThreshold, 0.90f + ultraBoost);
-                float uncommonThreshold = Math.Max(ultraThreshold, 0.97f - rareBoost);
+                float uncommonThreshold = Math.Max(ultraThreshold, 0.99f - rareBoost);
 
                 if (roll < commonThreshold)
                 {
@@ -134,9 +64,9 @@ namespace BlightMod.Enchantments
             // 变异普通：小概率普通，主要罕见，小概率稀有。
             if (isMutant)
             {
-                float commonThreshold = Math.Max(0.05f, 0.50f - rareBoost - ultraBoost);
+                float commonThreshold = Math.Max(0.05f, 0.60f - rareBoost - ultraBoost);
                 float ultraThreshold = Math.Max(commonThreshold, 0.80f + ultraBoost);
-                float uncommonThreshold = Math.Max(ultraThreshold, 0.99f - rareBoost);
+                float uncommonThreshold = Math.Max(ultraThreshold, 0.995f - rareBoost);
 
                 if (roll < commonThreshold)
                 {
@@ -226,17 +156,19 @@ namespace BlightMod.Enchantments
         public static bool CanApplySpecificForCardReward(
             CardModel card,
             ModelId enchantmentId,
+            BlightEnchantmentRarity rarity,
             IReadOnlyList<BlightEnchantmentEntry> existingEntries)
         {
-            return IsCandidateValid(card, enchantmentId, existingEntries);
+            return IsCandidateValid(card, enchantmentId, rarity, existingEntries);
         }
 
         public static bool CanApplySpecificForForge(
             CardModel card,
             ModelId enchantmentId,
+            BlightEnchantmentRarity rarity,
             IReadOnlyList<BlightEnchantmentEntry> existingEntries)
         {
-            return IsCandidateValid(card, enchantmentId, existingEntries);
+            return IsCandidateValid(card, enchantmentId, rarity, existingEntries);
         }
 
         public static bool TryCreateCurseFromRarity(
@@ -269,7 +201,7 @@ namespace BlightMod.Enchantments
             return ids;
         }
 
-        private static bool IsCandidateValid(CardModel card, ModelId id, IReadOnlyList<BlightEnchantmentEntry> existingEntries)
+        private static bool IsCandidateValid(CardModel card, ModelId id, BlightEnchantmentRarity rarity, IReadOnlyList<BlightEnchantmentEntry> existingEntries)
         {
             if (card == null)
             {
@@ -282,20 +214,31 @@ namespace BlightMod.Enchantments
                 return false;
             }
 
+            if (BlightEnchantmentRegistry.TryGet(id, rarity, out BlightEnchantmentDefinition definition))
+            {
+                if (!CanApplyByBehavior(card, canonical))
+                {
+                    return false;
+                }
+
+                int duplicateCount = existingEntries.Count(e => e.EnchantmentId.Equals(id)
+                    && (!definition.DistinguishDuplicatesByAmount || e.Amount == definition.DefaultAmount));
+                if (!definition.AllowDuplicateInstances && duplicateCount > 0)
+                {
+                    return false;
+                }
+
+                if (definition.MaxDuplicateInstancesPerCard.HasValue && duplicateCount >= definition.MaxDuplicateInstancesPerCard.Value)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
             if (canonical is IBlightEnchantment blightMeta)
             {
                 if (!blightMeta.CanApplyTo(card))
-                {
-                    return false;
-                }
-
-                int duplicateCount = existingEntries.Count(e => e.EnchantmentId.Equals(id));
-                if (!blightMeta.AllowDuplicateInstances && duplicateCount > 0)
-                {
-                    return false;
-                }
-
-                if (blightMeta.MaxDuplicateInstancesPerCard.HasValue && duplicateCount >= blightMeta.MaxDuplicateInstancesPerCard.Value)
                 {
                     return false;
                 }
@@ -318,28 +261,28 @@ namespace BlightMod.Enchantments
             };
         }
 
-        private static void RegisterShared<T>(BlightEnchantmentRarity tier) where T : EnchantmentModel, IBlightEnchantment
+        private static Dictionary<BlightEnchantmentRarity, List<ModelId>> CreatePool(BlightEnchantmentPoolType poolType)
         {
-            RegisterCardReward<T>(tier);
-            RegisterForge<T>(tier);
+            Dictionary<BlightEnchantmentRarity, List<ModelId>> pool = CreateEmptyPool();
+            foreach (BlightEnchantmentRarity rarity in Enum.GetValues(typeof(BlightEnchantmentRarity)))
+            {
+                if (pool.ContainsKey(rarity))
+                {
+                    pool[rarity].AddRange(BlightEnchantmentRegistry.GetIdsByPool(poolType, rarity));
+                }
+            }
+
+            return pool;
         }
 
-        private static void RegisterCardReward<T>(BlightEnchantmentRarity tier) where T : EnchantmentModel, IBlightEnchantment
+        private static bool CanApplyByBehavior(CardModel card, EnchantmentModel enchantment)
         {
-            T canonical = ModelDb.Enchantment<T>();
-            CardRewardPoolByRarity[tier].Add(canonical.Id);
-        }
+            if (enchantment is IBlightEnchantment blightMeta)
+            {
+                return blightMeta.CanApplyTo(card);
+            }
 
-        private static void RegisterForge<T>(BlightEnchantmentRarity tier) where T : EnchantmentModel, IBlightEnchantment
-        {
-            T canonical = ModelDb.Enchantment<T>();
-            ForgePoolByRarity[tier].Add(canonical.Id);
-        }
-
-        private static void RegisterCurse<T>(BlightEnchantmentRarity tier) where T : EnchantmentModel, IBlightEnchantment
-        {
-            T canonical = ModelDb.Enchantment<T>();
-            CursePoolByRarity[tier].Add(canonical.Id);
+            return enchantment.CanEnchantCardType(card.Type);
         }
 
         private static bool TryCreateFromPool(
@@ -357,7 +300,7 @@ namespace BlightMod.Enchantments
             }
 
             List<ModelId> candidates = ids
-                .Where(id => IsCandidateValid(card, id, existingEntries))
+                .Where(id => IsCandidateValid(card, id, rarity, existingEntries))
                 .ToList();
 
             if (candidates.Count == 0)
@@ -367,6 +310,11 @@ namespace BlightMod.Enchantments
 
             ModelId picked = candidates[rng.NextInt(candidates.Count)];
             enchantment = SaveUtil.EnchantmentOrDeprecated(picked).ToMutable();
+            if (BlightEnchantmentRegistry.TryGet(picked, rarity, out BlightEnchantmentDefinition definition))
+            {
+                enchantment.Amount = definition.DefaultAmount;
+            }
+
             return true;
         }
 
@@ -381,7 +329,7 @@ namespace BlightMod.Enchantments
                 return false;
             }
 
-            return ids.Any(id => IsCandidateValid(card, id, existingEntries));
+            return ids.Any(id => IsCandidateValid(card, id, rarity, existingEntries));
         }
     }
 }

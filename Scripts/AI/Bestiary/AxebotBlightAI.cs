@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
+using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -16,11 +17,18 @@ namespace BlightMod.AI.Bestiary;
 public sealed class AxebotBlightAI : IBlightMonsterAI
 {
     private const decimal HammerUppercutVulnerableAmount = 1m;
+    private const decimal MutantStartIgnore = 10m;
 
     public string TargetMonsterId => "Axebot";
 
     public void ApplyBlightStartBuffs(MonsterModel monster, int blightAscensionLevel)
     {
+        if (monster is not Axebot axebot || !BlightAIContext.ShouldOverrideMonsterAi(monster) || !BlightAIContext.IsCurrentNodeMutant())
+        {
+            return;
+        }
+
+        _ = PowerCmd.Apply<IgnorePower>(axebot.Creature, MutantStartIgnore, axebot.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -24,6 +24,72 @@ namespace BlightMod.Core
             return IsBlightModeActive && BlightAscensionLevel >= level;
         }
 
+        public static void ClearModeSelection()
+        {
+            IsBlightModeActive = false;
+            BlightAscensionLevel = 0;
+        }
+
+        public static bool HasBlightModifiers(IEnumerable<ModifierModel>? modifiers)
+        {
+            if (modifiers == null)
+            {
+                return false;
+            }
+
+            foreach (ModifierModel modifier in modifiers)
+            {
+                string? entry = modifier?.Id?.Entry;
+                if (!string.IsNullOrEmpty(entry) && entry.StartsWith("BLIGHT_", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static int ExtractBlightAscension(IEnumerable<ModifierModel>? modifiers, int fallbackAscension = 0)
+        {
+            if (modifiers != null)
+            {
+                foreach (ModifierModel modifier in modifiers)
+                {
+                    if (modifier is BlightRunTagModifier runTag)
+                    {
+                        return Math.Clamp(runTag.BlightAscensionLevel, 0, 5);
+                    }
+                }
+            }
+
+            return Math.Clamp(fallbackAscension, 0, 5);
+        }
+
+        public static bool SyncModeSelectionFromModifiers(IEnumerable<ModifierModel>? modifiers, int fallbackAscension = 0)
+        {
+            bool isBlight = HasBlightModifiers(modifiers);
+            if (!isBlight)
+            {
+                ClearModeSelection();
+                return false;
+            }
+
+            IsBlightModeActive = true;
+            BlightAscensionLevel = ExtractBlightAscension(modifiers, fallbackAscension);
+            return true;
+        }
+
+        public static bool IsCurrentRunBlightActive()
+        {
+            RunState? state = RunManager.Instance?.DebugOnlyGetState();
+            if (state != null)
+            {
+                return HasBlightModifiers(state.Modifiers);
+            }
+
+            return IsBlightModeActive;
+        }
+
         public static void ResetRuntimeState()
         {
             TriggeredDoubleWaveNodes.Clear();

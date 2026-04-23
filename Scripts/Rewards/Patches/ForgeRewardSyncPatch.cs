@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using BlightMod.Compat;
 using BlightMod.Rewards.ForgeOptions;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -11,6 +12,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Multiplayer.Transport;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using System.Collections.Generic;
 
 namespace BlightMod.Rewards.Patches
 {
@@ -28,11 +30,18 @@ namespace BlightMod.Rewards.Patches
 
         public SerializablePlayer PlayerState { get; set; } = new SerializablePlayer();
 
+        public List<uint> ChoiceIds { get; set; } = new();
+
         public void Serialize(PacketWriter writer)
         {
             writer.Write(Location);
             writer.WriteULong(TargetPlayerId);
             writer.Write(PlayerState);
+            writer.WriteInt(ChoiceIds.Count);
+            foreach (uint choiceId in ChoiceIds)
+            {
+                writer.WriteUInt(choiceId);
+            }
         }
 
         public void Deserialize(PacketReader reader)
@@ -40,6 +49,12 @@ namespace BlightMod.Rewards.Patches
             Location = reader.Read<RunLocation>();
             TargetPlayerId = reader.ReadULong();
             PlayerState = reader.Read<SerializablePlayer>();
+            int choiceCount = reader.ReadInt();
+            ChoiceIds = new List<uint>(choiceCount);
+            for (int index = 0; index < choiceCount; index++)
+            {
+                ChoiceIds.Add(reader.ReadUInt());
+            }
         }
     }
 
@@ -94,9 +109,10 @@ namespace BlightMod.Rewards.Patches
 
             ForgeRewardStateSyncMessage message = new ForgeRewardStateSyncMessage
             {
-                Location = buffer.CurrentLocation,
+                Location = (RunLocation)BetaCompat.GetBufferCurrentLocation(buffer),
                 TargetPlayerId = player.NetId,
-                PlayerState = player.ToSerializable()
+                PlayerState = player.ToSerializable(),
+                ChoiceIds = RunManager.Instance.PlayerChoiceSynchronizer?.ChoiceIds.ToList() ?? new List<uint>()
             };
 
             RunManager.Instance.NetService.SendMessage(message);
@@ -144,6 +160,7 @@ namespace BlightMod.Rewards.Patches
                 }
 
                 targetPlayer.SyncWithSerializedPlayer(message.PlayerState);
+                RunManager.Instance.PlayerChoiceSynchronizer?.FastForwardChoiceIds(message.ChoiceIds);
             }
             catch (Exception e)
             {

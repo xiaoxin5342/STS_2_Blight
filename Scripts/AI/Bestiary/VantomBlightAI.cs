@@ -26,18 +26,18 @@ public sealed class VantomBlightAI : IBlightMonsterAI
     {
         if (monster is not Vantom vantom)
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
         // Boss only starts using blight AI rules at A5.
         if (!BlightAIContext.ShouldOverrideMonsterAi(monster))
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
-        int inkBlotDamage = (int)AccessTools.Property(typeof(Vantom), "InkBlotDamage")!.GetValue(vantom)!;
-        int inkyLanceDamage = (int)AccessTools.Property(typeof(Vantom), "InkyLanceDamage")!.GetValue(vantom)!;
-        int dismemberDamage = (int)AccessTools.Property(typeof(Vantom), "DismemberDamage")!.GetValue(vantom)!;
+        int inkBlotDamage = BlightBestiaryCompat.GetRequiredIntProperty(vantom, "InkBlotDamage");
+        int inkyLanceDamage = BlightBestiaryCompat.GetRequiredIntProperty(vantom, "InkyLanceDamage");
+        int dismemberDamage = BlightBestiaryCompat.GetRequiredIntProperty(vantom, "DismemberDamage");
 
         var inkBlotMove = new MoveState(
             "INK_BLOT_MOVE",
@@ -81,7 +81,7 @@ public sealed class VantomBlightAI : IBlightMonsterAI
 
     private static System.Threading.Tasks.Task InvokeOriginalMove(Vantom vantom, string methodName, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
-        return (System.Threading.Tasks.Task)AccessTools.Method(typeof(Vantom), methodName)!.Invoke(vantom, new object[] { targets })!;
+        return BlightBestiaryCompat.InvokeRequiredTaskMethod(vantom, targets, methodName);
     }
 }
 

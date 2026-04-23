@@ -10,6 +10,8 @@ namespace BlightMod.AI.Bestiary;
 
 public sealed class DoormakerBlightAI : IBlightMonsterAI
 {
+    private const decimal A5StartHard = 3m;
+
     public string TargetMonsterId => "Doormaker";
 
     public void ApplyBlightStartBuffs(MonsterModel monster, int blightAscensionLevel)
@@ -30,6 +32,11 @@ public sealed class DoormakerBlightAI : IBlightMonsterAI
         }
 
         _ = PowerCmd.Apply<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
+
+        if (blightAscensionLevel >= 5)
+        {
+            _ = PowerCmd.Apply<HardPower>(doormaker.Creature, A5StartHard, doormaker.Creature, null);
+        }
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

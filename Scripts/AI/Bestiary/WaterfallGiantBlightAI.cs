@@ -13,10 +13,10 @@ namespace BlightMod.AI.Bestiary;
 
 public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
 {
-    private const decimal SteamBonusPerIntent = 2m;
-    private const decimal DefaultSteamGain = 3m;
-    private const int SiphonHeal = 15;
-    private const int PressureGunIncrease = 5;
+    private const decimal SteamBonusPerIntent = 4m;
+    private const decimal DefaultSteamGain = 5m;
+    private const int SiphonHeal = 16;
+    private const int PressureGunIncrease = 7;
 
     public string TargetMonsterId => "WaterfallGiant";
 
@@ -28,16 +28,16 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
     {
         if (monster is not WaterfallGiant waterfallGiant)
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
         // Boss AI changes only apply from A5.
         if (!BlightAIContext.ShouldOverrideMonsterAi(monster))
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
-        int pressurizeAmount = (int)AccessTools.Property(typeof(WaterfallGiant), "PressurizeAmount")!.GetValue(waterfallGiant)!;
+        int pressurizeAmount = BlightBestiaryCompat.GetRequiredIntProperty(waterfallGiant, "PressurizeAmount");
 
         var pressurizeMove = new MoveState("PRESSURIZE_MOVE", targets => PressurizeMove(waterfallGiant, pressurizeAmount, targets), new BuffIntent());
         var stompMove = new MoveState("STOMP_MOVE", targets => StompMove(waterfallGiant, targets), new DebuffIntent(), new BuffIntent());
@@ -60,7 +60,7 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
         aboutToBlowMove.FollowUpState = explodeMove;
         explodeMove.FollowUpState = explodeMove;
 
-        AccessTools.Property(typeof(WaterfallGiant), "AboutToBlowState")!.SetValue(waterfallGiant, aboutToBlowMove);
+        BlightBestiaryCompat.SetRequiredProperty(waterfallGiant, aboutToBlowMove, "AboutToBlowState");
 
         return new MonsterMoveStateMachine(
             new System.Collections.Generic.List<MonsterState>
@@ -120,8 +120,8 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
     {
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "Attack", 0.3f);
 
-        int currentPressureGunDamage = (int)AccessTools.Property(typeof(WaterfallGiant), "CurrentPressureGunDamage")!.GetValue(waterfallGiant)!;
-        AccessTools.Property(typeof(WaterfallGiant), "CurrentPressureGunDamage")!.SetValue(waterfallGiant, currentPressureGunDamage + PressureGunIncrease);
+        int currentPressureGunDamage = BlightBestiaryCompat.GetRequiredIntProperty(waterfallGiant, "CurrentPressureGunDamage");
+        BlightBestiaryCompat.SetRequiredProperty(waterfallGiant, currentPressureGunDamage + PressureGunIncrease, "CurrentPressureGunDamage");
 
         await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
@@ -130,9 +130,9 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
     private static async System.Threading.Tasks.Task AboutToBlowMove(WaterfallGiant waterfallGiant, System.Collections.Generic.IReadOnlyList<Creature> _)
     {
         int steamEruptionDamage = waterfallGiant.Creature.GetPowerAmount<SteamEruptionPower>();
-        AccessTools.Property(typeof(WaterfallGiant), "SteamEruptionDamage")!.SetValue(waterfallGiant, steamEruptionDamage);
+        BlightBestiaryCompat.SetRequiredProperty(waterfallGiant, steamEruptionDamage, "SteamEruptionDamage");
         await PowerCmd.Remove<SteamEruptionPower>(waterfallGiant.Creature);
-        AccessTools.Property(typeof(WaterfallGiant), "PressureBuildupIdx")!.SetValue(waterfallGiant, 6);
+        BlightBestiaryCompat.SetRequiredProperty(waterfallGiant, 6, "PressureBuildupIdx");
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
@@ -156,12 +156,12 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
 
     private static int GetStoredSteamDamage(WaterfallGiant waterfallGiant)
     {
-        return (int)AccessTools.Property(typeof(WaterfallGiant), "SteamEruptionDamage")!.GetValue(waterfallGiant)!;
+        return BlightBestiaryCompat.GetRequiredIntProperty(waterfallGiant, "SteamEruptionDamage");
     }
 
     private static void InvokeOriginalNoArg(WaterfallGiant waterfallGiant, string methodName)
     {
-        AccessTools.Method(typeof(WaterfallGiant), methodName)!.Invoke(waterfallGiant, null);
+        BlightBestiaryCompat.InvokeRequiredNoArgMethod(waterfallGiant, methodName);
     }
 }
 

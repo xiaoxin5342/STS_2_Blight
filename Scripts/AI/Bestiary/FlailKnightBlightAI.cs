@@ -1,4 +1,5 @@
 using HarmonyLib;
+using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -11,6 +12,7 @@ namespace BlightMod.AI.Bestiary;
 public sealed class FlailKnightBlightAI : IBlightMonsterAI
 {
     private const decimal MutantStartStrength = 2m;
+    private const decimal MutantStartSoulLink = 1m;
 
     public string TargetMonsterId => "FlailKnight";
 
@@ -27,6 +29,7 @@ public sealed class FlailKnightBlightAI : IBlightMonsterAI
         }
 
         _ = PowerCmd.Apply<StrengthPower>(flailKnight.Creature, MutantStartStrength, flailKnight.Creature, null);
+        _ = PowerCmd.Apply<SoulLinkPower>(flailKnight.Creature, MutantStartSoulLink, flailKnight.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -1,8 +1,10 @@
 using BlightMod.Modifiers;
+using BlightMod.Relics;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using System.Threading.Tasks;
 
 namespace BlightMod.Modifiers
 {
@@ -23,5 +25,23 @@ namespace BlightMod.Modifiers
 
         [SavedProperty]
         public string TriggeredDoubleWaveNodeKeys { get; set; } = string.Empty;
+
+        [SavedProperty]
+        public int ActEnteredCount { get; set; } = 0;
+
+        [SavedProperty]
+        public int TransitionRelicGrantCount { get; set; } = 0;
+
+        public override async Task AfterActEntered()
+        {
+            ActEnteredCount++;
+
+            int targetGrantCount = Math.Clamp(ActEnteredCount - 1, 0, 2);
+            while (TransitionRelicGrantCount < targetGrantCount)
+            {
+                await BlightActTransitionRelicService.GrantForActTransitionAsync(base.RunState, TransitionRelicGrantCount + 1);
+                TransitionRelicGrantCount++;
+            }
+        }
     }
 }

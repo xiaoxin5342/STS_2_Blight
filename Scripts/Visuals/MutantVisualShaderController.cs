@@ -1,4 +1,5 @@
 using BlightMod.AI;
+using BlightMod.Compat;
 using BlightMod.Core;
 using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
@@ -47,7 +48,7 @@ public static class MutantVisualShaderController
 			return;
 		}
 
-		ApplyRecursively(visuals.Body);
+		ApplyRecursively(BetaCompat.GetCurrentVisualBody(visuals));
 	}
 
 	private static void ApplyToSpine(MegaSprite spineBody)

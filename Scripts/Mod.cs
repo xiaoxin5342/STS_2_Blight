@@ -5,12 +5,6 @@ using BlightMod.Relics;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
-using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.Models.RelicPools;
-using System;
-using System.Linq;
-using System.Reflection;
-using MegaCrit.Sts2.Core.Models;
 
 namespace Test.Scripts;
 
@@ -22,8 +16,8 @@ public class Entry
     public static void Init()
     {
         BlightSaveLoadWindow.EnsureInitialized();
-        ModHelper.AddModelToPool<SharedRelicPool, BlightArmorRelic>();
-        ModHelper.AddModelToPool<StatusCardPool, BlightSandSpear>();
+        BlightRelicRegistry.RegisterAll();
+        BlightCardRegistry.RegisterAll();
 
         // 打patch（即修改游戏代码的功能）�?
         // 传入参数随意，只要不和其他人撞车即可

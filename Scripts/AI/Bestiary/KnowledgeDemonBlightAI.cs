@@ -25,17 +25,17 @@ public sealed class KnowledgeDemonBlightAI : IBlightMonsterAI
     {
         if (monster is not KnowledgeDemon knowledgeDemon)
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
         // Boss AI changes only apply at A5+.
         if (!BlightAIContext.ShouldOverrideMonsterAi(monster))
         {
-            return (MonsterMoveStateMachine)AccessTools.Field(typeof(MonsterModel), "_moveStateMachine").GetValue(monster)!;
+            return BlightBestiaryCompat.GetOriginalMoveStateMachine(monster);
         }
 
-        int ponderDamage = (int)AccessTools.Property(typeof(KnowledgeDemon), "PonderDamage")!.GetValue(knowledgeDemon)!;
-        int knowledgeOverwhelmingDamage = (int)AccessTools.Property(typeof(KnowledgeDemon), "KnowledgeOverwhelmingDamage")!.GetValue(knowledgeDemon)!;
+        int ponderDamage = BlightBestiaryCompat.GetRequiredIntProperty(knowledgeDemon, "PonderDamage");
+        int knowledgeOverwhelmingDamage = BlightBestiaryCompat.GetRequiredIntProperty(knowledgeDemon, "KnowledgeOverwhelmingDamage");
 
         var curseOfKnowledgeMove = new MoveState("CURSE_OF_KNOWLEDGE_MOVE", targets => InvokeOriginalMove(knowledgeDemon, "CurseOfKnowledge", targets), new DebuffIntent());
         var slapMove = new MoveState("SLAP_MOVE", targets => SlapMove(knowledgeDemon, targets), new MultiAttackIntent(SlapDamage, SlapRepeat));
@@ -48,9 +48,9 @@ public sealed class KnowledgeDemonBlightAI : IBlightMonsterAI
         knowledgeOverwhelmingMove.FollowUpState = ponderMove;
         ponderMove.FollowUpState = curseOfKnowledgeBranch;
         curseOfKnowledgeBranch.AddState(curseOfKnowledgeMove, () =>
-            (int)AccessTools.Field(typeof(KnowledgeDemon), "_curseOfKnowledgeCounter")!.GetValue(knowledgeDemon)! < 3);
+            BlightBestiaryCompat.GetRequiredIntField(knowledgeDemon, "_curseOfKnowledgeCounter") < 3);
         curseOfKnowledgeBranch.AddState(slapMove, () =>
-            (int)AccessTools.Field(typeof(KnowledgeDemon), "_curseOfKnowledgeCounter")!.GetValue(knowledgeDemon)! >= 3);
+            BlightBestiaryCompat.GetRequiredIntField(knowledgeDemon, "_curseOfKnowledgeCounter") >= 3);
 
         return new MonsterMoveStateMachine(
             new System.Collections.Generic.List<MonsterState>
@@ -78,7 +78,7 @@ public sealed class KnowledgeDemonBlightAI : IBlightMonsterAI
 
     private static System.Threading.Tasks.Task InvokeOriginalMove(KnowledgeDemon knowledgeDemon, string methodName, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
-        return (System.Threading.Tasks.Task)AccessTools.Method(typeof(KnowledgeDemon), methodName)!.Invoke(knowledgeDemon, new object[] { targets })!;
+        return BlightBestiaryCompat.InvokeRequiredTaskMethod(knowledgeDemon, targets, methodName);
     }
 }
 
