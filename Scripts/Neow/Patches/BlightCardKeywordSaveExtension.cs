@@ -37,45 +37,72 @@ internal sealed class BlightCardKeywordSaveExtension : IBlightSaveLoadExtension
         save.Props.strings.Add(new SavedProperties.SavedProperty<string>(KeywordPropertyName, payload));
     }
 
-    public void OnCardDeserialized(SerializableCard save, CardModel card)
+public void OnCardDeserialized(SerializableCard save, CardModel card)
+{
+    if (save == null || card == null)
     {
-        if (save == null || card == null)
-        {
-            return;
-        }
-
-        if (!TryGetSavedString(save.Props, KeywordPropertyName, out string payload) || string.IsNullOrWhiteSpace(payload))
-        {
-            return;
-        }
-
-        HashSet<CardKeyword> targetKeywords = new(GetCanonicalKeywords(card));
-        foreach (string token in payload.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            if (Enum.TryParse(token, out CardKeyword keyword))
-            {
-                targetKeywords.Add(keyword);
-            }
-        }
-
-        foreach (CardKeyword existingKeyword in card.Keywords.ToList())
-        {
-            if (!targetKeywords.Contains(existingKeyword))
-            {
-                card.RemoveKeyword(existingKeyword);
-            }
-        }
-
-        foreach (CardKeyword keyword in targetKeywords)
-        {
-            if (!card.Keywords.Contains(keyword))
-            {
-                card.AddKeyword(keyword);
-            }
-        }
-
-        RemoveSavedString(save.Props, KeywordPropertyName);
+        return;
     }
+
+    if (!TryGetSavedString(save.Props, KeywordPropertyName, out string payload) || string.IsNullOrWhiteSpace(payload))
+    {
+        return;
+    }
+
+    foreach (string token in payload.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        if (!Enum.TryParse(token, out CardKeyword keyword))
+        {
+            continue;
+        }
+
+        if (!card.Keywords.Contains(keyword))
+        {
+            card.AddKeyword(keyword);
+        }
+    }
+
+    RemoveSavedString(save.Props, KeywordPropertyName);
+}
+    // public void OnCardDeserialized(SerializableCard save, CardModel card)
+    // {
+    //     if (save == null || card == null)
+    //     {
+    //         return;
+    //     }
+
+    //     if (!TryGetSavedString(save.Props, KeywordPropertyName, out string payload) || string.IsNullOrWhiteSpace(payload))
+    //     {
+    //         return;
+    //     }
+
+    //     HashSet<CardKeyword> targetKeywords = new(GetCanonicalKeywords(card));
+    //     foreach (string token in payload.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    //     {
+    //         if (Enum.TryParse(token, out CardKeyword keyword))
+    //         {
+    //             targetKeywords.Add(keyword);
+    //         }
+    //     }
+
+    //     foreach (CardKeyword existingKeyword in card.Keywords.ToList())
+    //     {
+    //         if (!targetKeywords.Contains(existingKeyword))
+    //         {
+    //             card.RemoveKeyword(existingKeyword);
+    //         }
+    //     }
+
+    //     foreach (CardKeyword keyword in targetKeywords)
+    //     {
+    //         if (!card.Keywords.Contains(keyword))
+    //         {
+    //             card.AddKeyword(keyword);
+    //         }
+    //     }
+
+    //     RemoveSavedString(save.Props, KeywordPropertyName);
+    // }
 
     private static List<CardKeyword> GetNonCanonicalKeywords(CardModel card)
     {

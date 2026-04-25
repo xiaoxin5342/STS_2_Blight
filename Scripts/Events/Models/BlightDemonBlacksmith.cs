@@ -64,14 +64,26 @@ public sealed class BlightDemonBlacksmith : CustomEventModel
     {
         SetEventState(
             BuildPageDescription(PageForge),
-            new[]
-            {
-                new EventOption(this, Forge, BuildOptionKey(PageForge, "FORGE")),
-                new EventOption(this, Stitch, BuildOptionKey(PageForge, "STITCH")),
-                new EventOption(this, Payment, BuildOptionKey(PageForge, "PAYMENT")),
-            });
+            BuildForgeOptions());  // 改用动态构建的选项列表
 
         return Task.CompletedTask;
+    }
+
+    // 新增：动态构建 Forge 页面的选项（参考 GoldenLoop 的 BuildTradeOptions）
+    private IReadOnlyList<EventOption> BuildForgeOptions()
+    {
+        List<EventOption> options = new List<EventOption>
+        {
+            new EventOption(this, Forge, BuildOptionKey(PageForge, "FORGE")),
+            new EventOption(this, Stitch, BuildOptionKey(PageForge, "STITCH")),
+        };
+
+        bool canPay = Owner != null && Owner.Gold >= (int)PaymentGoldCost;
+        options.Add(canPay
+            ? new EventOption(this, Payment, BuildOptionKey(PageForge, "PAYMENT"))
+            : new EventOption(this, null, BuildOptionKey(PageForge, "PAYMENT_LOCKED"))); // 锁定选项
+
+        return options;
     }
 
     private async Task Forge()

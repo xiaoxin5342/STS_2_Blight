@@ -11,7 +11,7 @@ namespace BlightMod.Events.Patches;
 [HarmonyPatch(typeof(Hook), nameof(Hook.ModifyNextEvent))]
 public static class BlightEventInjectionPatch
 {
-    private const float RareInjectChance = 0.04f;
+    private const float RareInjectChance = 0.4f;
     private const float InjectChance = 0.10f;
 
     [HarmonyPostfix]

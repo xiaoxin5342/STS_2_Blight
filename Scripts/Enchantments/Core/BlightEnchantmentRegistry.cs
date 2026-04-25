@@ -135,7 +135,7 @@ namespace BlightMod.Enchantments
             Register<BlightExplosionEnchantment>(definitions, BlightEnchantmentRarity.Common, BlightEnchantmentPoolType.Shared, defaultAmount: 2, displayAmount: 2);
             Register<BlightExplosionEnchantment>(definitions, BlightEnchantmentRarity.Uncommon, BlightEnchantmentPoolType.Shared, defaultAmount: 4, displayAmount: 4);
             Register<BlightExplosionEnchantment>(definitions, BlightEnchantmentRarity.Rare, BlightEnchantmentPoolType.Shared, defaultAmount: 7, displayAmount: 7);
-
+            ///////////////////////////////////////////////
             // 灌注：奖励池中的高质量功能附魔，不允许重复。
             Register<BlightImbuedEnchantment>(definitions, BlightEnchantmentRarity.Rare, BlightEnchantmentPoolType.CardReward, allowDuplicateInstances: false);
 
@@ -157,7 +157,7 @@ namespace BlightMod.Enchantments
 
             // 蹂躏：奖励池中的进攻型功能附魔。
             Register<BlightRavageEnchantment>(definitions, BlightEnchantmentRarity.Uncommon, BlightEnchantmentPoolType.CardReward, defaultAmount: 1, displayAmount: 1);
-
+            /////////////////////////////////////////////////////////////////////////////////
             // 黏液：锻炉专属，偏防御交互，不允许重复。
             Register<BlightGoopyEnchantment>(definitions, BlightEnchantmentRarity.Uncommon, BlightEnchantmentPoolType.Forge, allowDuplicateInstances: false);
 
@@ -178,7 +178,7 @@ namespace BlightMod.Enchantments
 
             // 灵魂之力：锻炉专属，对消耗牌有额外收益，不允许重复。
             Register<BlightSoulsPowerEnchantment>(definitions, BlightEnchantmentRarity.Rare, BlightEnchantmentPoolType.Forge, allowDuplicateInstances: false);
-
+            ////////////////////////////////////////////////////
             // 末日：诅咒池负面附魔，不允许重复。
             Register<BlightDoomEnchantment>(definitions, BlightEnchantmentRarity.Common, BlightEnchantmentPoolType.Curse, defaultAmount: 3, displayAmount: 3, allowDuplicateInstances: false);
             Register<BlightDoomEnchantment>(definitions, BlightEnchantmentRarity.Uncommon, BlightEnchantmentPoolType.Curse, defaultAmount: 6, displayAmount: 6, allowDuplicateInstances: false);

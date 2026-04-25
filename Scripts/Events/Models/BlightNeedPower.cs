@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
+using BlightMod.Rewards;
 
 namespace BlightMod.Events.Models;
 
@@ -66,33 +67,53 @@ public sealed class BlightNeedPower : CustomEventModel
         return Task.CompletedTask;
     }
 
-    private async Task GiveUpPower()
+   private async Task GiveUpPower()
+{
+    if (Owner?.Creature == null)
     {
-        if (Owner?.Creature == null)
-        {
-            SetEventFinished(BuildPageDescription(PageDone));
-            return;
-        }
-
-        decimal maxHpLoss = CalculatePercentRoundUp(Owner.Creature.MaxHp, LoseMaxHpRatio);
-        await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Owner.Creature, maxHpLoss, isFromCard: false);
-
-        int removableCount = Owner.Deck?.Cards.Count(static c => c.IsRemovable) ?? 0;
-        int removeAmount = Math.Min(2, removableCount);
-        if (removeAmount > 0)
-        {
-            await CardSelectCmd.FromDeckForRemoval(
-                Owner,
-                new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, removeAmount)
-                {
-                    Cancelable = false,
-                    RequireManualConfirmation = true,
-                },
-                static c => c.IsRemovable);
-        }
-
         SetEventFinished(BuildPageDescription(PageDone));
+        return;
     }
+
+    decimal maxHpLoss = CalculatePercentRoundUp(Owner.Creature.MaxHp, LoseMaxHpRatio);
+    await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Owner.Creature, maxHpLoss, isFromCard: false);
+
+    int removableCount = Owner.Deck?.Cards.Count(static c => c.IsRemovable) ?? 0;
+    int removeAmount = Math.Min(2, removableCount);
+    if (removeAmount > 0)
+    {
+        IReadOnlyList<CardModel> cardsToRemove = await ForgeLocalSelection.SelectDeckGenericMany(
+            Owner,
+            new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, removeAmount),
+            filter: static c => c.IsRemovable,
+            sortingOrder: null);
+
+        if (cardsToRemove != null && cardsToRemove.Count > 0)
+        {
+            await CardPileCmd.RemoveFromDeck(cardsToRemove);
+        }
+    }
+
+    SetEventFinished(BuildPageDescription(PageDone));
+}
+
+//
+        // int removableCount = Owner.Deck?.Cards.Count(static c => c.IsRemovable) ?? 0;
+        // int removeAmount = Math.Min(2, removableCount);
+        // if (removeAmount > 0)
+        // {
+        //     await CardSelectCmd.FromDeckForRemoval(
+        //         Owner,
+        //         new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, removeAmount)
+        //         {
+        //             Cancelable = false,
+        //             RequireManualConfirmation = true,
+        //         },
+        //         static c => c.IsRemovable);
+        // }
+
+    //     SetEventFinished(BuildPageDescription(PageDone));
+    // }
 
     private static void ApplyPowerEnchantments(CardModel card, RunState state)
     {
