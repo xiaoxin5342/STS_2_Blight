@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Compat;
@@ -58,7 +58,7 @@ public sealed class ChomperBlightAI : IBlightMonsterAI
         string castSfx = (string)AccessTools.Property(typeof(MonsterModel), "CastSfx")!.GetValue(chomper)!;
         SfxCmd.Play(castSfx);
         await CreatureCmd.TriggerAnim(chomper.Creature, "Cast", 1f);
-        await CardPileCmd.AddToCombatAndPreview<Dazed>(targets, PileType.Draw, ScreechStatusCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Dazed>(targets, PileType.Draw, ScreechStatusCount, addedByPlayer: false);
     }
 
     private static Task InvokeOriginalMove(Chomper chomper, string methodName, IReadOnlyList<Creature> targets)

@@ -78,25 +78,22 @@ public sealed class BlightNeedPower : CustomEventModel
     decimal maxHpLoss = CalculatePercentRoundUp(Owner.Creature.MaxHp, LoseMaxHpRatio);
     await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Owner.Creature, maxHpLoss, isFromCard: false);
 
-    int removableCount = Owner.Deck?.Cards.Count(static c => c.IsRemovable) ?? 0;
-    int removeAmount = Math.Min(2, removableCount);
-    if (removeAmount > 0)
+    IReadOnlyList<CardModel> cardsToRemove = (await CardSelectCmd.FromDeckForRemoval(
+    Owner,
+    new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, 2)
     {
-        IReadOnlyList<CardModel> cardsToRemove = await ForgeLocalSelection.SelectDeckGenericMany(
-            Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.RemoveSelectionPrompt, removeAmount),
-            filter: static c => c.IsRemovable,
-            sortingOrder: null);
+        Cancelable = false,
+        RequireManualConfirmation = true,
+    },
+    static c => c.IsRemovable)).ToList();
 
-        if (cardsToRemove != null && cardsToRemove.Count > 0)
-        {
-            await CardPileCmd.RemoveFromDeck(cardsToRemove);
-        }
+    if (cardsToRemove.Count > 0)
+    {
+        await CardPileCmd.RemoveFromDeck(cardsToRemove);
     }
 
     SetEventFinished(BuildPageDescription(PageDone));
 }
-
 //
         // int removableCount = Owner.Deck?.Cards.Count(static c => c.IsRemovable) ?? 0;
         // int removeAmount = Math.Min(2, removableCount);

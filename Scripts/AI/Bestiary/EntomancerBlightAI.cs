@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,14 +28,14 @@ public sealed class EntomancerBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<ArtifactPower>(entomancer.Creature, EliteStartArtifact, entomancer.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<ArtifactPower>(entomancer.Creature, EliteStartArtifact, entomancer.Creature, null);
 
         if (!BlightAIContext.IsCurrentNodeMutant() || entomancer.Creature.HasPower<HivePower>())
         {
             return;
         }
 
-        _ = PowerCmd.Apply<HivePower>(entomancer.Creature, MutantStartHive, entomancer.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<HivePower>(entomancer.Creature, MutantStartHive, entomancer.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

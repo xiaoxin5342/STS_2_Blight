@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -28,7 +28,7 @@ public sealed class CubexConstructBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<ArtifactPower>(cubexConstruct.Creature, extraArtifact, cubexConstruct.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<ArtifactPower>(cubexConstruct.Creature, extraArtifact, cubexConstruct.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

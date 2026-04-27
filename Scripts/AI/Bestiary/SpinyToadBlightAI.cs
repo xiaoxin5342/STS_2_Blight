@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -51,13 +51,13 @@ public sealed class SpinyToadBlightAI : IBlightMonsterAI
     private static async Task SpikesMove(SpinyToad spinyToad, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(spinyToad, "SpikesMove", targets);
-        await PowerCmd.Apply<ThornsPower>(spinyToad.Creature, MutantSpikeThorns - 5m, spinyToad.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(spinyToad.Creature, MutantSpikeThorns - 5m, spinyToad.Creature, null);
     }
 
     private static async Task ExplosionMove(SpinyToad spinyToad, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(spinyToad, "ExplosionMove", targets);
-        await PowerCmd.Apply<ThornsPower>(spinyToad.Creature, -(MutantSpikeThorns - 5m), spinyToad.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(spinyToad.Creature, -(MutantSpikeThorns - 5m), spinyToad.Creature, null);
     }
 
     private static Task InvokeOriginalMove(SpinyToad spinyToad, string methodName, IReadOnlyList<Creature> targets)

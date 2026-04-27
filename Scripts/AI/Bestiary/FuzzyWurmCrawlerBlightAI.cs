@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +21,7 @@ public sealed class FuzzyWurmCrawlerBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<CurlUpPower>(fuzzyWurmCrawler.Creature, MutantStartCurlUp, fuzzyWurmCrawler.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<CurlUpPower>(fuzzyWurmCrawler.Creature, MutantStartCurlUp, fuzzyWurmCrawler.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -22,6 +22,6 @@ public static class GasBombStartBuffPatch
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(__instance.Creature, 1m, __instance.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(__instance.Creature, 1m, __instance.Creature, null);
     }
 }

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,8 +28,8 @@ public sealed class MagiKnightBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<PlatingPower>(magiKnight.Creature, MutantStartPlating, magiKnight.Creature, null);
-        _ = PowerCmd.Apply<SoulLinkPower>(magiKnight.Creature, MutantStartSoulLink, magiKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(magiKnight.Creature, MutantStartPlating, magiKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SoulLinkPower>(magiKnight.Creature, MutantStartSoulLink, magiKnight.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -77,7 +77,11 @@ namespace BlightMod.Relics
             return Task.CompletedTask;
         }
 
+        #if STS2_BETA104
+        public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
+        #else
         public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
+        #endif
         {
             if (side != base.Owner.Creature.Side)
             {

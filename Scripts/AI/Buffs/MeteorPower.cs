@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -63,7 +63,8 @@ public sealed class MeteorPower : PowerModel
             return;
         }
 
-        await CardPileCmd.AddToCombatAndPreview<Dazed>(card.Owner.Creature, PileType.Discard, 1, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Dazed>(card.Owner.Creature, PileType.Discard, 1, addedByPlayer: false);
         Flash();
     }
 }
+

@@ -25,7 +25,7 @@ public sealed class BlightPostPlagueDurianRelic : RelicModel
 
     public override async Task AfterObtained()
     {
-        decimal loseAmount = Math.Max(1m, Math.Ceiling(base.Owner.Creature.MaxHp * 0.30m));
-        await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), base.Owner.Creature, loseAmount, isFromCard: false);
+        // decimal loseAmount = Math.Max(1m, Math.Ceiling(base.Owner.Creature.MaxHp * 0.30m));
+        // await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), base.Owner.Creature, loseAmount, isFromCard: false);
     }
 }

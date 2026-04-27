@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -59,9 +59,9 @@ public sealed class KaiserCrabTwinEnragePower : PowerModel
         await CreatureCmd.Heal(Owner, Owner.MaxHp * HealPercent);
 
         IReadOnlyList<Creature> targets = Owner.CombatState.GetOpponentsOf(Owner);
-        await PowerCmd.Apply<BloodragePower>(targets, BloodrageAmount, Owner, null);
-        await PowerCmd.Apply<FrailPower>(targets, FrailAmount, Owner, null);
-        await PowerCmd.Apply<HardenedShellPower>(Owner, HardenedShellAmount, Owner, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<BloodragePower>(targets, BloodrageAmount, Owner, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, FrailAmount, Owner, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<HardenedShellPower>(Owner, HardenedShellAmount, Owner, null);
 
         if (!Owner.Monster.MoveStateMachine!.States.TryGetValue(RageMoveId, out MonsterState? rageState) || rageState is not MoveState moveState)
         {

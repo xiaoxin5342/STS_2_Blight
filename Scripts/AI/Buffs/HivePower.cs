@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -77,7 +77,7 @@ public sealed class HivePower : PowerModel
         }
 
         IEnumerable<Creature> players = CombatState.Players.Select(player => player.Creature);
-        await CardPileCmd.AddToCombatAndPreview<Wound>(players, PileType.Discard, 1, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Wound>(players, PileType.Discard, 1, addedByPlayer: false);
         Flash();
     }
 }

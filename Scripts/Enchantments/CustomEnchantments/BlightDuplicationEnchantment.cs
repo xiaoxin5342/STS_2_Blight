@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +18,7 @@ namespace BlightMod.Enchantments.CustomEnchantments
                 return;
             }
 
-            await PowerCmd.Apply<DuplicationPower>(Card.Owner.Creature, DuplicationAmount, Card.Owner.Creature, null);
+            await BlightMod.Compat.BetaCompat.ApplyPower<DuplicationPower>(Card.Owner.Creature, DuplicationAmount, Card.Owner.Creature, null);
         }
 
         public override bool CanEnchantCardType(CardType cardType)

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -26,7 +26,7 @@ public sealed class TurretOperatorBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(turretOperator.Creature, MutantStartSlippery, turretOperator.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(turretOperator.Creature, MutantStartSlippery, turretOperator.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

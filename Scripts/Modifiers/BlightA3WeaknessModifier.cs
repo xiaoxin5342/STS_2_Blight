@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using BlightMod.Modifiers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,8 +11,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace BlightMod.Modifiers.A3
 {
     /// <summary>
-    /// 开局被动(示例1)：所有玩家在每一场战斗开始时会被施加 1 层虚弱。
-    /// （类似于每日挑战的负面 Buff）
+    /// Applies 1 Weak to all players at the beginning of combat.
     /// </summary>
     public class BlightA3WeaknessModifier : BlightBaseModifier
     {
@@ -41,7 +40,7 @@ namespace BlightMod.Modifiers.A3
 
             foreach (Creature playerCreature in player.Creature.CombatState.PlayerCreatures)
             {
-                PowerModel? power = await PowerCmd.Apply<WeakPower>(playerCreature, 1m, null, null);
+                PowerModel? power = await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(playerCreature, 1m, null, null);
                 if (power != null)
                 {
                     power.SkipNextDurationTick = false;
@@ -50,3 +49,4 @@ namespace BlightMod.Modifiers.A3
         }
     }
 }
+

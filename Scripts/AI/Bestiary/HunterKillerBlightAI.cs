@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -62,7 +62,7 @@ public sealed class HunterKillerBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<PainfulStabsPower>(targets, MutantGoopExtraPainfulStabs, hunterKiller.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<PainfulStabsPower>(targets, MutantGoopExtraPainfulStabs, hunterKiller.Creature, null);
     }
 
     private static Task InvokeOriginalMove(HunterKiller hunterKiller, string methodName, IReadOnlyList<Creature> targets)

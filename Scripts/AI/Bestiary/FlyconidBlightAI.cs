@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -79,7 +79,7 @@ public sealed class FlyconidBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<WeakPower>(targets, MutantExtraWeak, flyconid.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, MutantExtraWeak, flyconid.Creature, null);
     }
 
     private static Task InvokeOriginalMove(Flyconid flyconid, string methodName, IReadOnlyList<Creature> targets)

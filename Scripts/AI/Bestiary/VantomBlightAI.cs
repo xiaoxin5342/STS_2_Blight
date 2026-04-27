@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -76,7 +76,7 @@ public sealed class VantomBlightAI : IBlightMonsterAI
             .FromMonster(vantom)
             .Execute(null);
 
-        await CardPileCmd.AddToCombatAndPreview<Wound>(targets, PileType.Draw, DismemberWounds, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Wound>(targets, PileType.Draw, DismemberWounds, addedByPlayer: false);
     }
 
     private static System.Threading.Tasks.Task InvokeOriginalMove(Vantom vantom, string methodName, System.Collections.Generic.IReadOnlyList<Creature> targets)

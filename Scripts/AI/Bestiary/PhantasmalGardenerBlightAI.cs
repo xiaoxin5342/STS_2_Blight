@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -22,14 +22,14 @@ public sealed class PhantasmalGardenerBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<StrengthPower>(phantasmalGardener.Creature, EliteStartStrength, phantasmalGardener.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(phantasmalGardener.Creature, EliteStartStrength, phantasmalGardener.Creature, null);
 
         if (!BlightAIContext.IsCurrentNodeMutant())
         {
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(phantasmalGardener.Creature, MutantStartSlippery, phantasmalGardener.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(phantasmalGardener.Creature, MutantStartSlippery, phantasmalGardener.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

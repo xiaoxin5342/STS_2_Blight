@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using BlightMod.Modifiers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace BlightMod.Modifiers.A3
 {
     /// <summary>
-    /// 开局被动(示例2)：所有怪物在每一场战斗开始时获得 1 层力量。
+    /// Applies 1 Strength to all enemies at combat start.
     /// </summary>
     public class BlightA3EnemyStrengthModifier : BlightBaseModifier
     {
@@ -27,11 +27,12 @@ namespace BlightMod.Modifiers.A3
                 return;
             }
 
-            // 遍历并给予所有怪物力量 buff
+            // Apply to all enemies.
             foreach (Creature monsterCreature in combatRoom.CombatState.Enemies)
             {
-                await PowerCmd.Apply<StrengthPower>(monsterCreature, 1m, null, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(monsterCreature, 1m, null, null);
             }
         }
     }
 }
+

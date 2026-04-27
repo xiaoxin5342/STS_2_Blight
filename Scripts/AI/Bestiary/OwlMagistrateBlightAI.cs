@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -68,13 +68,13 @@ public sealed class OwlMagistrateBlightAI : IBlightMonsterAI
     private static async Task JudicialFlightMove(OwlMagistrate owlMagistrate, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(owlMagistrate, "JudicialFlightMove", targets);
-        await PowerCmd.Apply<ThornsPower>(owlMagistrate.Creature, ThornsDelta, owlMagistrate.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(owlMagistrate.Creature, ThornsDelta, owlMagistrate.Creature, null);
     }
 
     private static async Task VerdictMove(OwlMagistrate owlMagistrate, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(owlMagistrate, "VerdictMove", targets);
-        await PowerCmd.Apply<ThornsPower>(owlMagistrate.Creature, -ThornsDelta, owlMagistrate.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(owlMagistrate.Creature, -ThornsDelta, owlMagistrate.Creature, null);
     }
 
     private static Task InvokeOriginalMove(OwlMagistrate owlMagistrate, string methodName, IReadOnlyList<Creature> targets)

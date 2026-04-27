@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using HarmonyLib;
@@ -102,16 +102,16 @@ public sealed class MechaKnightBlightAI : IBlightMonsterAI
             {
                 CardModel burn = mechaKnight.CombatState.CreateCard<Burn>(target.Player!);
                 CardCmd.Upgrade(burn);
-                await CardPileCmd.AddGeneratedCardToCombat(burn, PileType.Hand, addedByPlayer: false);
+                await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(burn, PileType.Hand, addedByPlayer: false);
             }
 
             CardModel drawBurn = mechaKnight.CombatState.CreateCard<Burn>(target.Player!);
             CardCmd.Upgrade(drawBurn);
-            await CardPileCmd.AddGeneratedCardToCombat(drawBurn, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
+            await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(drawBurn, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
 
             CardModel discardBurn = mechaKnight.CombatState.CreateCard<Burn>(target.Player!);
             CardCmd.Upgrade(discardBurn);
-            await CardPileCmd.AddGeneratedCardToCombat(discardBurn, PileType.Discard, addedByPlayer: false, CardPilePosition.Random);
+            await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(discardBurn, PileType.Discard, addedByPlayer: false, CardPilePosition.Random);
         }
     }
 
@@ -148,7 +148,7 @@ public sealed class MechaKnightBlightAI : IBlightMonsterAI
                 int discardBefore = PileType.Discard.GetPile(player).Cards.Count;
                 Log.Info($"[Blight][MechaKnightDebug] BeforeAdd playerHash={RuntimeHelpers.GetHashCode(player)} discardBefore={discardBefore} card={fireExtinguisher.Id.Entry} pileNull={fireExtinguisher.Pile == null}");
 
-                CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(fireExtinguisher, PileType.Discard, addedByPlayer: false, CardPilePosition.Random);
+                CardPileAddResult result = await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(fireExtinguisher, PileType.Discard, addedByPlayer: false, CardPilePosition.Random);
                 if (result.success)
                 {
                     fireExtinguisher.Pile?.InvokeCardAddFinished();

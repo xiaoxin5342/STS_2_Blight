@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -62,7 +62,7 @@ public sealed class SlitheringStranglerBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<FrailPower>(targets, MutantConstrictExtraFrail, slitheringStrangler.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, MutantConstrictExtraFrail, slitheringStrangler.Creature, null);
     }
 
     private static Task InvokeOriginalMove(SlitheringStrangler slitheringStrangler, string methodName, IReadOnlyList<Creature> targets)

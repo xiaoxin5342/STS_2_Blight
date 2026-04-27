@@ -132,6 +132,67 @@ internal static class BlightNeowEffects
         };
     }
 
+    public static BlightNeowResolvedOption CreateSwapStarterForRareRelic(NeowEvent neow)
+    {
+        return new BlightNeowResolvedOption
+        {
+            PreviewRelic = null,
+            HoverTips = Array.Empty<IHoverTip>(),
+            ExecuteAsync = async () =>
+            {
+                if (!ShouldExecuteLocally(neow, "swap_starter_for_rare_relic"))
+                {
+                    return;
+                }
+
+                if (neow.Owner == null)
+                {
+                    return;
+                }
+
+                RelicModel rareRelic = RelicFactory.PullNextRelicFromFront(neow.Owner, RelicRarity.Rare).ToMutable();
+                rareRelic.Owner = neow.Owner;
+
+                RelicModel? starterRelic = neow.Owner.Relics.FirstOrDefault(relic => relic != null && relic.Rarity == RelicRarity.Starter);
+                if (starterRelic != null)
+                {
+                    await RelicCmd.Replace(starterRelic, rareRelic);
+                }
+                else
+                {
+                    await RelicCmd.Obtain(rareRelic, neow.Owner);
+                }
+
+                Finish(neow, "swap_starter_for_rare_relic");
+            }
+        };
+    }
+
+    public static BlightNeowResolvedOption CreatePhialHolster(NeowEvent neow)
+    {
+        return CreateGrantRelicOption<PhialHolster>(neow, "phial_holster");
+    }
+
+    public static BlightNeowResolvedOption CreatePomanderUpgrade(NeowEvent neow)
+    {
+        return CreateGrantRelicOption<Pomander>(neow, "pomander_upgrade");
+    }
+
+    public static BlightNeowResolvedOption CreateMassiveScroll(NeowEvent neow)
+    {
+        return CreateGrantRelicOption<MassiveScroll>(neow, "massive_scroll");
+    }
+
+    public static BlightNeowResolvedOption CreateHeftyTablet(NeowEvent neow)
+    {
+        return CreateGrantRelicOption<HeftyTablet>(neow, "hefty_tablet");
+    }
+
+    public static BlightNeowResolvedOption CreateBoomingConch(NeowEvent neow)
+    {
+        return CreateGrantRelicOption<BoomingConch>(neow, "booming_conch");
+    }
+
     public static BlightNeowResolvedOption CreateGoldenRot(NeowEvent neow)
     {
         RelicModel relic = CreatePreviewRelic<GoldenPearl>(neow);
@@ -222,6 +283,32 @@ internal static class BlightNeowEffects
                 }
 
                 Finish(neow, "cursed_relic_cache");
+            }
+        };
+    }
+
+    public static bool IsRelicAllowed<T>(NeowEvent neow) where T : RelicModel
+    {
+        return neow.Owner?.RunState != null && ModelDb.Relic<T>().IsAllowed(neow.Owner.RunState);
+    }
+
+    private static BlightNeowResolvedOption CreateGrantRelicOption<T>(NeowEvent neow, string optionId) where T : RelicModel
+    {
+        RelicModel relic = CreatePreviewRelic<T>(neow);
+
+        return new BlightNeowResolvedOption
+        {
+            PreviewRelic = relic,
+            HoverTips = relic.HoverTipsExcludingRelic,
+            ExecuteAsync = async () =>
+            {
+                if (!ShouldExecuteLocally(neow, optionId))
+                {
+                    return;
+                }
+
+                await RelicCmd.Obtain(relic, neow.Owner!);
+                Finish(neow, optionId);
             }
         };
     }

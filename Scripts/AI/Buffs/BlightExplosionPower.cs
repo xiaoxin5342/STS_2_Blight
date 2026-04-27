@@ -30,7 +30,16 @@ public sealed class BlightExplosionPower : PowerModel
         return new Data();
     }
 
-    public override async Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    #if STS2_BETA104
+    public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    #else
+    public override Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    #endif
+    {
+        return AfterPowerAmountChangedCore(power, amount, applier, cardSource);
+    }
+
+    private async Task AfterPowerAmountChangedCore(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         if (power != this || amount <= 0m)
         {

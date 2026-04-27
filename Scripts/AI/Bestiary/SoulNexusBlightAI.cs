@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,7 +21,7 @@ public sealed class SoulNexusBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<LimitPower>(soulNexus.Creature, MutantStartLimit, soulNexus.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<LimitPower>(soulNexus.Creature, MutantStartLimit, soulNexus.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

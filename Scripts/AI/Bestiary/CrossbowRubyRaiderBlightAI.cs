@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +21,7 @@ public sealed class CrossbowRubyRaiderBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<StrengthPower>(crossbowRubyRaider.Creature, MutantStartStrength, crossbowRubyRaider.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(crossbowRubyRaider.Creature, MutantStartStrength, crossbowRubyRaider.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

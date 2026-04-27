@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +21,7 @@ public sealed class VineShamblerBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<CurlUpPower>(vineShambler.Creature, MutantStartCurlUp, vineShambler.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<CurlUpPower>(vineShambler.Creature, MutantStartCurlUp, vineShambler.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

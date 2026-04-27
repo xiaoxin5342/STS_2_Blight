@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -73,7 +73,7 @@ public sealed class SlumberingBeetleBlightAI : IBlightMonsterAI
             .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);
 
-        await PowerCmd.Apply<StrengthPower>(slumberingBeetle.Creature, 2m, slumberingBeetle.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(slumberingBeetle.Creature, 2m, slumberingBeetle.Creature, null);
     }
 
     private static Task InvokeOriginalMove(SlumberingBeetle slumberingBeetle, string methodName, IReadOnlyList<Creature> targets)

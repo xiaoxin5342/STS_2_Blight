@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -39,6 +39,6 @@ public sealed class StickyPower : PowerModel
         }
 
         Flash();
-        await PowerCmd.Apply<StrengthPower>(Owner, -StrengthLossPerSlimed, Owner, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(Owner, -StrengthLossPerSlimed, Owner, null);
     }
 }

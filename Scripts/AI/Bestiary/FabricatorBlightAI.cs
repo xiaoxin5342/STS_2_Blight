@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -26,7 +26,7 @@ public sealed class FabricatorBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<ArtifactPower>(fabricator.Creature, MutantStartArtifact, fabricator.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<ArtifactPower>(fabricator.Creature, MutantStartArtifact, fabricator.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -40,7 +40,7 @@ public sealed class PhrogParasiteBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<InfestedPower>(phrogParasite.Creature, extraInfested, phrogParasite.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<InfestedPower>(phrogParasite.Creature, extraInfested, phrogParasite.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -83,7 +83,7 @@ public sealed class PhrogParasiteBlightAI : IBlightMonsterAI
             }
         }
 
-        await CardPileCmd.AddToCombatAndPreview<Infection>(targets, PileType.Draw, InfectStatusCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Infection>(targets, PileType.Draw, InfectStatusCount, addedByPlayer: false);
     }
 
     private static Task InvokeOriginalMove(PhrogParasite phrogParasite, string methodName, IReadOnlyList<Creature> targets)

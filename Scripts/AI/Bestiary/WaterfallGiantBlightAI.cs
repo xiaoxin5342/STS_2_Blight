@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -81,29 +81,29 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
     {
         SfxCmd.Play("event:/sfx/enemy/enemy_attacks/waterfall_giant/waterfall_giant_eruption");
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "Heal", 0.8f);
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, pressurizeAmount + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, pressurizeAmount + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
     private static async System.Threading.Tasks.Task PressureUpMove(WaterfallGiant waterfallGiant, System.Collections.Generic.IReadOnlyList<Creature> _)
     {
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "AttackBuff", 0.15f);
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
     private static async System.Threading.Tasks.Task StompMove(WaterfallGiant waterfallGiant, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "AttackDebuff", 0.3f);
-        await PowerCmd.Apply<WeakPower>(targets, 1m, waterfallGiant.Creature, null);
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, 1m, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
     private static async System.Threading.Tasks.Task RamMove(WaterfallGiant waterfallGiant, System.Collections.Generic.IReadOnlyList<Creature> _)
     {
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "Attack", 0.3f);
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
@@ -112,7 +112,7 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
         SfxCmd.Play("event:/sfx/enemy/enemy_attacks/waterfall_giant/waterfall_giant_eruption");
         await CreatureCmd.TriggerAnim(waterfallGiant.Creature, "Heal", 0.8f);
         await CreatureCmd.Heal(waterfallGiant.Creature, SiphonHeal * waterfallGiant.Creature.CombatState.Players.Count);
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 
@@ -123,7 +123,7 @@ public sealed class WaterfallGiantBlightAI : IBlightMonsterAI
         int currentPressureGunDamage = BlightBestiaryCompat.GetRequiredIntProperty(waterfallGiant, "CurrentPressureGunDamage");
         BlightBestiaryCompat.SetRequiredProperty(waterfallGiant, currentPressureGunDamage + PressureGunIncrease, "CurrentPressureGunDamage");
 
-        await PowerCmd.Apply<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SteamEruptionPower>(waterfallGiant.Creature, DefaultSteamGain + SteamBonusPerIntent, waterfallGiant.Creature, null);
         InvokeOriginalNoArg(waterfallGiant, "IncrementBuildUpAnimationTrack");
     }
 

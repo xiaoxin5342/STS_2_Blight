@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -56,7 +56,7 @@ public sealed class ParafrightBlightAI : IBlightMonsterAI
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(null);
 
-        await CardPileCmd.AddToCombatAndPreview<Dazed>(targets, PileType.Discard, MutantSlamDazedCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Dazed>(targets, PileType.Discard, MutantSlamDazedCount, addedByPlayer: false);
     }
 }
 

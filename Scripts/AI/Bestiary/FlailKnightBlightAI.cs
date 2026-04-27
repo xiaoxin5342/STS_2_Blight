@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,8 +28,8 @@ public sealed class FlailKnightBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<StrengthPower>(flailKnight.Creature, MutantStartStrength, flailKnight.Creature, null);
-        _ = PowerCmd.Apply<SoulLinkPower>(flailKnight.Creature, MutantStartSoulLink, flailKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(flailKnight.Creature, MutantStartStrength, flailKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SoulLinkPower>(flailKnight.Creature, MutantStartSoulLink, flailKnight.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

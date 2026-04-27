@@ -1,4 +1,4 @@
-using BlightMod.AI;
+﻿using BlightMod.AI;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using HarmonyLib;
@@ -40,6 +40,7 @@ public static class DoormakerMeteorPatch
             return;
         }
 
-        _ = PowerCmd.Apply<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
     }
 }
+

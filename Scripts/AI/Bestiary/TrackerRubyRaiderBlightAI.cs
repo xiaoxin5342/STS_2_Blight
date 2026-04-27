@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -55,7 +55,7 @@ public sealed class TrackerRubyRaiderBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<WeakPower>(targets, MutantTrackExtraWeak, trackerRubyRaider.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, MutantTrackExtraWeak, trackerRubyRaider.Creature, null);
     }
 
     private static Task InvokeOriginalMove(TrackerRubyRaider trackerRubyRaider, string methodName, IReadOnlyList<Creature> targets)

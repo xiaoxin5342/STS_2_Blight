@@ -1,4 +1,4 @@
-// blight\Scripts\AI\Bestiary\SlimedBerserkerBlightAI.cs
+﻿// blight\Scripts\AI\Bestiary\SlimedBerserkerBlightAI.cs
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
@@ -128,8 +128,8 @@ public sealed class SlimedBerserkerBlightAI : IBlightMonsterAI
         string slimeSfx = (string)AccessTools.Property(typeof(SlimedBerserker), "SlimeSfx")!.GetValue(slimedBerserker)!;
         SfxCmd.Play(slimeSfx);
         await CreatureCmd.TriggerAnim(slimedBerserker.Creature, "Vomit", 0.7f);
-        await CardPileCmd.AddToCombatAndPreview<Slimed>(targets, PileType.Draw, VomitIchorDrawPileCount, addedByPlayer: false);
-        await CardPileCmd.AddToCombatAndPreview<Slimed>(targets, PileType.Discard, VomitIchorDiscardPileCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Slimed>(targets, PileType.Draw, VomitIchorDrawPileCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Slimed>(targets, PileType.Discard, VomitIchorDiscardPileCount, addedByPlayer: false);
 
         if (!addStoneToDrawPile)
         {
@@ -139,15 +139,15 @@ public sealed class SlimedBerserkerBlightAI : IBlightMonsterAI
         foreach (var player in slimedBerserker.CombatState.Players)
         {
             CardModel stone = slimedBerserker.CombatState.CreateCard<PhilosophersStoneSlimeBurst>(player);
-            await CardPileCmd.AddGeneratedCardToCombat(stone, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
+            await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(stone, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
         }
     }
 
     private static async Task BerserkBuffMove(SlimedBerserker slimedBerserker)
     {
         decimal demonFormAmount = BerserkDemonFormPerPlayer * slimedBerserker.Creature.CombatState.Players.Count;
-        await PowerCmd.Apply<DemonFormPower>(slimedBerserker.Creature, demonFormAmount, slimedBerserker.Creature, null);
-        await PowerCmd.Apply<StickyPower>(slimedBerserker.Creature, BerserkStickyAmount, slimedBerserker.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<DemonFormPower>(slimedBerserker.Creature, demonFormAmount, slimedBerserker.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StickyPower>(slimedBerserker.Creature, BerserkStickyAmount, slimedBerserker.Creature, null);
     }
 
     private static async Task FinalFlurryMove(SlimedBerserker slimedBerserker, IReadOnlyList<Creature> targets)
@@ -161,7 +161,7 @@ public sealed class SlimedBerserkerBlightAI : IBlightMonsterAI
             .WithAttackerFx(null, attackSfx)
             .Execute(null);
 
-        await CardPileCmd.AddToCombatAndPreview<Slimed>(targets, PileType.Discard, FinalFlurrySlimedCount, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Slimed>(targets, PileType.Discard, FinalFlurrySlimedCount, addedByPlayer: false);
     }
 
     private static Task InvokeOriginalMove(SlimedBerserker slimedBerserker, string methodName, IReadOnlyList<Creature> targets)

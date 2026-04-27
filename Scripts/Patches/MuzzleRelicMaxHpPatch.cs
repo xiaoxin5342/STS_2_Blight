@@ -5,29 +5,29 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 
 namespace BlightMod.Patches;
 
-[HarmonyPatch(typeof(CreatureCmd), nameof(CreatureCmd.GainMaxHp))]
-public static class MuzzleRelicMaxHpPatch
-{
-    public static void Prefix(Creature creature, ref decimal amount)
-    {
-        if (amount <= 0m)
-        {
-            return;
-        }
+// [HarmonyPatch(typeof(CreatureCmd), nameof(CreatureCmd.GainMaxHp))]
+// public static class MuzzleRelicMaxHpPatch
+// {
+//     // public static void Prefix(Creature creature, ref decimal amount)
+//     // {
+//     //     if (amount <= 0m)
+//     //     {
+//     //         return;
+//     //     }
 
-        if (creature.Player == null)
-        {
-            return;
-        }
+//     //     if (creature.Player == null)
+//     //     {
+//     //         return;
+//     //     }
 
-        if (creature.Player.GetRelic<BlightMuzzleRelic>() == null)
-        {
-            return;
-        }
+//     //     if (creature.Player.GetRelic<BlightMuzzleRelic>() == null)
+//     //     {
+//     //         return;
+//     //     }
 
-        amount = 0m;
-    }
-}
+//     //     amount = 0m;
+//     // }
+// }
 
 [HarmonyPatch(typeof(CreatureCmd), nameof(CreatureCmd.Heal))]
 public static class MuzzleRelicHealPatch

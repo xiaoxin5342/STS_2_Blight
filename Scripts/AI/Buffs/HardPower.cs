@@ -37,7 +37,11 @@ public sealed class HardPower : PowerModel
         return new Data();
     }
 
+    #if STS2_BETA104
+    public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    #else
     public override Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    #endif
     {
         if (power != this)
         {
@@ -56,7 +60,16 @@ public sealed class HardPower : PowerModel
         return Task.CompletedTask;
     }
 
-    public override async Task AfterAttack(AttackCommand command)
+    #if STS2_BETA104
+    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    #else
+    public override Task AfterAttack(AttackCommand command)
+    #endif
+    {
+        return AfterAttackCore(command);
+    }
+
+    private async Task AfterAttackCore(AttackCommand command)
     {
         if (!command.DamageProps.HasFlag(ValueProp.Move) || command.DamageProps.HasFlag(ValueProp.Unpowered))
         {
@@ -90,7 +103,11 @@ public sealed class HardPower : PowerModel
         await CreatureCmd.GainBlock(Owner, totalBlockGain, ValueProp.Unpowered, null);
     }
 
+    #if STS2_BETA104
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
+    #else
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
+    #endif
     {
         if (side == Owner.Side)
         {

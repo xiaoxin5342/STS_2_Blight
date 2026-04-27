@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +21,7 @@ public sealed class AxeRubyRaiderBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<PlatingPower>(axeRubyRaider.Creature, MutantStartPlating, axeRubyRaider.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(axeRubyRaider.Creature, MutantStartPlating, axeRubyRaider.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

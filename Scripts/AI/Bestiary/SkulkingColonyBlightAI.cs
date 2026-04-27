@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
 using HarmonyLib;
@@ -40,17 +40,17 @@ public sealed class SkulkingColonyBlightAI : IBlightMonsterAI
 
         if (BlightAIContext.IsCurrentNodeMutant())
         {
-            _ = PowerCmd.Apply<HardToKillPower>(skulkingColony.Creature, SkulkingColonyBlightNumbers.MutantHardToKill, skulkingColony.Creature, null);
+            _ = BlightMod.Compat.BetaCompat.ApplyPower<HardToKillPower>(skulkingColony.Creature, SkulkingColonyBlightNumbers.MutantHardToKill, skulkingColony.Creature, null);
             return;
         }
 
         int extraShell = SkulkingColonyBlightNumbers.EliteA2PlusHardenedShell - SkulkingColonyBlightNumbers.OriginalHardenedShell;
         if (extraShell > 0)
         {
-            _ = PowerCmd.Apply<HardenedShellPower>(skulkingColony.Creature, extraShell, skulkingColony.Creature, null);
+            _ = BlightMod.Compat.BetaCompat.ApplyPower<HardenedShellPower>(skulkingColony.Creature, extraShell, skulkingColony.Creature, null);
         }
 
-        _ = PowerCmd.Apply<HardToKillPower>(skulkingColony.Creature, SkulkingColonyBlightNumbers.EliteA2PlusHardToKill, skulkingColony.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<HardToKillPower>(skulkingColony.Creature, SkulkingColonyBlightNumbers.EliteA2PlusHardToKill, skulkingColony.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

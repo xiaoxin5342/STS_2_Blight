@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Threading.Tasks;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Combat;
@@ -58,7 +58,7 @@ public sealed class BlightMindTwistRelic : RelicModel
 
         CardModel generated = base.Owner.Creature.CombatState.CreateCard(picked, base.Owner);
         Flash();
-        await CardPileCmd.AddGeneratedCardToCombat(generated, PileType.Draw, addedByPlayer: true, CardPilePosition.Top);
+        await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(generated, PileType.Draw, addedByPlayer: true, CardPilePosition.Top);
     }
 
     public override Task AfterRoomEntered(AbstractRoom room)

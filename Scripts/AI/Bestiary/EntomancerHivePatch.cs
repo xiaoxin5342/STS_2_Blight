@@ -1,4 +1,4 @@
-// using System.Threading.Tasks;
+﻿// using System.Threading.Tasks;
 // using BlightMod.AI.Buffs;
 // using BlightMod.Core;
 // using HarmonyLib;
@@ -33,6 +33,6 @@
 //             return;
 //         }
 
-//         await PowerCmd.Apply<HivePower>(__instance.Creature, 1m, __instance.Creature, null);
+//         await BlightMod.Compat.BetaCompat.ApplyPower<HivePower>(__instance.Creature, 1m, __instance.Creature, null);
 //     }
 // }

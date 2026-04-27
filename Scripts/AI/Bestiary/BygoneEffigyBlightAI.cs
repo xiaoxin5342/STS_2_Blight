@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -26,7 +26,7 @@ public sealed class BygoneEffigyBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(bygoneEffigy.Creature, MutantStartSlippery, bygoneEffigy.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(bygoneEffigy.Creature, MutantStartSlippery, bygoneEffigy.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -63,7 +63,7 @@ public sealed class MawlerBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<FrailPower>(targets, MutantRoarExtraFrail, mawler.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, MutantRoarExtraFrail, mawler.Creature, null);
     }
 
     private static Task InvokeOriginalMove(Mawler mawler, string methodName, IReadOnlyList<Creature> targets)

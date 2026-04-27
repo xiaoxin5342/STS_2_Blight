@@ -1,4 +1,5 @@
 using BlightMod.Core;
+using MegaCrit.Sts2.Core.Models.Relics;
 using NeowEvent = MegaCrit.Sts2.Core.Models.Events.Neow;
 
 namespace BlightMod.Neow;
@@ -25,6 +26,48 @@ internal static class BlightNeowOptionRegistry
                 Id = "neows_lament",
                 Weight = 4,
                 Resolve = BlightNeowEffects.CreateNeowsLament
+            },
+            new()
+            {
+                Id = "swap_starter_for_rare_relic",
+                Weight = 5,
+                Resolve = BlightNeowEffects.CreateSwapStarterForRareRelic,
+                IsAvailable = static neow => neow.Owner?.Relics?.Any(relic => relic != null && relic.Rarity == MegaCrit.Sts2.Core.Entities.Relics.RelicRarity.Starter) == true
+            },
+            new()
+            {
+                Id = "phial_holster",
+                Weight = 4,
+                Resolve = BlightNeowEffects.CreatePhialHolster,
+                IsAvailable = static neow => BlightNeowEffects.IsRelicAllowed<PhialHolster>(neow)
+            },
+            new()
+            {
+                Id = "pomander_upgrade",
+                Weight = 4,
+                Resolve = BlightNeowEffects.CreatePomanderUpgrade,
+                IsAvailable = static neow => BlightNeowEffects.IsRelicAllowed<Pomander>(neow)
+            },
+            new()
+            {
+                Id = "massive_scroll",
+                Weight = 4,
+                Resolve = BlightNeowEffects.CreateMassiveScroll,
+                IsAvailable = static neow => BlightNeowEffects.IsRelicAllowed<MassiveScroll>(neow)
+            },
+            new()
+            {
+                Id = "hefty_tablet",
+                Weight = 4,
+                Resolve = BlightNeowEffects.CreateHeftyTablet,
+                IsAvailable = static neow => BlightNeowEffects.IsRelicAllowed<HeftyTablet>(neow)
+            },
+            new()
+            {
+                Id = "booming_conch",
+                Weight = 4,
+                Resolve = BlightNeowEffects.CreateBoomingConch,
+                IsAvailable = static neow => BlightNeowEffects.IsRelicAllowed<BoomingConch>(neow)
             },
             new()
             {

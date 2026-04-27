@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using BlightMod.AI.Buffs;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -27,7 +27,7 @@ namespace BlightMod.Enchantments.CustomEnchantments
                 return;
             }
 
-            await PowerCmd.Apply<BlightExplosionPower>(Card.Owner.Creature, Amount, Card.Owner.Creature, null);
+            await BlightMod.Compat.BetaCompat.ApplyPower<BlightExplosionPower>(Card.Owner.Creature, Amount, Card.Owner.Creature, null);
         }
 
         public bool CanApplyTo(CardModel card)
@@ -38,3 +38,4 @@ namespace BlightMod.Enchantments.CustomEnchantments
         }
     }
 }
+

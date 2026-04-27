@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +21,7 @@ public sealed class ExoskeletonBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<CurlUpPower>(exoskeleton.Creature, MutantStartCurlUp, exoskeleton.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<CurlUpPower>(exoskeleton.Creature, MutantStartCurlUp, exoskeleton.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

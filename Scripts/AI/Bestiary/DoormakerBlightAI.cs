@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -31,11 +31,11 @@ public sealed class DoormakerBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
 
         if (blightAscensionLevel >= 5)
         {
-            _ = PowerCmd.Apply<HardPower>(doormaker.Creature, A5StartHard, doormaker.Creature, null);
+            _ = BlightMod.Compat.BetaCompat.ApplyPower<HardPower>(doormaker.Creature, A5StartHard, doormaker.Creature, null);
         }
     }
 

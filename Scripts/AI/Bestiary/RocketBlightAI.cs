@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -24,7 +24,7 @@ public sealed class RocketBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<CrabHeartPower>(rocket.Creature, 1m, rocket.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<CrabHeartPower>(rocket.Creature, 1m, rocket.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -70,9 +70,9 @@ public sealed class RocketBlightAI : IBlightMonsterAI
 
     private static async System.Threading.Tasks.Task TwinRageMove(Rocket rocket, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
-        await PowerCmd.Apply<BloodragePower>(targets, 1m, rocket.Creature, null);
-        await PowerCmd.Apply<FrailPower>(targets, 99m, rocket.Creature, null);
-        await PowerCmd.Apply<HardenedShellPower>(rocket.Creature, 60m, rocket.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<BloodragePower>(targets, 1m, rocket.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, 99m, rocket.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<HardenedShellPower>(rocket.Creature, 60m, rocket.Creature, null);
     }
 
     private static async System.Threading.Tasks.Task EnragedStrikeMove(Rocket rocket, System.Collections.Generic.IReadOnlyList<Creature> targets)

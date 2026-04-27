@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -28,7 +28,7 @@ public sealed class InkletBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(inklet.Creature, extraSlippery, inklet.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(inklet.Creature, extraSlippery, inklet.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

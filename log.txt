@@ -1,628 +1,146 @@
-MegaDot v4.5.1.m.8.mono.custom_build - https://godotengine.org
-D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070
-WARNING: PSO caching is not implemented yet in the Direct3D 12 driver.
-   at: pipeline_cache_create (drivers/d3d12/rendering_device_driver_d3d12.cpp:4467)
-
-FMOD Sound System: Successfully initialized
-[INFO] Found release_info.json at: F:\SteamLibrary\steamapps\common\Slay the Spire 2\release_info.json
-[INFO] [Sentry.NET] Initialized: env=playtesters, release=v0.99.1
-[INFO] Steamworks: attempting initialization...
-[INFO] Steam is running: True
-[INFO] Steamworks initialization succeeded!
-[INFO] Steam is enabled, we will write saves to steam storage. Enabled for account: True, app: True 
-[INFO] Registered 8 migrations
-[INFO] Current save versions: PrefsSave v2; ProfileSave v2; SerializableProgress v21; RunHistory v8; SerializableRun v14; SettingsSave v5
-[INFO] Syncing cloud save files to the local save directory
-[WARN] Asset not cached: res://scenes/cards/card.tscn
-[WARN] Asset not cached: res://scenes/cards/holders/grid_card_holder.tscn
-[INFO] AtlasManager: Loaded ui_atlas with 102 sprites
-[INFO] AtlasManager: Loaded compressed with 45 sprites
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\BaseLib\BaseLib.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\Blight\blight.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\HoldUpgradePreview\HoldUpgradePreview.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\IngameChat\typing.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_Potion\mod_manifest.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_ShowCards\mod_manifest.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_Skins\MPSkins.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MintySpire\MintySpire2.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\ModSync\ModSync.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\PenColorPatch\PenColourPatch.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\RitsuLib\mod_manifest.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\UnifiedSavePath\UnifiedSavePath.json
-[INFO] Found mod manifest file F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\Watcher\Watcher.json
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\UnifiedSavePath\UnifiedSavePath.dll
-[INFO] Loading Godot PCK F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\UnifiedSavePath\UnifiedSavePath.pck
-[INFO] Calling initializer method of type UnifiedSavePath.UnifiedSavePathMod for UnifiedSavePath, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'Unified Save Path' (UnifiedSavePath).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\IngameChat\typing.dll
-[INFO] Calling initializer method of type Test.Scripts.Entry for typing, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Calling initializer method of type Typing.ChatMod for typing, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'sts2_typing' (typing).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\RitsuLib\STS2-RitsuLib.dll
-[INFO] Calling initializer method of type STS2RitsuLib.RitsuLibFramework for STS2-RitsuLib, Version=0.0.32.0, Culture=neutral, PublicKeyToken=null
-[INFO] [com.ritsukage.sts2-RitsuLib] Framework ID: com.ritsukage.sts2-RitsuLib
-[INFO] [com.ritsukage.sts2-RitsuLib] Framework Name: RitsuLib
-[INFO] [com.ritsukage.sts2-RitsuLib] Version: 0.0.32
-[INFO] [com.ritsukage.sts2-RitsuLib] Initializing shared framework...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Config] Debug compatibility master is disabled. Sub-flags (only when master on): LocTable=True, UnlockEpoch=True, AncientArchitect=True. Config file: user://steam/76561198870425925/mod_data/com.ritsukage.sts2-RitsuLib/settings.json
-[INFO] [com.ritsukage.sts2-RitsuLib] [RitsuLib-ModSettings] Merged from embedded: STS2RitsuLib.Settings.Localization.ModSettingsUi.eng.json (148 entries, 148 new)
-[INFO] [com.ritsukage.sts2-RitsuLib] [RitsuLib-ModSettings] Total: 148 entries from 1 source(s)
-[INFO] [com.ritsukage.sts2-RitsuLib] [RitsuLib-ModSettings] Successfully reloaded translations for language 'eng' (148 entries)
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] Applying 70 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Critical] archaic_tooth_transcendence_cards_mod - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Critical] archaic_tooth_transcendence_starter_mod - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Critical] archaic_tooth_transcendence_transform_mod - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Critical] touch_of_orobas_refinement_mod - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] act_hook_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] act_transition_lifecycle_RunManager_EnterAct - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] act_transition_lifecycle_RunManager_ProceedFromTerminalRewardsScreen - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] ancient_dialogue_localization_mod_character_append - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] card_model_should_glow_gold_registry - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] card_model_should_glow_red_registry - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardChangedPiles - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardDiscarded - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardDrawn - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardExhausted - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardPlayed - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCardRetained - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCombatEnd - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterCombatVictory - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterDeath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_AfterSideTurnStart - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_BeforeCardPlayed - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_BeforeCombatStart - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_BeforeDeath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] combat_hook_lifecycle_Hook_BeforeSideTurnStart - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] core_initialization_lifecycle_OneTimeInitialization_ExecuteDeferred - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] core_initialization_lifecycle_OneTimeInitialization_ExecuteEssential - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] epoch_lifecycle_SaveManager_ObtainEpoch - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] epoch_lifecycle_SaveManager_RevealEpoch - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] game_node_lifecycle_NGame__EnterTree - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] game_node_lifecycle_NGame__Ready - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] game_over_screen_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] gold_loss_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] health_bar_forecast_ready - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] health_bar_forecast_refresh_foreground - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] health_bar_forecast_refresh_middleground - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] health_bar_forecast_refresh_text - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] loc_table_get_loc_string_debug_compat - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] loc_table_get_raw_text_debug_compat - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] model_registry_lifecycle_ModelDb_Init - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] model_registry_lifecycle_ModelDb_InitIds - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] model_registry_lifecycle_ModelDb_Preload - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] model_registry_lifecycle_ModelIdSerializationCache_Init - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] n_hand_card_holder_flash_hand_outline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] n_hand_card_holder_update_card_hand_outline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] ncontinue_run_info_show_info_model_not_found - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] ncustom_run_load_begin_run_missing_character - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] ndaily_run_load_begin_run_missing_character - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] nmain_menu_continue_run_missing_character - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] nmultiplayer_load_game_begin_run_missing_character - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] nmultiplayer_test_character_paginator_all_characters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] relic_obtained_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] relic_removed_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] reward_hook_lifecycle_Hook_AfterGoldGained - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] reward_hook_lifecycle_Hook_AfterPotionDiscarded - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] reward_hook_lifecycle_Hook_AfterPotionProcured - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] reward_hook_lifecycle_Hook_AfterRewardTaken - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] ritsulib_mod_type_discovery - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] room_exit_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] room_hook_lifecycle_Hook_AfterRoomEntered - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] room_hook_lifecycle_Hook_BeforeRoomEntered - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] run_ended_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] run_lifecycle_RunManager_InitializeNewRun - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] run_lifecycle_RunManager_InitializeSavedRun - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] run_saving_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] save_manager_lifecycle_SaveManager_DeleteProfile - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] save_manager_lifecycle_SaveManager_InitProfileId - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] save_manager_lifecycle_SaveManager_SaveProgressFile - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] save_manager_lifecycle_SaveManager_SwitchProfileId - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] the_architect_load_dialogue_missing_fallback - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] [Optional] unlock_increment_lifecycle - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] Patch application complete: 70 applied, 0 ignored, 0 failed, 70 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - framework core] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] Applying 3 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] [Optional] ritsulib_mod_settings_button_NSettingsScreen__Ready - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] [Optional] ritsulib_mod_settings_button_NSettingsScreen_OnSubmenuOpened - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] [Optional] ritsulib_mod_settings_submenu - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] Patch application complete: 3 applied, 0 ignored, 0 failed, 3 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - settings ui] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] Applying 64 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] card_dynamic_var_tooltips - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_asset_paths_background_layers - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_background_scene_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_generate_background_assets - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_map_background_path_ActModel_get_MapBotBgPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_map_background_path_ActModel_get_MapMidBgPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_map_background_path_ActModel_get_MapTopBgPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_act_rest_site_background_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_affliction_create_overlay - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_affliction_has_overlay - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_affliction_overlay_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_ancient_map_icon_texture_AncientEventModel_get_MapIcon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_ancient_map_icon_texture_AncientEventModel_get_MapIconOutline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_ancient_map_node_asset_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_ancient_run_history_icon_texture_AncientEventModel_get_RunHistoryIcon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_ancient_run_history_icon_texture_AncientEventModel_get_RunHistoryIconOutline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_all_portrait_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_banner_material - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_banner_texture - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_create_overlay - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_frame_material - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_overlay_availability - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_overlay_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_pool_frame_material - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_portrait_availability_CardModel_get_HasBetaPortrait - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_portrait_availability_CardModel_get_HasPortrait - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_portrait_path_CardModel_get_BetaPortraitPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_portrait_path_CardModel_get_PortraitPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_texture_CardModel_get_EnergyIcon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_texture_CardModel_get_Frame - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_card_texture_CardModel_get_PortraitBorder - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_enchantment_intended_icon_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_encounter_boss_node_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_encounter_create_background_assets_custom - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_encounter_create_scene - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_encounter_get_asset_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_encounter_map_node_asset_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_epoch_portrait_path_EpochModel_get_BigPortraitPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_epoch_portrait_path_EpochModel_get_PackedPortraitPath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_background_scene - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_create_vfx - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_get_asset_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_has_vfx - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_initial_portrait - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_event_layout_scene - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_monster_visuals_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_orb_asset_paths - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_orb_icon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_orb_sprite_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_potion_image_path_PotionModel_get_ImagePath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_potion_image_path_PotionModel_get_OutlinePath - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_potion_texture_PotionModel_get_Image - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_potion_texture_PotionModel_get_Outline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_power_icon_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_power_resolved_big_icon_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_power_texture_PowerModel_get_BigIcon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_power_texture_PowerModel_get_Icon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_relic_icon_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_relic_texture_RelicModel_get_BigIcon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_relic_texture_RelicModel_get_Icon - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] content_asset_override_relic_texture_RelicModel_get_IconOutline - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] dynamic_var_tooltip_clone - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] energy_icon_formatter_text_icon_override - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] [Optional] energy_icon_helper_big_icon_override - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] Patch application complete: 64 applied, 0 ignored, 0 failed, 64 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content assets] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] Applying 22 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] card_library_compendium_mod_character_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_arm_paper_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_arm_pointing_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_arm_rock_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_arm_scissors_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_attack_sfx - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_cast_sfx - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_death_sfx - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_energy_counter_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_icon_outline_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_icon_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_icon_texture_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_merchant_anim_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_rest_site_anim_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_select_bg_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_trail_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_transition_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_asset_override_visuals_path - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_combat_spine_override - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_game_over_screen_compatibility - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] character_trail_style_override - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] [Optional] stats_screen_mod_character_sections - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] Patch application complete: 22 applied, 0 ignored, 0 failed, 22 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - character assets] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] Applying 20 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_patch_bootstrap - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] model_id_serialization_cache_dynamic_content - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_achievements - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_acts - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_ancients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_characters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_events - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_monsters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_potion_pools - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_powers - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_relic_pools - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_shared_ancients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_shared_card_pools - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_all_shared_events - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_bad_modifiers - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_debug_afflictions - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_debug_enchantments - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_good_modifiers - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_modded_entry_identity - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] modeldb_orbs - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] Patch application complete: 20 applied, 0 ignored, 0 failed, 20 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] Applying 3 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] [Critical] profile_path_initialized_SaveManager_InitProfileId - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] [Critical] profile_path_initialized_SaveManager_SwitchProfileId - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] [Optional] profile_delete - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] Patch application complete: 3 applied, 0 ignored, 0 failed, 3 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - persistence] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] Applying 13 patches...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] ascension_epoch_reveal_compatibility - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] ascension_one_epoch_compatibility - Ignored (target missing)
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] boss_epoch_compatibility - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] card_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] character_unlock_epoch_runtime_compatibility - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] character_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] elite_epoch_after_combat_fallback - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] elite_epoch_compatibility - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] generated_room_event_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] postrun_character_unlock_epoch_compatibility - Ignored (target missing)
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] potion_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] relic_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] [Optional] shared_ancient_unlock_filter - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] Patch application complete: 11 applied, 2 ignored, 0 failed, 13 total
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - unlocks] All required patches applied; 2 optional patch target(s) were ignored
-[INFO] [com.ritsukage.sts2-RitsuLib] Shared framework initialization complete.
-[INFO] Finished mod initialization for 'RitsuLib' (STS2-RitsuLib).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_Potion\STS2-MultiPlayerPotionView.dll
-[INFO] Calling initializer method of type STS2MultiPlayerPotionView.Main for STS2-MultiPlayerPotionView, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] Mod ID: com.ritsukage.sts2-multiplayerpotionview
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] Version: 0.2.0
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] Initializing mod...
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-MultiPlayerPotionView-ModSettings] Merged from embedded: STS2MultiPlayerPotionView.Settings.Localization.ModSettings.eng.json (14 entries, 14 new)
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-MultiPlayerPotionView-ModSettings] Total: 14 entries from 1 source(s)
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-MultiPlayerPotionView-ModSettings] Successfully reloaded translations for language 'eng' (14 entries)
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] [Patcher - main] Applying 2 patches...
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] [Patcher - main] [Critical] multiplayer_player_state_exit_tree - Success ✓
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] [Patcher - main] [Critical] multiplayer_player_state_ready - Success ✓
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] [Patcher - main] Patch application complete: 2 applied, 0 ignored, 0 failed, 2 total
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] [Patcher - main] All patches applied successfully
-[INFO] [com.ritsukage.sts2-multiplayerpotionview] Mod initialization complete - Mod is now ACTIVE
-[INFO] Finished mod initialization for 'Multiplayer Potion View' (STS2-MultiPlayerPotionView).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_ShowCards\STS2-ShowPlayerHandCards.dll
-[INFO] Calling initializer method of type STS2ShowPlayerHandCards.Main for STS2-ShowPlayerHandCards, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] Mod ID: com.ritsukage.sts2-ShowPlayerHandCards
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] Version: 0.3.0
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] Initializing mod...
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] [Patcher - main] Applying 1 patches...
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] [Patcher - main] [Critical] combat_setup_hand_display - Success ✓
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] [Patcher - main] Patch application complete: 1 applied, 0 ignored, 0 failed, 1 total
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] [Patcher - main] All patches applied successfully
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-ShowPlayerHandCards-ModSettings] Merged from embedded: STS2ShowPlayerHandCards.Settings.Localization.ModSettings.eng.json (16 entries, 16 new)
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-ShowPlayerHandCards-ModSettings] Total: 16 entries from 1 source(s)
-[INFO] [com.ritsukage.sts2-RitsuLib] [STS2-ShowPlayerHandCards-ModSettings] Successfully reloaded translations for language 'eng' (16 entries)
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] Press 'Shift' to toggle hand card display visibility
-[INFO] [com.ritsukage.sts2-ShowPlayerHandCards] Mod initialization complete - Mod is now ACTIVE
-[INFO] Finished mod initialization for 'Show Player Hand Cards' (STS2-ShowPlayerHandCards).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\ModSync\ModSync.dll
-[INFO] Loading Godot PCK F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\ModSync\ModSync.pck
-[INFO] Calling initializer method of type ModSync.MainFile for ModSync, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'ModSync' (ModSync).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\BaseLib\BaseLib.dll
-[INFO] Loading Godot PCK F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\BaseLib\BaseLib.pck
-[INFO] Calling initializer method of type BaseLib.MainFile for BaseLib, Version=0.1.9.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'BaseLib' (BaseLib).
-[INFO] Skipping loading mod Watcher, it is set to disabled in settings
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MP_Skins\MPSkins.dll
-[INFO] Calling initializer method of type MPSkins.MainFile for MPSkins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'MPSkins' (MPSkins).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\PenColorPatch\PenColourPatch.dll
-[INFO] Calling initializer method of type PenColourPatch.MainFile for PenColourPatch, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'Pen Colour Patch' (PenColourPatch).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MintySpire\MintySpire2.dll
-[INFO] Loading Godot PCK F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\MintySpire\MintySpire2.pck
-[INFO] Calling initializer method of type MintySpire2.MainFile for MintySpire2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] Finished mod initialization for 'Minty Spire 2' (MintySpire2).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\HoldUpgradePreview\HoldUpgradePreview.dll
-[INFO] Loading Godot PCK F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\HoldUpgradePreview\HoldUpgradePreview.pck
-[INFO] Calling initializer method of type HoldUpgradePreview.MainFile for HoldUpgradePreview, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] [HoldUpgradePreview] Initialized.
-[INFO] Finished mod initialization for 'Hold Upgrade Preview' (HoldUpgradePreview).
-[INFO] Loading assembly DLL F:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\Blight\blight.dll
-[INFO] Calling initializer method of type Test.Scripts.Entry for blight, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-[INFO] [Blight][SaveLoad] Injected 3 model type(s) into SavedPropertiesTypeCache.
-[INFO] [Blight][SaveLoad] Initialized save/load window with 1 extension(s).
-[INFO] [BLIGHT PATCH] PatchAll 已调用，补丁已加载
-[INFO] BLIGHT MOD LOADED SUCCESSFULLY!
-[INFO] Finished mod initialization for '荒疫' (blight).
-[INFO]  --- RUNNING MODDED! --- Loaded 12 mods (13 total)
-[INFO] [BaseLib] Generating interop methods and properties
-[WARN] [BaseLib] Recommended to add a prefix such as "BlightMod_" to SavedProperty PlatingAmount for compatibility.
-[INFO] Loading locale path=res://localization/eng
-[INFO] Found loc table from mod: eng settings_ui.json. Merging with base loc table
-[INFO] Found loc table from mod: eng static_hover_tips.json. Merging with base loc table
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] Applying 16 dynamic patch(es)...
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_001_Glory_get_AllEvents - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_002_Glory_get_AllAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_003_Glory_GenerateAllEncounters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_004_Glory_GetUnlockedAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_005_Hive_get_AllEvents - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_006_Hive_get_AllAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_007_Hive_GenerateAllEncounters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_008_Hive_GetUnlockedAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_009_Overgrowth_get_AllEvents - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_010_Overgrowth_get_AllAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_011_Overgrowth_GenerateAllEncounters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_012_Overgrowth_GetUnlockedAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_013_Underdocks_get_AllEvents - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_014_Underdocks_get_AllAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_015_Underdocks_GenerateAllEncounters - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] [Critical] dynamic_act_content_016_Underdocks_GetUnlockedAncients - Success ✓
-[INFO] [com.ritsukage.sts2-RitsuLib] [Patcher - content registry] Dynamic patch application complete: 16/16 succeeded
-[INFO] [com.ritsukage.sts2-RitsuLib] [Content] Dynamic act content patching initialized for 4 act type(s).
-[INFO] ModelIdSerializationCache initialized. Categories: 19 Entries: 1666 Epochs: 57 Hash: 1027807217
-[Sentry.GDExtension] Initialized: env=playtesters, release=v0.99.1
-[INFO] AtlasManager: Loaded epoch_atlas with 57 sprites
-[INFO] AtlasManager: Loaded relic_atlas with 336 sprites
-[INFO] AtlasManager: Loaded relic_outline_atlas with 336 sprites
-[INFO] AtlasManager: Loaded power_atlas with 268 sprites
-[INFO] AtlasManager: Loaded card_atlas with 840 sprites
-[INFO] AtlasManager: Loaded potion_atlas with 63 sprites
-[INFO] AtlasManager: Loaded potion_outline_atlas with 63 sprites
-[INFO] AtlasManager: Loaded stats_screen_atlas with 16 sprites
-[INFO] AtlasManager: Loaded intent_atlas with 310 sprites
-[INFO] AtlasManager: Loaded era_atlas with 27 sprites
-[INFO] Profile-scoped data path initialized: user://steam/76561198870425925/profile1
-[INFO] [com.ritsukage.sts2-RitsuLib] [Persistence] ProfileManager initialized with profile ID: 1
-[INFO] [Sentry.NET] Platform branch: public, sample rate: 10 %
-[INFO] AtlasManager: Loaded controller_atlas with 112 sprites
-[INFO] Applying display settings...
-  FULLSCREEN: True
-  ASPECT_RATIO: (SixteenByNine)
-  TARGET_DISPLAY: (0)
-  WINDOW_SIZE: (2560, 1440)
-  POSITION: (-1, -1)
-[INFO] [Display] Min size: (64, 64) Max size: (16384, 16384)
-[INFO] [Display] Setting FULLSCREEN on Display: 1 of 3
-[INFO] Window changed! New size: (1918, 1080)
-[INFO] Window changed! New size: (1934, 1119)
-[INFO] Window changed! New size: (2560, 1440)
-[INFO] VSync: Off
-[INFO] Wrote 3781 bytes to path=user://steam/76561198870425925/settings.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 3781 bytes to settings.save in steam remote store
-[INFO] === Godot OS Debug Information ===
-Timestamp: 04.04.2026 19:28:02
-OS: Windows
-OS Version: 10.0.26200
-Distribution Name: Windows
-Device Model: B550 AORUS ELITE V2
-Is Debug Build: False
-Is Sandboxed: False
-Executable Path: F:/SteamLibrary/steamapps/common/Slay the Spire 2/SlayTheSpire2.exe
-Data Directory: C:/Users/sorid/AppData/Roaming
-User Data Directory: C:/Users/sorid/AppData/Roaming/SlayTheSpire2
-Command Line Args: 
-User Command Line Args: 
-OS Locale: en_US
-OS Language: en
-Game Locale: en_US
-Is UserFS Persistent: True
-Is Stdout Verbose: False
-Is Low Processor Usage Mode: False
-Architecture: x86_64
-Engine Version: 4.5.1-m.8 (custom_build)
-Is Editor: False
-Release Version: v0.99.1
-Release Commit: 7ac1f450
-Release Date: 14.03.2026 3:40:28
-Processor Count: 16
-Processor Name: AMD Ryzen 7 5800X 8-Core Processor
-Rendering device name: NVIDIA GeForce RTX 3070
-  Graphics adapter 0: NVIDIA GeForce RTX 3070
-  version: 32.0.15.0
-  Graphics adapter 1: Microsoft Basic Render Driver
-  version: 10.0.26100.0
-Screen info (primary 0):
-  Index 0: Size: (2560, 1440) Orientation: Landscape Scale: 1 DPI: 96 Refresh Rate: 59,951
-  Index 1: Size: (1920, 1080) Orientation: Landscape Scale: 1 DPI: 96 Refresh Rate: 59,951
-  Index 2: Size: (2560, 1440) Orientation: Landscape Scale: 1 DPI: 96 Refresh Rate: 59,951
-Video Memory Used: 0,0B
-Memory Info:
-  physical: 15,9GB
-  free: 6,2GB
-  available: 26,4GB
-  stack: 8,0MB
-  Static Memory Usage: 0,0B
-  Static Memory Peak Usage: 0,0B
-Important Environment Variables:
-  PATH: C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Program Files (x86)\Razer Chroma SDK\bin;C:\Program Files\Razer Chroma SDK\bin;C:\Program Files (x86)\Razer\ChromaBroadcast\bin;C:\Program Files\Razer\ChromaBroadcast\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Windows\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\sorid\AppData\Local\Microsoft\WindowsApps;
-  GODOT_ROOT_DIR: 
-  HOME: 
-  DYLD_LIBRARY_PATH: 
-  LD_LIBRARY_PATH: 
-
-[INFO] Preloading 'MainMenuEssentials' assets... count=7 vfx=0
-[INFO] SteamStatsManager: User stats received
-[INFO] SteamStatsManager: Global stats received (found=True), architect damage = 105739992023
-[INFO] Preloading 'MainMenuEssentials' Complete: assets=7 time_elapsed=127ms
-[INFO] [com.ritsukage.sts2-RitsuLib] [RitsuLib-ModSettings] Subscribed to locale change notifications
-[WARN] Asset not cached: res://themes/settings_screen_line_header.tres
-[WARN] Asset not cached: res://themes/kreon_regular_shared.tres
-[WARN] Asset not cached: res://themes/kreon_bold_shared.tres
-[WARN] Asset not cached: res://images/ui/reward_screen/reward_skip_button.png
-[WARN] Asset not cached: res://themes/kreon_bold_glyph_space_two.tres
-[WARN] Asset not cached: res://scenes/ui/selection_reticle.tscn
-[INFO] [Startup] Time to main menu (Godot ticks): 4364ms
-[INFO] [Startup] Time to main menu: 4 372ms
-[INFO] [Startup] Resource stats (main menu loaded (essential)): StaticMem=0B, VRAM=344,2MB, Objects=8 175, Resources=476, Nodes=1 621, CachedAssets=15
-[INFO] Unloading 8 missed cache assets
-[INFO] Command line: 
-[INFO] Preloading 'Common' assets... count=683 vfx=86
-[INFO] [Startup] Resource stats (main menu loaded (complete)): StaticMem=0B, VRAM=492,3MB, Objects=8 167, Resources=469, Nodes=1 619, CachedAssets=5
-[INFO] Preloading 'Common' Complete: assets=769 time_elapsed=1 916ms
-[INFO] Window changed! New size: (2558, 1440)
-[WARN] Asset not cached: res://scenes/screens/multiplayer_submenu.tscn
-[INFO] Limiting background FPS to 30
-[INFO] Restored foreground FPS
-[INFO] Wrote 3781 bytes to path=user://steam/76561198870425925/settings.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 3781 bytes to settings.save in steam remote store
-[INFO] Wrote 242 bytes to path=user://steam/76561198870425925/profile1\saves\prefs.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 242 bytes to profile1/saves/prefs.save in steam remote store
+[VERYDEBUG] [ActionQueueSet] No action is ready
+[DEBUG] [NetMessageBus] Received message ActionEnqueuedMessage PlayerID: 7656119947600861 Action: MoveToMapCoordAction to MapCoord (2, 5) Source Location: act 2 coord (5, 3) room 0 , sending to 1 handlers
+[VERYDEBUG] [RunLocationTargetedMessageBuffer] Handling map-targeted message ActionEnqueuedMessage PlayerID: 7656119947600861 Action: MoveToMapCoordAction to MapCoord (2, 5) Source Location: act 2 coord (5, 3) room 0  from 7656119947600861 for location act 2 coord (5, 3) room 0
+[DEBUG] [ActionQueueSynchronizer] Received handle action enqueued message ActionEnqueuedMessage PlayerID: 7656119947600861 Action: MoveToMapCoordAction to MapCoord (2, 5) Source Location: act 2 coord (5, 3) room 0  at 09:25:27
+[DEBUG] [ActionQueueSynchronizer] Enqueueing action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) from owner 7656119947600861
+[DEBUG] [ActionQueueSet] Enqueueing action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) to player queue owned by 7656119947600861
+[DEBUG] [ActionExecutor] Action queue changed, beginning ExecuteActions
+[VERYDEBUG] [ActionQueueSet] Attempting to find ready action
+[VERYDEBUG] [ActionQueueSet] Action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) with id 21 belonging to 7656119947600861 becomes new ready action
+[VERYDEBUG] [ActionQueueSet] Queue for player 76561199476008614 is empty
+[VERYDEBUG] [ActionQueueSet] Got ready action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) (21)
+[DEBUG] [ActionExecutor] Executing action: MoveToMapCoordAction 7656119947600861 MapCoord (2, 5)
+[VERYDEBUG] [GameAction] Action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) began executing
+[VERYDEBUG] [GameAction] Action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5) finished execution
+[DEBUG] [ActionExecutor] Completed execution of action MoveToMapCoordAction 7656119947600861 MapCoord (2, 5), attempting to find new action
+[VERYDEBUG] [ActionQueueSet] Attempting to find ready action
+[VERYDEBUG] [ActionQueueSet] Queue for player 7656119947600861 is empty
+[VERYDEBUG] [ActionQueueSet] Queue for player 76561199476008614 is empty
+[VERYDEBUG] [ActionQueueSet] No action is ready
+[DEBUG] [NetQualityTracker] Connection statistics at 09:25:28:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.104008. Packet Loss: 0.
+[DEBUG] [CombatStateSynchronizer] Broadcasting combat sync message to all peers
+[DEBUG] [CombatStateSynchronizer] Waiting to receive all sync messages from all clients
+[DEBUG] [CombatStateSynchronizer] Received sync player message from 7656119947600861
+[DEBUG] [CombatStateSynchronizer] Received sync RNG message from 7656119947600861
+[WARN] SteamRemoteStorage.BeginFileWriteBatch returned false (a batch may already be in progress)
+[INFO] Wrote 207599 bytes to path=user://steam/76561199476008614/modded/profile1\saves\progress.save save_dir=user://steam/76561199476008614
+[INFO] Wrote 207599 bytes to modded/profile1/saves/progress.save in steam remote store
+[DEBUG] [ActionExecutor] Pausing queue
+[DEBUG] [lemon.reward] Reset: cleared all rewards
+[DEBUG] [lemon.reward] Cleared all card rewards on entering new room
+[INFO] Preloading 'Event Room' assets... count=0 vfx=0
+[INFO] Preloading 'Event Room' Complete: assets=0 time_elapsed=18ms
+[DEBUG] [EventSynchronizer] Beginning event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER, shared: False
+[VERYDEBUG] [EventSynchronizer] Event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER began for player 7656119947600861 with options: EventOption title: 获取 description: 所有卡牌获得一个[red]负面附魔[/red]。并用[green]正面附魔[/green]填满剩余附魔槽位。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GAIN,EventOption title: 舍去 description: 失去[red]10%[/red]最大生命值上限。删除[blue]2[/blue]张牌。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[VERYDEBUG] [EventSynchronizer] Event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER began for player 76561199476008614 with options: EventOption title: 获取 description: 所有卡牌获得一个[red]负面附魔[/red]。并用[green]正面附魔[/green]填满剩余附魔槽位。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GAIN,EventOption title: 舍去 description: 失去[red]10%[/red]最大生命值上限。删除[blue]2[/blue]张牌。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[DEBUG] [RunLocationTargetedMessageBuffer] Run location changed to act 2 coord (2, 5) room 0 (previously at: act 2 coord (5, 3) room 0), checking if we have enqueued messages
+[DEBUG] [ActionExecutor] Un-pausing queue
+[DEBUG] [RunLocationTargetedMessageBuffer] Run location changed to act 2 coord (2, 5) room 0 (previously at: act 2 coord (2, 5) room 0), checking if we have enqueued messages
+[VERYDEBUG] [RunLocationTargetedMessageBuffer] Handling map-targeted message OptionIndexChosenMessage type Event index 1 from 7656119947600861 for location act 2 coord (2, 5) room 0
+[DEBUG] [EventSynchronizer] Received OptionIndexChosenMessage from player 7656119947600861 for event option index 1
+[DEBUG] [EventSynchronizer] Option index 1 chosen for player 7656119947600861 in event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER. Choice key: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[WARN] [Blight][EnchantTrace] CardModel.EnchantInternal called: card=CARD.BASH, type=Attack, basicStrikeOrDefend=False, unplayable=False, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE_ENCHANTMENT, enchantType=BlightSwordDanceEnchantment, isBlightEnchant=True, amount=4, stack=at System.Environment.get_StackTrace() | at BlightMod.Enchantments.Patches.CardModelEnchantInternalTracePatch.Prefix(CardModel __instance, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.EnchantInternal_Patch1(CardModel this, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.DeepCloneFields() | at MegaCrit.Sts2.Core.Models.AbstractModel.MutableClone() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.UpdateCardModel() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.Create(NCard cardNode) | at MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid.InitGrid()
+Loading resource: res://images/atlases/card_atlas.sprites/ironclad/bash.tres
+Loading resource: res://images/powers/double_damage_power.png
+Loading resource: res://.godot/imported/double_damage_power.png-9c1cf3f56cf086eaa758f9598583456d.s3tc.ctex
+Loading resource: res://images/atlases/card_atlas.sprites/curse/normality.tres
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[WARN] Asset not cached: res://images/atlases/ui_atlas.sprites/top_bar/top_bar_deck.tres
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[DEBUG] [EventSynchronizer] Local player chose event option index 1
+[DEBUG] [EventSynchronizer] Option index 1 chosen for player 76561199476008614 in event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER. Choice key: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[DEBUG] [NetQualityTracker] Connection statistics at 09:25:48:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.322853. Packet Loss: 0.002305843.
 [WARN] Asset not cached: res://images/atlases/ui_atlas.sprites/top_bar/top_bar_settings.tres
-[WARN] Asset not cached: res://scenes/screens/modding/modding_screen_row.tscn
-[WARN] Asset not cached: res://images/ui/mods/folder.png
-[INFO] Wrote 3781 bytes to path=user://steam/76561198870425925/settings.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 3781 bytes to settings.save in steam remote store
-[INFO] Wrote 242 bytes to path=user://steam/76561198870425925/profile1\saves\prefs.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 242 bytes to profile1/saves/prefs.save in steam remote store
-[INFO] Limiting background FPS to 30
-[INFO] Restored foreground FPS
-[WARN] Asset not cached: res://scenes/screens/singleplayer_submenu.tscn
-[INFO] Max ascension changed to 5
-[INFO] Max ascension changed to 5
-[INFO] CHARACTER.IRONCLAD ascension set to preferred: 3
-[WARN] Asset not cached: res://scenes/creature_visuals/ironclad.tscn
-[INFO] [StartRunLobby (1)] Local player 1 is ready
-[INFO] Embarking on a singleplayer IRONCLAD run. Ascension: 3 Seed: 5490YEZVBG
-[INFO] Preloading 'characters=IRONCLAD' assets... count=8 vfx=9
-[INFO] Preloading 'characters=IRONCLAD' Complete: assets=17 time_elapsed=650ms
-[INFO] Preloading 'Act=UNDERDOCKS' assets... count=8 vfx=0
-[INFO] Preloading 'Act=UNDERDOCKS' Complete: assets=8 time_elapsed=17ms
-ERROR: System.ObjectDisposedException: Cannot access a disposed object.
-Object name: 'Godot.FontVariation'.
-   at Godot.GodotObject.GetPtr(GodotObject instance)
-   at Godot.Control.AddThemeFontOverride(StringName name, Font font)
-   at MPSkins.Patches.ApplyLabelStyle(Label label, Int32 fontSize)
-   at MPSkins.Patches.BuildSkinPickerVbox(Action`1 onCycle)
-   at MPSkins.Patches.MapScreenReady(NMapScreen __instance)
-   at MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen._Ready_Patch1(NMapScreen this)
-   at Godot.Node.InvokeGodotClassMethod(godot_string_name& method, NativeVariantPtrArgs args, godot_variant& ret)
-   at Godot.Control.InvokeGodotClassMethod(godot_string_name& method, NativeVariantPtrArgs args, godot_variant& ret)
-   at MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.InvokeGodotClassMethod(godot_string_name& method, NativeVariantPtrArgs args, godot_variant& ret)
-   at Godot.Bridge.CSharpInstanceBridge.Call(IntPtr godotObjectGCHandle, godot_string_name* method, godot_variant** args, Int32 argCount, godot_variant_call_error* refCallError, godot_variant* ret)
-   at: void Godot.NativeInterop.ExceptionUtils.LogException(System.Exception) (:0)
-   C# backtrace (most recent call first):
-       [0] void Godot.GD.PushError(string)
-       [1] void Godot.NativeInterop.ExceptionUtils.LogException(System.Exception)
-       [2] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*)
-       [3] void Godot.NativeCalls.godot_icall_3_864(nint, nint, nint, Godot.NativeInterop.godot_bool, int)
-       [4] void MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely(Godot.Node, Godot.Node)
-       [5] void MegaCrit.Sts2.Core.Nodes.NSceneContainer.SetCurrentScene(Godot.Control)
-       [6] void MegaCrit.Sts2.Core.Nodes.NGame+<StartRun>d__139.MoveNext()
-       [7] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.ExecutionContextCallback(object)
-       [8] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
-       [9] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
-       [10] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext()
-       [11] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
-       [12] void System.Threading.Tasks.Task.RunContinuations(object)
-       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
-       [14] void MegaCrit.Sts2.Core.Assets.PreloadManager+<LoadActAssets>d__12.MoveNext()
-       [15] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.ExecutionContextCallback(object)
-       [16] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
-       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
-       [18] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext()
-       [19] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
-       [20] void System.Threading.Tasks.Task.RunContinuations(object)
-       [21] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
-       [22] bool System.Threading.Tasks.TaskCompletionSource`1.TrySetResult(TResult)
-       [23] void MegaCrit.Sts2.Core.Assets.AssetLoadingSession.Process()
-       [24] void MegaCrit.Sts2.Core.Nodes.NAssetLoader._Process(double)
-       [25] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
-       [26] bool MegaCrit.Sts2.Core.Nodes.NAssetLoader.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
-       [27] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*)
-[WARN] Asset not cached: res://themes/settings_screen_line_header.tres
-[WARN] Asset not cached: res://themes/kreon_regular_shared.tres
-[WARN] Asset not cached: res://themes/kreon_bold_shared.tres
-[WARN] Asset not cached: res://images/ui/reward_screen/reward_skip_button.png
-[WARN] Asset not cached: res://themes/kreon_bold_glyph_space_two.tres
-[WARN] Asset not cached: res://scenes/ui/selection_reticle.tscn
-[WARN] Asset not cached: res://scenes/ui/top_bar/top_bar_modifier.tscn
-[WARN] Asset not cached: res://images/powers/artifact_power.png
-[WARN] Asset not cached: res://images/powers/strength_power.png
-[INFO] Preloading 'Act=UNDERDOCKS' assets... count=0 vfx=0
-[INFO] Preloading 'Act=UNDERDOCKS' Complete: assets=0 time_elapsed=12ms
-[INFO] Wrote 223715 bytes to path=user://steam/76561198870425925/profile1\saves\progress.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 223715 bytes to profile1/saves/progress.save in steam remote store
-[INFO] Wrote 44210 bytes to path=user://steam/76561198870425925/profile1\saves\current_run.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 44210 bytes to profile1/saves/current_run.save in steam remote store
-[INFO] Preloading 'Event Room' assets... count=2 vfx=0
-[INFO] Preloading 'Event Room' Complete: assets=2 time_elapsed=121ms
-[WARN] Asset not cached: res://scenes/vfx/vfx_cross_heal_fullscreen.tscn
-[INFO] [BaseLib] Checking for additional interactions with NEOW
-[WARN] Asset not cached: res://scenes/events/ancient_dialogue_line.tscn
-[WARN] Asset not cached: res://scenes/ui/card_hover_tip.tscn
-[INFO] Wrote 223715 bytes to path=user://steam/76561198870425925/profile1\saves\progress.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 223715 bytes to profile1/saves/progress.save in steam remote store
-[INFO] Wrote 46399 bytes to path=user://steam/76561198870425925/profile1\saves\current_run.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 46399 bytes to profile1/saves/current_run.save in steam remote store
-[INFO] Player vote changed for 1: ->MapVote (gen: 1 coord: (3, 1))
-[INFO] Wrote 223715 bytes to path=user://steam/76561198870425925/profile1\saves\progress.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 223715 bytes to profile1/saves/progress.save in steam remote store
-[INFO] Wrote 46457 bytes to path=user://steam/76561198870425925/profile1\saves\current_run.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 46457 bytes to profile1/saves/current_run.save in steam remote store
-[INFO] Preloading 'Combat Room' assets... count=9 vfx=0
-[INFO] Preloading 'Combat Room' Complete: assets=9 time_elapsed=47ms
-[INFO] Creating NCombatRoom with mode=ActiveCombat encounter=CORPSE_SLUGS_WEAK.
-[WARN] Asset not cached: res://images/powers/ravenous_power.png
-[INFO] Player 1 playing card BASH (targeting Corpse Slug (index 1))
-[WARN] Asset not cached: res://images/powers/vulnerable_power.png
-[INFO] Player 1 playing card STRIKE_IRONCLAD (targeting Corpse Slug (index 1))
-[INFO] Monster CORPSE_SLUG performing move GLOMP_MOVE
-[INFO] Monster CORPSE_SLUG performing move GOOP_MOVE
-[WARN] Asset not cached: res://images/powers/frail_power.png
-[INFO] Limiting background FPS to 30
-[INFO] Restored foreground FPS
-[INFO] Player 1 playing card STRIKE_IRONCLAD (targeting Corpse Slug (index 1))
-[INFO] Player 1 playing card STRIKE_IRONCLAD (targeting Corpse Slug (index 1))
-[WARN] No player or pet creature found in creatures list! If you're calling a developer console command or you're in a test, this is okay, but it's probably a bug outside of tests. Falling back to null run state.
-[WARN] Asset not cached: res://images/atlases/intent_atlas.sprites/intent_stun.tres
-[INFO] Player 1 playing card NEOWS_FURY (targeting Corpse Slug (index 1))
-[INFO] Monster CORPSE_SLUG performing move STUNNED
-[INFO] Limiting background FPS to 30
-[INFO] Restored foreground FPS
-[INFO] Player 1 playing card BASH (targeting Corpse Slug (index 1))
-[INFO] Player 1 playing card STRIKE_IRONCLAD (targeting Corpse Slug (index 1))
-[INFO] Monster CORPSE_SLUG performing move WHIP_SLAP_MOVE
-[INFO] Player 1 playing card STRIKE_IRONCLAD (targeting Corpse Slug (index 1))
-[WARN] No player or pet creature found in creatures list! If you're calling a developer console command or you're in a test, this is okay, but it's probably a bug outside of tests. Falling back to null run state.
-[WARN] Warning: Packet writer is growing from 1024 bytes to 2048 bytes!
-[WARN] Warning: Packet writer is growing from 2048 bytes to 4096 bytes!
-[WARN] Warning: Packet writer is growing from 4096 bytes to 8192 bytes!
-[WARN] Warning: Packet writer is growing from 8192 bytes to 16384 bytes!
-[INFO] Wrote 47480 bytes to path=user://steam/76561198870425925/profile1\saves\current_run.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 47480 bytes to profile1/saves/current_run.save in steam remote store
-[INFO] CHARACTER.IRONCLAD has won against encounter ENCOUNTER.CORPSE_SLUGS_WEAK. That's 11 wins
-[INFO] CHARACTER.IRONCLAD has killed a MONSTER.CORPSE_SLUG. That's 30 kills
-[INFO] CHARACTER.IRONCLAD has killed a MONSTER.CORPSE_SLUG. That's 31 kills
-[INFO] Wrote 223715 bytes to path=user://steam/76561198870425925/profile1\saves\progress.save save_dir=user://steam/76561198870425925
-[INFO] Wrote 223715 bytes to profile1/saves/progress.save in steam remote store
-[INFO] [Blight][Forge] Reward tier roll=0,088, isElite=False, isMutant=True, tier=Uncommon
-[INFO] Card rarity: Rolled 0,33537814, need < -0,0351 for rare (offset = -0,05)
-[INFO] Card rarity: Rolled 0,2547173, need < -0,030100003 for rare (offset = -0,045)
-[INFO] Card rarity: Rolled 0,29316637, need < -0,025100004 for rare (offset = -0,040000003)
-[INFO] [Blight][EnchantTrace] TryApply success(single): source=CardReward.Roll(isElite=False,isMutant=True,rolled=Uncommon), card=CARD.HEADBUTT, enchant=ENCHANTMENT.BLIGHT_PERFECT_ENCHANTMENT, amount=1, rarity=Uncommon
-[INFO] [Blight][EnchantTrace] TryApply success: source=CardReward.Roll(isElite=False,isMutant=True,rolled=Uncommon), card=CARD.HEADBUTT, enchant=ENCHANTMENT.BLIGHT_WOUND1_ENCHANTMENT, amount=2, rarity=Rare
-[INFO] [Blight][EnchantTrace] TryApply success: source=MutantCurse.Normal.Primary, card=CARD.HEADBUTT, enchant=ENCHANTMENT.BLIGHT_DOOM6_ENCHANTMENT, amount=1, rarity=Uncommon
-[INFO] [Blight][EnchantTrace] TryApply success(single): source=CardReward.Roll(isElite=False,isMutant=True,rolled=Uncommon), card=CARD.INFLAME, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE2_ENCHANTMENT, amount=2, rarity=Uncommon
-[INFO] [Blight][EnchantTrace] TryApply success: source=CardReward.Roll(isElite=False,isMutant=True,rolled=Rare), card=CARD.INFLAME, enchant=ENCHANTMENT.BLIGHT_ADROIT4_ENCHANTMENT, amount=1, rarity=Common
-[INFO] [Blight][EnchantTrace] TryApply success: source=MutantCurse.Normal.Primary, card=CARD.INFLAME, enchant=ENCHANTMENT.BLIGHT_DOOM1_ENCHANTMENT, amount=1, rarity=Common
-[INFO] [Blight][EnchantTrace] TryApply success(single): source=CardReward.Roll(isElite=False,isMutant=True,rolled=Common), card=CARD.INFERNAL_BLADE, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE1_ENCHANTMENT, amount=1, rarity=Common
-[INFO] [Blight][EnchantTrace] TryApply success: source=CardReward.Roll(isElite=False,isMutant=True,rolled=Common), card=CARD.INFERNAL_BLADE, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE1_ENCHANTMENT, amount=1, rarity=Common
-[INFO] [Blight][EnchantTrace] TryApply success: source=MutantCurse.Normal.Primary, card=CARD.INFERNAL_BLADE, enchant=ENCHANTMENT.BLIGHT_PAIN1_ENCHANTMENT, amount=1, rarity=Common
-[INFO] [Blight][Forge] Rolled utility option tier=Uncommon, title=Sever Attachment, description=Remove a card from your deck.
-[INFO] [Blight][Forge] Option[0] title=Blight Infusion, desc=Enchant a playable card with Sword Dance 2., rarity=Uncommon
-[INFO] [Blight][Forge] Option[1] title=Blight Infusion, desc=Enchant a playable card with Vigorous 6., rarity=Uncommon
-[INFO] [Blight][Forge] Option[2] title=Sever Attachment, desc=Remove a card from your deck., rarity=Uncommon
-[INFO] [Blight][Forge] OnSelect begin: baseTier=Uncommon, optionCount=3
-[INFO] [Blight][ForgeDebug] Registry.Register card=CARD.STRIKE_IRONCLAD hash=27491030 option=Blight Infusion count=1
-[INFO] [Blight][ForgeDebug] Registry.Register card=CARD.STRIKE_IRONCLAD hash=12180933 option=Blight Infusion count=2
-[INFO] [Blight][ForgeDebug] Registry.Register card=CARD.STRIKE_IRONCLAD hash=47131505 option=Sever Attachment count=3
-[INFO] [Blight][ForgeDebug] Patch.Rarity HIT card=CARD.STRIKE_IRONCLAD hash=27491030 optionRarity=Uncommon registryCount=3
-[INFO] [Blight][ForgeDebug] Patch.Title HIT card=CARD.STRIKE_IRONCLAD hash=27491030 option=Blight Infusion registryCount=3
-[INFO] [Blight][ForgeDebug] Patch.Rarity HIT card=CARD.STRIKE_IRONCLAD hash=12180933 optionRarity=Uncommon registryCount=3
-[INFO] [Blight][ForgeDebug] Patch.Title HIT card=CARD.STRIKE_IRONCLAD hash=12180933 option=Blight Infusion registryCount=3
-[INFO] [Blight][ForgeDebug] Patch.Rarity HIT card=CARD.STRIKE_IRONCLAD hash=47131505 optionRarity=Uncommon registryCount=3
-[INFO] [Blight][ForgeDebug] Patch.Title HIT card=CARD.STRIKE_IRONCLAD hash=47131505 option=Sever Attachment registryCount=3
-[WARN] Asset not cached: res://images/enchantments/vigorous.png
-[INFO] [Blight][Forge] Executing option: Sever Attachment | Remove a card from your deck.
-[INFO] [Blight][Forge] Execute utility option kind=Remove, rarity=Uncommon
-[INFO] [Blight][Forge] Utility remove canceled.
-[INFO] [Blight][Forge] Forge reward choice execution returned false: Sever Attachment (Uncommon).
-[INFO] [Blight][Forge] Cleaning temporary choice cards: 3
-[INFO] [Blight][ForgeDebug] Registry.Unregister card=CARD.STRIKE_IRONCLAD hash=27491030 removed=True count=2
-[INFO] [Blight][ForgeDebug] Registry.Unregister card=CARD.STRIKE_IRONCLAD hash=12180933 removed=True count=1
-[INFO] [Blight][ForgeDebug] Registry.Unregister card=CARD.STRIKE_IRONCLAD hash=47131505 removed=True count=0
-[INFO] [Blight][ForgeDebug] Registry.Clear before=0 after=0
-[INFO] [Blight][Forge] NRewardsScreen.RewardSkippedFrom fired for forge reward.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:08:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.254402. Packet Loss: 5.871358E-13.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:28:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.340992. Packet Loss: 1.1960165E-22.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:48:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 32.999634. Packet Loss: 2.4363289E-32.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:08:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.513863. Packet Loss: 4.963E-42.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:28:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.00332. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:48:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.488007. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:28:08:
+[DEBUG] [NetQualityTracker]     7656119947600861 - Ping: 33.004265. Packet Loss: 3E-45.
+
+
+
+
+
+ to find new action
+[VERYDEBUG] [ActionQueueSet] Attempting to find ready action
+[VERYDEBUG] [ActionQueueSet] Queue for player 7656119947600861 is empty
+[VERYDEBUG] [ActionQueueSet] Queue for player 76561199476008614 is empty
+[VERYDEBUG] [ActionQueueSet] No action is ready
+[DEBUG] [NetQualityTracker] Connection statistics at 09:25:28:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.19173. Packet Loss: 3.6855107E-19.
+[DEBUG] [CombatStateSynchronizer] Broadcasting combat sync message to all peers
+[DEBUG] [CombatStateSynchronizer] Waiting to receive all sync messages from all clients
+[DEBUG] [CombatStateSynchronizer] Received sync player message from 76561199476008614
+[INFO] Wrote 207561 bytes to path=user://steam/76561199476008614/modded/profile1\saves\progress.save save_dir=user://steam/76561199476008614
+[INFO] Wrote 207561 bytes to modded/profile1/saves/progress.save in steam remote store
+[INFO] Wrote 73237 bytes to path=user://steam/76561199476008614/modded/profile1\saves\current_run_mp.save save_dir=user://steam/76561199476008614
+[INFO] Wrote 73237 bytes to modded/profile1/saves/current_run_mp.save in steam remote store
+[WARN] SteamRemoteStorage.EndFileWriteBatch returned false (no batch was in progress)
+[DEBUG] [ActionExecutor] Pausing queue
+[DEBUG] [lemon.reward] Reset: cleared all rewards
+[DEBUG] [lemon.reward] Cleared all card rewards on entering new room
+[INFO] Preloading 'Event Room' assets... count=0 vfx=0
+[INFO] Preloading 'Event Room' Complete: assets=0 time_elapsed=30ms
+[DEBUG] [EventSynchronizer] Beginning event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER, shared: False
+[VERYDEBUG] [EventSynchronizer] Event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER began for player 7656119947600861 with options: EventOption title: 获取 description: 所有卡牌获得一个[red]负面附魔[/red]。并用[green]正面附魔[/green]填满剩余附魔槽位。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GAIN,EventOption title: 舍去 description: 失去[red]10%[/red]最大生命值上限。删除[blue]2[/blue]张牌。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[VERYDEBUG] [EventSynchronizer] Event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER began for player 76561199476008614 with options: EventOption title: 获取 description: 所有卡牌获得一个[red]负面附魔[/red]。并用[green]正面附魔[/green]填满剩余附魔槽位。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GAIN,EventOption title: 舍去 description: 失去[red]10%[/red]最大生命值上限。删除[blue]2[/blue]张牌。 textKey: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[DEBUG] [RunLocationTargetedMessageBuffer] Run location changed to act 2 coord (2, 5) room 0 (previously at: act 2 coord (5, 3) room 0), checking if we have enqueued messages
+[DEBUG] [ActionExecutor] Un-pausing queue
+[DEBUG] [RunLocationTargetedMessageBuffer] Run location changed to act 2 coord (2, 5) room 0 (previously at: act 2 coord (2, 5) room 0), checking if we have enqueued messages
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[DEBUG] [EventSynchronizer] Local player chose event option index 1
+[DEBUG] [EventSynchronizer] Option index 1 chosen for player 7656119947600861 in event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER. Choice key: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+[WARN] [Blight][EnchantTrace] CardModel.EnchantInternal called: card=CARD.BASH, type=Attack, basicStrikeOrDefend=False, unplayable=False, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE_ENCHANTMENT, enchantType=BlightSwordDanceEnchantment, isBlightEnchant=True, amount=4, stack=at System.Environment.get_StackTrace() | at BlightMod.Enchantments.Patches.CardModelEnchantInternalTracePatch.Prefix(CardModel __instance, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.EnchantInternal_Patch1(CardModel this, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.DeepCloneFields() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.UpdateCardModel() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.Create(NCard cardNode) | at MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid.InitGrid() | at MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid.InitGrid(Task taskToWaitOn)
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[WARN] [Blight][EnchantTrace] CardModel.EnchantInternal called: card=CARD.BASH, type=Attack, basicStrikeOrDefend=False, unplayable=False, enchant=ENCHANTMENT.BLIGHT_SWORD_DANCE_ENCHANTMENT, enchantType=BlightSwordDanceEnchantment, isBlightEnchant=True, amount=4, stack=at System.Environment.get_StackTrace() | at BlightMod.Enchantments.Patches.CardModelEnchantInternalTracePatch.Prefix(CardModel __instance, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.EnchantInternal_Patch1(CardModel this, EnchantmentModel enchantment, Decimal amount) | at MegaCrit.Sts2.Core.Models.CardModel.DeepCloneFields() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.UpdateCardModel() | at MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder.Create(NCard cardNode) | at MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid.InitGrid() | at MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid.InitGrid(Task taskToWaitOn)
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[WARN] Asset not cached: res://images/atlases/ui_atlas.sprites/top_bar/top_bar_deck.tres
+[VERYDEBUG] [RunLocationTargetedMessageBuffer] Handling map-targeted message OptionIndexChosenMessage type Event index 1 from 76561199476008614 for location act 2 coord (2, 5) room 0
+[DEBUG] [EventSynchronizer] Received OptionIndexChosenMessage from player 76561199476008614 for event option index 1
+[DEBUG] [EventSynchronizer] Option index 1 chosen for player 76561199476008614 in event EVENT.BLIGHTMOD-BLIGHT_NEED_POWER. Choice key: BLIGHT_NEED_POWER.pages.INITIAL.options.GIVE_UP
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+Loading resource: res://src/Core/Nodes/HoverTips/NHoverTipCardContainer.cs
+[DEBUG] [NetQualityTracker] Connection statistics at 09:25:48:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.06988. Packet Loss: 1.1730495E-28.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:08:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.25302. Packet Loss: 2.389544E-38.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:28:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.08238. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:26:48:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.500847. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:08:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.384544. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:28:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.000008. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:27:48:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.56707. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:28:08:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 35.267567. Packet Loss: 3E-45.
+[DEBUG] [NetQualityTracker] Connection statistics at 09:28:28:
+[DEBUG] [NetQualityTracker]     76561199476008614 - Ping: 33.361607. Packet Loss: 3E-45.
+
+
+

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
@@ -73,10 +73,10 @@ public sealed class SoulFyshBlightAI : IBlightMonsterAI
             CardPileAddResult[] statusCards = new CardPileAddResult[BeckonMoveAmount];
 
             CardModel card = soulFysh.CombatState.CreateCard<Beckon>(player);
-            statusCards[0] = await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
+            statusCards[0] = await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(card, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
 
             CardModel card2 = soulFysh.CombatState.CreateCard<Beckon>(player);
-            statusCards[1] = await CardPileCmd.AddGeneratedCardToCombat(card2, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
+            statusCards[1] = await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(card2, PileType.Draw, addedByPlayer: false, CardPilePosition.Random);
 
             if (LocalContext.IsMe(player))
             {

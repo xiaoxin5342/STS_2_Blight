@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -29,6 +29,6 @@ public sealed class BlightPrideCurse : CardModel
     public override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
         CardModel copy = base.CombatState.CreateCard<BlightPrideCurse>(base.Owner);
-        await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Draw, addedByPlayer: true, CardPilePosition.Top);
+        await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(copy, PileType.Draw, addedByPlayer: true, CardPilePosition.Top);
     }
 }

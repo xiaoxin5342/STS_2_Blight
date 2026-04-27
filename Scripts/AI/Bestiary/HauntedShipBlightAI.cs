@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -81,6 +81,6 @@ public static class HauntedShipRammingSpeedMovePatch
             return;
         }
 
-        await CardPileCmd.AddToCombatAndPreview<Dazed>(targets, PileType.Discard, 2, addedByPlayer: false);
+        await BlightMod.Compat.BetaCompat.AddToCombatAndPreviewCompat<Dazed>(targets, PileType.Discard, 2, addedByPlayer: false);
     }
 }

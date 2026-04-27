@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,8 +28,8 @@ public sealed class SpectralKnightBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<SlipperyPower>(spectralKnight.Creature, MutantStartSlippery, spectralKnight.Creature, null);
-        _ = PowerCmd.Apply<SoulLinkPower>(spectralKnight.Creature, MutantStartSoulLink, spectralKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(spectralKnight.Creature, MutantStartSlippery, spectralKnight.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<SoulLinkPower>(spectralKnight.Creature, MutantStartSoulLink, spectralKnight.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

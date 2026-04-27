@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -68,7 +68,7 @@ public sealed class SnappingJaxfruitBlightAI : IBlightMonsterAI
             .OnlyPlayAnimOnce()
             .Execute(null);
         AccessTools.Property(typeof(SnappingJaxfruit), "IsCharged")!.SetValue(snappingJaxfruit, false);
-        await PowerCmd.Apply<StrengthPower>(snappingJaxfruit.Creature, 2m, snappingJaxfruit.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(snappingJaxfruit.Creature, 2m, snappingJaxfruit.Creature, null);
     }
 }
 

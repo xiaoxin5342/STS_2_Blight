@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
@@ -146,7 +146,7 @@ internal static class LagavulinMatriarchWakeHelper
             return;
         }
 
-        await PowerCmd.Apply<PlatingPower>(owner, -actualRemove, owner, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(owner, -actualRemove, owner, null);
     }
 }
 

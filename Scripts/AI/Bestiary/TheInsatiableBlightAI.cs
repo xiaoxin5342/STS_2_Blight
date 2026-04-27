@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Cards;
 using BlightMod.Core;
 using BlightMod.AI.Buffs;
@@ -39,7 +39,7 @@ public sealed class TheInsatiableBlightAI : IBlightMonsterAI
 
         decimal threshold = theInsatiable.Creature.MaxHp / 2m;
         decimal countdown = theInsatiable.Creature.CurrentHp - threshold;
-        _ = PowerCmd.Apply<TheInsatiableShriekPower>(theInsatiable.Creature, countdown, theInsatiable.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<TheInsatiableShriekPower>(theInsatiable.Creature, countdown, theInsatiable.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -89,7 +89,7 @@ public sealed class TheInsatiableBlightAI : IBlightMonsterAI
     private static async System.Threading.Tasks.Task SandShieldMove(TheInsatiable theInsatiable, System.Collections.Generic.IReadOnlyList<Creature> _)
     {
         decimal stacks = SandShieldAmount + System.Math.Max(0, theInsatiable.CombatState.Players.Count - 1);
-        await PowerCmd.Apply<SandShieldPower>(theInsatiable.Creature, stacks, theInsatiable.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SandShieldPower>(theInsatiable.Creature, stacks, theInsatiable.Creature, null);
     }
 
     private static async System.Threading.Tasks.Task SandShieldSlamMove(TheInsatiable theInsatiable, System.Collections.Generic.IReadOnlyList<Creature> _)
@@ -120,7 +120,7 @@ public sealed class TheInsatiableBlightAI : IBlightMonsterAI
             for (int i = 0; i < CollapseSandSpearCount; i++)
             {
                 CardModel card = theInsatiable.CombatState.CreateCard<BlightSandSpear>(player);
-                statusCards.Add(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, addedByPlayer: false, CardPilePosition.Random));
+                statusCards.Add(await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(card, PileType.Draw, addedByPlayer: false, CardPilePosition.Random));
             }
 
             if (MegaCrit.Sts2.Core.Context.LocalContext.IsMe(player))
@@ -189,3 +189,4 @@ public static class TheInsatiableMaxHpPatch
         }
     }
 }
+

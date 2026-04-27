@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -26,7 +26,7 @@ public sealed class ByrdonisBlightAI : IBlightMonsterAI
             ? MutantStartStrength
             : EliteStartStrength;
 
-        _ = PowerCmd.Apply<StrengthPower>(byrdonis.Creature, strengthAmount, byrdonis.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(byrdonis.Creature, strengthAmount, byrdonis.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

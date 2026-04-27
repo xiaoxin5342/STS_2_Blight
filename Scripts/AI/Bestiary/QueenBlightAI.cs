@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -36,7 +36,7 @@ public sealed class QueenBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<PlatingPower>(queen.Creature, StartPlatingAmount, queen.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(queen.Creature, StartPlatingAmount, queen.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -124,8 +124,8 @@ public sealed class QueenBlightAI : IBlightMonsterAI
         state.ExtraBuffApplied = true;
         int alivePlayerCount = queen.Creature.CombatState?.PlayerCreatures.Count(player => player.IsAlive) ?? 0;
         decimal flawAmount = EnrageFlawAmount * System.Math.Max(1, alivePlayerCount);
-        await PowerCmd.Apply<SoulLinkPower>(queen.Creature, EnrageNemesisAmount, queen.Creature, null);
-        await PowerCmd.Apply<FlawPower>(queen.Creature, flawAmount, queen.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<SoulLinkPower>(queen.Creature, EnrageNemesisAmount, queen.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FlawPower>(queen.Creature, flawAmount, queen.Creature, null);
     }
 
     private static System.Threading.Tasks.Task InvokeOriginalMove(Queen queen, string methodName, System.Collections.Generic.IReadOnlyList<Creature> targets)

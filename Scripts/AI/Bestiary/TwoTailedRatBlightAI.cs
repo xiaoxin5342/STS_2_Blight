@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -19,7 +19,7 @@ public sealed class TwoTailedRatBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<StrengthPower>(monster.Creature, 1m, monster.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(monster.Creature, 1m, monster.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

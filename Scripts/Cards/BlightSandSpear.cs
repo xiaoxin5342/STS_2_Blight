@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BlightMod.AI.Bestiary;
@@ -24,7 +24,7 @@ public sealed class BlightSandSpear : CardModel
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         new DynamicVar[] { new DamageVar(BaseDamage, ValueProp.Move) };
 
-//消耗属性
+// Exhaust + Retain keywords.
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         new CardKeyword[] { CardKeyword.Exhaust, CardKeyword.Retain };
 
@@ -73,7 +73,7 @@ public sealed class BlightSandSpear : CardModel
             .Execute(choiceContext);
 
         int shieldBefore = sandShield.Amount;
-        int shieldAfter = await PowerCmd.ModifyAmount(sandShield, -1m, base.Owner.Creature, this);
+        int shieldAfter = await BlightMod.Compat.BetaCompat.ModifyPowerAmount(sandShield, -1m, base.Owner.Creature, this);
         if (shieldBefore > 0 && shieldAfter <= 0 && cardPlay.Target.IsAlive && cardPlay.Target.IsMonster)
         {
             if (cardPlay.Target.Monster is MegaCrit.Sts2.Core.Models.Monsters.TheInsatiable)

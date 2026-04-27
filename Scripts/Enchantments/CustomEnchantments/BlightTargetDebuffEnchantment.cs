@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -28,13 +28,13 @@ namespace BlightMod.Enchantments.CustomEnchantments
             switch ((int)Amount)
             {
                 case 1:
-                    await PowerCmd.Apply<VulnerablePower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<VulnerablePower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
                     break;
                 case 2:
-                    await PowerCmd.Apply<WeakPower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
                     break;
                 case 3:
-                    await PowerCmd.Apply<FrailPower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(cardPlay.Target, 1m, Card.Owner.Creature, null);
                     break;
             }
         }

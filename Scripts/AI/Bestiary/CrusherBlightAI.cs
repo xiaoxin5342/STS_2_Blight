@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -26,7 +26,7 @@ public sealed class CrusherBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<CrabHeartPower>(crusher.Creature, 1m, crusher.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<CrabHeartPower>(crusher.Creature, 1m, crusher.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -70,9 +70,9 @@ public sealed class CrusherBlightAI : IBlightMonsterAI
 
     private static async System.Threading.Tasks.Task TwinRageMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
-        await PowerCmd.Apply<BloodragePower>(targets, 1m, crusher.Creature, null);
-        await PowerCmd.Apply<FrailPower>(targets, 99m, crusher.Creature, null);
-        await PowerCmd.Apply<HardenedShellPower>(crusher.Creature, 60m, crusher.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<BloodragePower>(targets, 1m, crusher.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, 99m, crusher.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<HardenedShellPower>(crusher.Creature, 60m, crusher.Creature, null);
     }
 
     private static async System.Threading.Tasks.Task EnragedStrikeMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)
@@ -86,7 +86,7 @@ public sealed class CrusherBlightAI : IBlightMonsterAI
     private static async System.Threading.Tasks.Task AdaptMove(Crusher crusher, System.Collections.Generic.IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(crusher, "AdaptMove", targets);
-        await PowerCmd.Apply<PlatingPower>(crusher.Creature, AdaptExtraPlating, crusher.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(crusher.Creature, AdaptExtraPlating, crusher.Creature, null);
     }
 
     private static System.Threading.Tasks.Task InvokeOriginalMove(Crusher crusher, string methodName, System.Collections.Generic.IReadOnlyList<Creature> targets)

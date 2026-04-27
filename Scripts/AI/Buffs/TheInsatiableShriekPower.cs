@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using BlightMod.AI.Bestiary;
 using MegaCrit.Sts2.Core.Commands;
@@ -31,7 +31,7 @@ public sealed class TheInsatiableShriekPower : PowerModel
             return;
         }
 
-        await PowerCmd.ModifyAmount(this, -result.UnblockedDamage, dealer, cardSource);
+        await BlightMod.Compat.BetaCompat.ModifyPowerAmount(this, -result.UnblockedDamage, dealer, cardSource);
         if (Amount > 0)
         {
             return;
@@ -48,3 +48,4 @@ public sealed class TheInsatiableShriekPower : PowerModel
         await PowerCmd.Remove(this);
     }
 }
+

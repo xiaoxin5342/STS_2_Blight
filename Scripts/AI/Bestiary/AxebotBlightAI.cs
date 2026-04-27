@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.AI.Buffs;
@@ -28,7 +28,7 @@ public sealed class AxebotBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<IgnorePower>(axebot.Creature, MutantStartIgnore, axebot.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<IgnorePower>(axebot.Creature, MutantStartIgnore, axebot.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)
@@ -72,7 +72,7 @@ public sealed class AxebotBlightAI : IBlightMonsterAI
     private static async Task HammerUppercutMove(Axebot axebot, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(axebot, "HammerUppercutMove", targets);
-        await PowerCmd.Apply<VulnerablePower>(targets, HammerUppercutVulnerableAmount, axebot.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<VulnerablePower>(targets, HammerUppercutVulnerableAmount, axebot.Creature, null);
     }
 
     private static Task InvokeOriginalMove(Axebot axebot, string methodName, IReadOnlyList<Creature> targets)

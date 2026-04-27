@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -19,7 +19,7 @@ public sealed class SewerClamBlightAI : IBlightMonsterAI
             return;
         }
 
-        _ = PowerCmd.Apply<PlatingPower>(monster.Creature, 2m, monster.Creature, null);
+        _ = BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(monster.Creature, 2m, monster.Creature, null);
     }
 
     public MonsterMoveStateMachine GenerateBlightStateMachine(MonsterModel monster, int blightAscensionLevel)

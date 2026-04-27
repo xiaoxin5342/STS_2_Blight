@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -62,7 +62,7 @@ public sealed class TerrorEelBlightAI : IBlightMonsterAI
     private static async Task ThrashMove(TerrorEel terrorEel, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(terrorEel, "ThrashMove", targets);
-        await PowerCmd.Apply<StrengthPower>(terrorEel.Creature, ThrashBonusStrength, terrorEel.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(terrorEel.Creature, ThrashBonusStrength, terrorEel.Creature, null);
     }
 
     private static async Task TerrorMove(TerrorEel terrorEel, IReadOnlyList<Creature> targets)
@@ -75,7 +75,7 @@ public sealed class TerrorEelBlightAI : IBlightMonsterAI
         }
 
         SfxCmd.Play("event:/sfx/enemy/enemy_attacks/terror_eel/terror_eel_debuff");
-        await PowerCmd.Apply<WeakPower>(targets, MutantExtraWeak, terrorEel.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, MutantExtraWeak, terrorEel.Creature, null);
     }
 
     private static Task InvokeOriginalMove(TerrorEel terrorEel, string methodName, IReadOnlyList<Creature> targets)

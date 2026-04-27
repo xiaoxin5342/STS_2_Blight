@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -58,7 +58,7 @@ namespace BlightMod.Relics
             }
 
             Flash();
-            await PowerCmd.Apply<PlatingPower>(base.Owner.Creature, PlatingAmount, base.Owner.Creature, null);
+            await BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(base.Owner.Creature, PlatingAmount, base.Owner.Creature, null);
         }
     }
 }

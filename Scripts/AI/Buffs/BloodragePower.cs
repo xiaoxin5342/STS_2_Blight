@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -16,7 +17,16 @@ public sealed class BloodragePower : PowerModel
 
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override async Task AfterAttack(AttackCommand command)
+    #if STS2_BETA104
+    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    #else
+    public override Task AfterAttack(AttackCommand command)
+    #endif
+    {
+        return AfterAttackCore(command);
+    }
+
+    private async Task AfterAttackCore(AttackCommand command)
     {
         bool isPoweredAttack = command.DamageProps.HasFlag(ValueProp.Move) && !command.DamageProps.HasFlag(ValueProp.Unpowered);
         if (command.Attacker != Owner || command.TargetSide == Owner.Side || !isPoweredAttack)

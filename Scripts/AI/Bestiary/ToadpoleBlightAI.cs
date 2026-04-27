@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using BlightMod.Core;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
@@ -101,7 +101,7 @@ namespace BlightMod.AI.Bestiary
                 async _ =>
                 {
                     await CreatureCmd.TriggerAnim(monster.Creature, "Cast", 0.2f);
-                    await PowerCmd.Apply<ThornsPower>(monster.Creature, thornsGain, monster.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(monster.Creature, thornsGain, monster.Creature, null);
                 },
                 new BuffIntent());
 
@@ -122,7 +122,7 @@ namespace BlightMod.AI.Bestiary
                 "BLIGHT_SPIKE_SPIT",
                 async _ =>
                 {
-                    await PowerCmd.Apply<ThornsPower>(monster.Creature, -thornsGain, monster.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(monster.Creature, -thornsGain, monster.Creature, null);
 
                     await DamageCmd.Attack(multiDamage)
                         .WithHitCount(multiHits)
@@ -184,3 +184,4 @@ namespace BlightMod.AI.Bestiary
         }
     }
 }
+

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
@@ -75,7 +75,7 @@ public static class TestSubjectRespawnMovePatch
             return;
         }
 
-        await PowerCmd.Apply<IntangiblePower>(__instance.Creature, 2m, __instance.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<IntangiblePower>(__instance.Creature, 2m, __instance.Creature, null);
     }
 }
 

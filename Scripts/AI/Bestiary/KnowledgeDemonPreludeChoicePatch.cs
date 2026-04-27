@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -331,7 +331,7 @@ public static class KnowledgeDemonPreludeChoicePatch
         }
 
         Creature creature = knowledgeDemon.Creature;
-        CombatState combatState = creature.CombatState;
+        CombatState? combatState = creature.CombatState as CombatState;
         if (creature == null || combatState == null)
         {
             return;
@@ -436,9 +436,9 @@ public static class KnowledgeDemonPreludeChoicePatch
         switch (choice)
         {
             case KnowledgeDemonPreludeChoiceType.FullBattle:
-                await PowerCmd.Apply<StrengthPower>(player.Creature, 3m, player.Creature, null);
-                await PowerCmd.Apply<StrengthPower>(knowledgeDemonCreature, 3m, knowledgeDemonCreature, null);
-                await PowerCmd.Apply<PlatingPower>(knowledgeDemonCreature, 5m, knowledgeDemonCreature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(player.Creature, 3m, player.Creature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(knowledgeDemonCreature, 3m, knowledgeDemonCreature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(knowledgeDemonCreature, 5m, knowledgeDemonCreature, null);
                 return;
 
             case KnowledgeDemonPreludeChoiceType.LateBloomer:
@@ -448,7 +448,7 @@ public static class KnowledgeDemonPreludeChoicePatch
 
             case KnowledgeDemonPreludeChoiceType.Wealth:
                 await PlayerCmd.GainGold(300m, player);
-                await PowerCmd.Apply<CoinScatterPower>(player.Creature, 25m, player.Creature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<CoinScatterPower>(player.Creature, 25m, player.Creature, null);
                 return;
 
             case KnowledgeDemonPreludeChoiceType.Weapon:
@@ -459,7 +459,7 @@ public static class KnowledgeDemonPreludeChoicePatch
                 RelicModel waxRelic = RelicFactory.PullNextRelicFromFront(player).ToMutable();
                 waxRelic.IsWax = true;
                 await RelicCmd.Obtain(waxRelic, player);
-                await PowerCmd.Apply<StrengthPower>(player.Creature, -1m, player.Creature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(player.Creature, -1m, player.Creature, null);
                 return;
         }
     }
@@ -574,3 +574,4 @@ public static class KnowledgeDemonPreludeBeforeCombatStartPatch
         await KnowledgeDemonPreludeDrawPileTracker.ApplyPending(combatState!);
     }
 }
+

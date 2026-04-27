@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -62,7 +62,7 @@ public sealed class OvicopterBlightAI : IBlightMonsterAI
             return;
         }
 
-        await PowerCmd.Apply<WeakPower>(targets, MutantTenderizerExtraWeak, ovicopter.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, MutantTenderizerExtraWeak, ovicopter.Creature, null);
     }
 
     private static Task InvokeOriginalMove(Ovicopter ovicopter, string methodName, IReadOnlyList<Creature> targets)

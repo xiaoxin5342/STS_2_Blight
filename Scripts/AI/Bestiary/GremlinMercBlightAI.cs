@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Compat;
@@ -35,7 +35,10 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
         int gimmeRepeat = (int)AccessTools.Property(typeof(GremlinMerc), "GimmeRepeat")!.GetValue(gremlinMerc)!;
         int doubleSmashDamage = (int)AccessTools.Property(typeof(GremlinMerc), "DoubleSmashDamage")!.GetValue(gremlinMerc)!;
         int doubleSmashRepeat = (int)AccessTools.Property(typeof(GremlinMerc), "DoubleSmashRepeat")!.GetValue(gremlinMerc)!;
-        int heheDamage = gremlinMerc.HeheDamage;
+        int heheDamage = (int)(
+            AccessTools.Property(typeof(GremlinMerc), "HeheDamage")?.GetValue(gremlinMerc)
+            ?? AccessTools.Property(typeof(GremlinMerc), "StabDamage")?.GetValue(gremlinMerc)
+            ?? 8);
 
         var states = new List<MonsterState>();
 
@@ -64,8 +67,8 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
                         await powerInstance.Steal();
                     }
 
-                    await PowerCmd.Apply<WeakPower>(targets, 2m, gremlinMerc.Creature, null);
-                    await PowerCmd.Apply<FrailPower>(targets, 1m, gremlinMerc.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, 2m, gremlinMerc.Creature, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<FrailPower>(targets, 1m, gremlinMerc.Creature, null);
                 },
                 new MultiAttackIntent(gimmeDamage, gimmeRepeat),
                 new DebuffIntent())
@@ -113,7 +116,7 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
                     await powerInstance.Steal();
                 }
 
-                await PowerCmd.Apply<WeakPower>(targets, 2m, gremlinMerc.Creature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, 2m, gremlinMerc.Creature, null);
             },
             new MultiAttackIntent(doubleSmashDamage, doubleSmashRepeat),
             new DebuffIntent());
@@ -132,7 +135,7 @@ public sealed class GremlinMercBlightAI : IBlightMonsterAI
                     await powerInstance.Steal();
                 }
 
-                await PowerCmd.Apply<StrengthPower>(gremlinMerc.Creature, 2m, gremlinMerc.Creature, null);
+                await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(gremlinMerc.Creature, 2m, gremlinMerc.Creature, null);
             },
             new SingleAttackIntent(heheDamage),
             new BuffIntent());

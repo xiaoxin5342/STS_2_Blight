@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -62,7 +62,7 @@ public sealed class FrogKnightBlightAI : IBlightMonsterAI
     private static async Task TongueLashMove(FrogKnight frogKnight, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(frogKnight, "TongueLashMove", targets);
-        await PowerCmd.Apply<VulnerablePower>(targets, TongueLashVulnerableAmount, frogKnight.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<VulnerablePower>(targets, TongueLashVulnerableAmount, frogKnight.Creature, null);
     }
 
     private static bool HasBeetleCharged(FrogKnight frogKnight)

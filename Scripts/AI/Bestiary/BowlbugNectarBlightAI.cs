@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -50,7 +50,7 @@ public sealed class BowlbugNectarBlightAI : IBlightMonsterAI
     private static async Task BuffMove(BowlbugNectar bowlbugNectar, IReadOnlyList<Creature> targets)
     {
         await CreatureCmd.TriggerAnim(bowlbugNectar.Creature, "Cast", 0.6f);
-        await PowerCmd.Apply<StrengthPower>(bowlbugNectar.Creature, MutantBuffStrengthGain, bowlbugNectar.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(bowlbugNectar.Creature, MutantBuffStrengthGain, bowlbugNectar.Creature, null);
     }
 
     private static Task InvokeOriginalMove(BowlbugNectar bowlbugNectar, string methodName, IReadOnlyList<Creature> targets)

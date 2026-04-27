@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using BlightMod.Core;
 using BlightMod.AI.Buffs;
 using MegaCrit.Sts2.Core.Commands;
@@ -103,7 +103,7 @@ public sealed class CeremonialBeastBlightAI : IBlightMonsterAI
                 continue;
             }
 
-            await PowerCmd.Apply<CeremonialBeastConstrictPower>(target, ExtraConstrictPerMove, ceremonialBeast.Creature, null);
+            await BlightMod.Compat.BetaCompat.ApplyPower<CeremonialBeastConstrictPower>(target, ExtraConstrictPerMove, ceremonialBeast.Creature, null);
         }
     }
 

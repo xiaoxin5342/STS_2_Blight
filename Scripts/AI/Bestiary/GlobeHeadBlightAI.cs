@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyLib;
 using BlightMod.Core;
@@ -64,7 +64,7 @@ public sealed class GlobeHeadBlightAI : IBlightMonsterAI
     private static async Task ShockingSlapMove(GlobeHead globeHead, IReadOnlyList<Creature> targets)
     {
         await InvokeOriginalMove(globeHead, "ShockingSlap", targets);
-        await PowerCmd.Apply<WeakPower>(targets, ShockingSlapWeakAmount, globeHead.Creature, null);
+        await BlightMod.Compat.BetaCompat.ApplyPower<WeakPower>(targets, ShockingSlapWeakAmount, globeHead.Creature, null);
     }
 
     private static Task InvokeOriginalMove(GlobeHead globeHead, string methodName, IReadOnlyList<Creature> targets)

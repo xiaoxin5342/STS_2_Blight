@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,10 +11,11 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rooms;
 
+
 namespace BlightMod.Modifiers
 {
     /// <summary>
-    /// 每场战斗开始时，根据当前章节给每个敌人附加一个随机开场强化。
+    /// Adds one random start-of-combat buff to each enemy based on the current stage.
     /// </summary>
     public class BlightEnemyStartBuffPoolModifier : BlightBaseModifier
     {
@@ -54,52 +55,52 @@ namespace BlightMod.Modifiers
 
         private static readonly IReadOnlyList<EnemyStartBuffRoll> Stage1Pool = new[]
         {
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 1m),//滑溜
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 1m),//人工制品
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 1m),//力量
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 1m),//荆棘
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 3m),//装甲
-            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 5m),//卷缩
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 3m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 5m),
         };
 
         private static readonly IReadOnlyList<EnemyStartBuffRoll> Stage2Pool = new[]
         {
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Meteor, 1m),//陨石
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 4m),//装甲
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 2m),//滑溜
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 1m),//人工制品
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 2m),//力量
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Hard, 1m),//坚硬
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Regen, 5m),//再生
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 1m),//荆棘
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Ignore, 6m),//忽视
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Limit, 50m),//限制
-            new EnemyStartBuffRoll(EnemyStartBuffKind.HardenedShell, maxHpRatio: 0.60m),//硬化外壳
-            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 10m),//卷缩
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Meteor, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 4m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 2m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 2m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Hard, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Regen, 5m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Ignore, 6m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Limit, 50m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.HardenedShell, maxHpRatio: 0.60m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 10m),
         };
 
         private static readonly IReadOnlyList<EnemyStartBuffRoll> Stage3Pool = new[]
         {
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Meteor, 1m),//陨石
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Hive, 1m),//蜂巢
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 5m),//装甲
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 2m),//滑溜
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 2m),//人工制品
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 3m),//力量
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Hard, 3m),//坚硬
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Regen, 10m),//再生
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 2m),//荆棘
-            new EnemyStartBuffRoll(EnemyStartBuffKind.Ignore, 7m),//忽视
-            new EnemyStartBuffRoll(EnemyStartBuffKind.HardenedShell, maxHpRatio: 0.40m),//硬化外壳
-            new EnemyStartBuffRoll(EnemyStartBuffKind.HardToKill, maxHpRatio: 0.20m),//难以杀死
-            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 15m),//卷缩
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Meteor, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Hive, 1m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Plating, 5m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Slippery, 2m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Artifact, 2m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Strength, 3m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Hard, 3m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Regen, 10m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Thorns, 2m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.Ignore, 7m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.HardenedShell, maxHpRatio: 0.40m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.HardToKill, maxHpRatio: 0.20m),
+            new EnemyStartBuffRoll(EnemyStartBuffKind.CurlUp, 15m),
         };
 
         private static readonly HashSet<string> ArtifactBlacklistMonsterIds = new(StringComparer.Ordinal)
         {
-            "BygoneEffigy",
-            "CeremonialBeast",
-            "TerrorEel",
+            "BYGONEEFFIGY",
+            "CEREMONIALBEAST",
+            "TERROREEL",
         };
 
         public override LocString Title => new LocString("modifiers", "BLIGHT_ENEMY_START_BUFF_POOL.title");
@@ -166,8 +167,26 @@ namespace BlightMod.Modifiers
 
         private static bool IsArtifactBlacklistedEnemy(Creature enemy)
         {
-            string monsterId = enemy?.Monster?.Id.Entry ?? enemy?.Monster?.GetType().Name ?? string.Empty;
-            return ArtifactBlacklistMonsterIds.Contains(monsterId);
+            string modelId = NormalizeMonsterId(enemy?.Monster?.Id.Entry);
+            if (ArtifactBlacklistMonsterIds.Contains(modelId))
+            {
+                return true;
+            }
+
+            string typeName = NormalizeMonsterId(enemy?.Monster?.GetType().Name);
+            return ArtifactBlacklistMonsterIds.Contains(typeName);
+        }
+
+        private static string NormalizeMonsterId(string? raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                return string.Empty;
+            }
+
+            return raw.Replace("_", string.Empty, StringComparison.Ordinal)
+                .Trim()
+                .ToUpperInvariant();
         }
 
         private IReadOnlyList<EnemyStartBuffRoll> GetPoolForCurrentStage()
@@ -221,46 +240,46 @@ namespace BlightMod.Modifiers
             switch (roll.Kind)
             {
                 case EnemyStartBuffKind.Slippery:
-                    await PowerCmd.Apply<SlipperyPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<SlipperyPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Artifact:
-                    await PowerCmd.Apply<ArtifactPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<ArtifactPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Strength:
-                    await PowerCmd.Apply<StrengthPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<StrengthPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Thorns:
-                    await PowerCmd.Apply<ThornsPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<ThornsPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Plating:
-                    await PowerCmd.Apply<PlatingPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<PlatingPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.CurlUp:
-                    await PowerCmd.Apply<CurlUpPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<CurlUpPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Meteor:
-                    await PowerCmd.Apply<MeteorPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<MeteorPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Hard:
-                    await PowerCmd.Apply<HardPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<HardPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Regen:
-                    await PowerCmd.Apply<RegenPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<RegenPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Ignore:
-                    await PowerCmd.Apply<IgnorePower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<IgnorePower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Limit:
-                    await PowerCmd.Apply<LimitPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<LimitPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.HardenedShell:
-                    await PowerCmd.Apply<HardenedShellPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<HardenedShellPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.HardToKill:
-                    await PowerCmd.Apply<HardToKillPower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<HardToKillPower>(enemy, desiredAmount, enemy, null);
                     break;
                 case EnemyStartBuffKind.Hive:
-                    await PowerCmd.Apply<HivePower>(enemy, desiredAmount, enemy, null);
+                    await BlightMod.Compat.BetaCompat.ApplyPower<HivePower>(enemy, desiredAmount, enemy, null);
                     break;
                 default:
                     break;
