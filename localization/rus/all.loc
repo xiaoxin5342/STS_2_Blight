@@ -112,7 +112,7 @@
     "BLIGHT_PRIMITIVE_TRIBE.pages.TRIBE.options.WISDOM.title": "Мудрость",
     "BLIGHT_PRIMITIVE_TRIBE.pages.TRIBE.options.WISDOM.description": "Преобразовать [blue]3[/blue] [gold]«Удара»[/gold] в [gold]«Булыжники»[/gold], они получат Редкую [red]негативную[/red] инъекцию Порчи.",
     "BLIGHT_PRIMITIVE_TRIBE.pages.TRIBE.options.COURAGE.title": "Храбрость",
-    "BLIGHT_PRIMITIVE_TRIBE.pages.TRIBE.options.COURAGE.description": "Потерять [red]15[/red] ОЗ. Принять [gold]Редкую инъекцию Порчи[/gold].",
+    "BLIGHT_PRIMITIVE_TRIBE.pages.TRIBE.options.COURAGE.description": "Потерять [red]8[/red] ОЗ. Принять [gold]Редкую инъекцию Порчи[/gold].",
     "BLIGHT_PRIMITIVE_TRIBE.pages.DONE_WISDOM.description": "Через их бред, вы внезапно начинаете понимать их.\n«Что произошло?»\n«Я узнал, что у добычи аллергия на камни».",
     "BLIGHT_PRIMITIVE_TRIBE.pages.DONE_COURAGE.description": "Вы делаете шаг вперед, показывая свою храбрость.\nПлемя бросает вам в руки [gold]раскаленное кузнечное ядро[/gold].",
     "BLIGHT_DEMON_BLACKSMITH.title": "Демон-кузнец",

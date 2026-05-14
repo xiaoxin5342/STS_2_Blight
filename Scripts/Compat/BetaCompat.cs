@@ -159,7 +159,7 @@ internal static class BetaCompat
 
     public static Task<T?> ApplyPower<T>(Creature target, decimal amount, Creature? applier, CardModel? cardSource, bool silent = false) where T : PowerModel
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         return PowerCmd.Apply<T>(new BlockingPlayerChoiceContext(), target, amount, applier, cardSource, silent);
         #else
         return PowerCmd.Apply<T>(target, amount, applier, cardSource, silent);
@@ -168,7 +168,7 @@ internal static class BetaCompat
 
     public static Task<IReadOnlyList<T>> ApplyPower<T>(IEnumerable<Creature> targets, decimal amount, Creature? applier, CardModel? cardSource, bool silent = false) where T : PowerModel
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         return PowerCmd.Apply<T>(new BlockingPlayerChoiceContext(), targets, amount, applier, cardSource, silent);
         #else
         return PowerCmd.Apply<T>(targets, amount, applier, cardSource, silent);
@@ -177,7 +177,7 @@ internal static class BetaCompat
 
     public static Task<int> ModifyPowerAmount(PowerModel power, decimal offset, Creature? applier, CardModel? cardSource, bool silent = false)
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         return PowerCmd.ModifyAmount(new BlockingPlayerChoiceContext(), power, offset, applier, cardSource, silent);
         #else
         return PowerCmd.ModifyAmount(power, offset, applier, cardSource, silent);
@@ -186,7 +186,7 @@ internal static class BetaCompat
 
     public static Task<CardPileAddResult> AddGeneratedCardToCombatCompat(CardModel card, PileType newPileType, bool addedByPlayer, CardPilePosition position = CardPilePosition.Bottom)
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         Player? creator = addedByPlayer ? card.Owner : null;
         return CardPileCmd.AddGeneratedCardToCombat(card, newPileType, creator, position);
         #else
@@ -196,7 +196,7 @@ internal static class BetaCompat
 
     public static Task AddToCombatAndPreviewCompat<T>(IEnumerable<Creature> targets, PileType pileType, int count, bool addedByPlayer, CardPilePosition position = CardPilePosition.Bottom) where T : CardModel
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         Player? creator = null;
         return CardPileCmd.AddToCombatAndPreview<T>(targets, pileType, count, creator, position);
         #else
@@ -206,7 +206,7 @@ internal static class BetaCompat
 
     public static Task AddToCombatAndPreviewCompat<T>(Creature target, PileType pileType, int count, bool addedByPlayer, CardPilePosition position = CardPilePosition.Bottom) where T : CardModel
     {
-        #if STS2_BETA104
+        #if STS2_BETA105
         Player? creator = null;
         return CardPileCmd.AddToCombatAndPreview<T>(target, pileType, count, creator, position);
         #else

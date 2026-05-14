@@ -29,7 +29,7 @@ public sealed class FlawPower : PowerModel
         return new Data();
     }
 
-    #if STS2_BETA104
+    #if STS2_BETA105
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     #else
     public override Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)

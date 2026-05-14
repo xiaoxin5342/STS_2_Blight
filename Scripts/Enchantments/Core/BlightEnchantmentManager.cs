@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BlightMod.Core;
+using BlightMod.Enchantments.CustomEnchantments;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Logging;
@@ -14,6 +15,12 @@ namespace BlightMod.Enchantments
 {
     public static class BlightEnchantmentManager
     {
+        // Vanilla enchantment entries whose internal state tracking breaks inside BlightCompositeEnchantment.
+        // When a vanilla enchantment ID is encountered, redirect to the blight equivalent.
+        private static readonly Dictionary<string, ModelId> VanillaToBlightEntryIds = new()
+        {
+            ["MOMENTUM"] = ModelDb.Enchantment<BlightMomentumEnchantment>().Id,
+        };
         public static bool TryApply(
             CardModel card,
             EnchantmentModel enchantment,
@@ -338,9 +345,10 @@ namespace BlightMod.Enchantments
 
             if (previous != null)
             {
+                ModelId resolvedId = ResolveEnchantmentId(previous.Id);
                 newComposite.TryAddEntry(new BlightEnchantmentEntry
                 {
-                    EnchantmentId = previous.Id,
+                    EnchantmentId = resolvedId,
                     Amount = previous.Amount,
                     Rarity = BlightEnchantmentRegistry.TryGet(previous.Id, Math.Max(1, decimal.ToInt32(decimal.Round(previous.Amount))), out BlightEnchantmentDefinition definition)
                         ? definition.Rarity
@@ -353,6 +361,16 @@ namespace BlightMod.Enchantments
 
             newComposite.RecalculateValues();
             return newComposite;
+        }
+
+        public static ModelId ResolveEnchantmentId(ModelId id)
+        {
+            if (id?.Entry != null && VanillaToBlightEntryIds.TryGetValue(id.Entry, out ModelId blightId))
+            {
+                return blightId;
+            }
+
+            return id;
         }
 
         private static IRunState? ResolveRunState(CardModel card)

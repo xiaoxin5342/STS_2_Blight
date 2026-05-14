@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿#if !STS2_BETA105
+using HarmonyLib;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using MegaCrit.Sts2.Core.Commands;
@@ -92,3 +93,4 @@ public static class DoormakerMaxHpPatch
         }
     }
 }
+#endif

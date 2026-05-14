@@ -18,7 +18,11 @@ namespace BlightMod.Enchantments.CustomEnchantments
             return cardType == CardType.Skill;
         }
 
-        public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+#if STS2_BETA105
+        public override async Task AfterAutoPrePlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
+#else
+        public override async Task BeforePlayPhaseStart(PlayerChoiceContext choiceContext, Player player)
+#endif
         {
             if (Card?.Owner == player && Card.CombatState?.RoundNumber == 1)
             {

@@ -3,12 +3,14 @@
   "name": "荒疫",
   "author": "tongs",
   "description": "荒疫再临",
-  "version": "1.0",
+  "version": "0.3.9",
   "has_pck": false,
   "has_dll": true,
   "hasPck": false,
   "hasDll": true,
-  "dependencies": ["BaseLib"],     
+  "dependencies": [
+  "BaseLib"
+  ],
   "affects_gameplay": true,
   "affectsGameplay": true
 }

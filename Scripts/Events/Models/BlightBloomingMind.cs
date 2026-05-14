@@ -140,7 +140,9 @@ public sealed class BlightBloomingMind : CustomEventModel
         {
             BlightBloomingMindEventEncounter.BossSetting.Vantom,
             BlightBloomingMindEventEncounter.BossSetting.CeremonialBeast,
-            BlightBloomingMindEventEncounter.BossSetting.TheKin,
+            BlightBloomingMindEventEncounter.BossSetting.SoulFysh,
+            BlightBloomingMindEventEncounter.BossSetting.WaterfallGiant,
+            BlightBloomingMindEventEncounter.BossSetting.LagavulinMatriarch,
         };
 
         int index = state.Rng.Niche.NextInt(pool.Length);

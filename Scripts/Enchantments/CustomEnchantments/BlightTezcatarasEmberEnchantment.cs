@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Logging;
 
 namespace BlightMod.Enchantments.CustomEnchantments
 {
@@ -21,7 +22,7 @@ namespace BlightMod.Enchantments.CustomEnchantments
 
         protected override void OnEnchant()
         {
-            Card.EnergyCost.UpgradeBy(-Card.EnergyCost.GetWithModifiers(CostModifiers.None));
+            Card.EnergyCost.SetThisCombat(0);
             Card.AddKeyword(CardKeyword.Eternal);
         }
 
@@ -44,7 +45,9 @@ namespace BlightMod.Enchantments.CustomEnchantments
                 return false;
             }
 
-            return card.EnergyCost.GetWithModifiers(CostModifiers.None) > 0;
+            // Allow applying to 0-cost cards (e.g., Clash). Do not reject cards for already having Eternal.
+            Log.Info($"[Blight][TezApply] CanApplyTo check passed for card={card?.Id}, cost={card?.EnergyCost?.ToString()}");
+            return true;
         }
 
         public bool AllowDuplicateInstances => false;

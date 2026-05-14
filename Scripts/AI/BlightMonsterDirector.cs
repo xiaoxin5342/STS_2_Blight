@@ -105,7 +105,9 @@ namespace BlightMod.AI
             Register(new Bestiary.CrusherBlightAI());
             Register(new Bestiary.RocketBlightAI());
             Register(new Bestiary.TheInsatiableBlightAI());
+#if !STS2_BETA105
             Register(new Bestiary.DoormakerBlightAI());
+#endif
             Register(new Bestiary.QueenBlightAI());
             Register(new Bestiary.TestSubjectBlightAI());
             Register(new Bestiary.KnowledgeDemonBlightAI());

@@ -47,10 +47,16 @@ namespace BlightMod.Rewards
             BaseRewardLevel = rarityLevel;
         }
 
+#if STS2_BETA105
+        public override void Populate()
+        {
+        }
+#else
         public override Task Populate()
         {
             return Task.CompletedTask;
         }
+#endif
 
         protected override async Task<bool> OnSelect()
         {

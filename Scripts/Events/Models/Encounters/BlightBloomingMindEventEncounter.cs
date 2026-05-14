@@ -14,7 +14,9 @@ public sealed class BlightBloomingMindEventEncounter : EncounterModel
         None,
         Vantom,
         CeremonialBeast,
-        TheKin,
+        SoulFysh,
+        WaterfallGiant,
+        LagavulinMatriarch,
     }
 
     private BossSetting _setting;
@@ -33,14 +35,15 @@ public sealed class BlightBloomingMindEventEncounter : EncounterModel
         }
     }
 
-    public override IReadOnlyList<string> Slots => new[] { "slot1", "slot2", "leaderSlot" };
+    public override IReadOnlyList<string> Slots => new[] { "slot1" };
 
     public override IEnumerable<MonsterModel> AllPossibleMonsters => new MonsterModel[]
     {
         ModelDb.Monster<Vantom>(),
         ModelDb.Monster<CeremonialBeast>(),
-        ModelDb.Monster<KinFollower>(),
-        ModelDb.Monster<KinPriest>(),
+        ModelDb.Monster<SoulFysh>(),
+        ModelDb.Monster<WaterfallGiant>(),
+        ModelDb.Monster<LagavulinMatriarch>(),
     };
 
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters()
@@ -55,7 +58,18 @@ public sealed class BlightBloomingMindEventEncounter : EncounterModel
             {
                 ((MonsterModel)ModelDb.Monster<CeremonialBeast>().ToMutable(), (string?)null),
             },
-            BossSetting.TheKin => BuildTheKinSetup(),
+            BossSetting.SoulFysh => new[]
+            {
+                ((MonsterModel)ModelDb.Monster<SoulFysh>().ToMutable(), (string?)null),
+            },
+            BossSetting.WaterfallGiant => new[]
+            {
+                ((MonsterModel)ModelDb.Monster<WaterfallGiant>().ToMutable(), (string?)null),
+            },
+            BossSetting.LagavulinMatriarch => new[]
+            {
+                ((MonsterModel)ModelDb.Monster<LagavulinMatriarch>().ToMutable(), (string?)null),
+            },
             _ => throw new InvalidOperationException("Boss setting must be configured before combat."),
         };
     }
@@ -76,16 +90,4 @@ public sealed class BlightBloomingMindEventEncounter : EncounterModel
         }
     }
 
-    private static IReadOnlyList<(MonsterModel, string?)> BuildTheKinSetup()
-    {
-        KinFollower left = (KinFollower)ModelDb.Monster<KinFollower>().ToMutable();
-        left.StartsWithDance = true;
-
-        return new (MonsterModel, string?)[]
-        {
-            ((MonsterModel)left, "slot1"),
-            ((MonsterModel)ModelDb.Monster<KinFollower>().ToMutable(), "slot2"),
-            ((MonsterModel)ModelDb.Monster<KinPriest>().ToMutable(), "leaderSlot"),
-        };
-    }
 }

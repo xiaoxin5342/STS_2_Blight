@@ -122,7 +122,7 @@ public sealed class BlightPrimitiveTribe : CustomEventModel
         await CreatureCmd.Damage(
             new BlockingPlayerChoiceContext(),
             Owner.Creature,
-            15m,
+            8m,
             ValueProp.Unblockable | ValueProp.Unpowered,
             null,
             null);

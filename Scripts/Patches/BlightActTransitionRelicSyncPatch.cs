@@ -16,6 +16,10 @@ public sealed class BlightActRelicStateSyncMessage : INetMessage, IPacketSeriali
 {
     public bool ShouldBroadcast => true;
 
+#if STS2_BETA105
+    public bool ShouldBuffer => true;
+#endif
+
     public NetTransferMode Mode => NetTransferMode.Reliable;
 
     public LogLevel LogLevel => LogLevel.Debug;

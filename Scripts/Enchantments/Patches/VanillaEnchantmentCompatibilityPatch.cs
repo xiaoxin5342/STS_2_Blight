@@ -79,9 +79,7 @@ namespace BlightMod.Enchantments.Patches
             {
                 "Goopy" => card.Tags.Contains(CardTag.Defend),
                 "Nimble" => card.GainsBlock,
-                "Instinct" => !card.Keywords.Contains(CardKeyword.Unplayable)
-                    && !card.EnergyCost.CostsX
-                    && card.EnergyCost.GetWithModifiers(CostModifiers.None) > 0,
+                "Instinct" => !card.Keywords.Contains(CardKeyword.Unplayable),
                 "Slither" => !card.Keywords.Contains(CardKeyword.Unplayable)
                     && !card.EnergyCost.CostsX,
                 "SoulsPower" => card.Keywords.Contains(CardKeyword.Exhaust),

@@ -234,6 +234,32 @@ namespace BlightMod.Enchantments
             }
         }
 
+#if STS2_BETA105
+        public override async Task AfterAutoPrePlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
+        {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
+            EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
+            for (int i = 0; i < subEnchantments.Length; i++)
+            {
+                EnchantmentModel sub = subEnchantments[i];
+                await sub.AfterAutoPrePlayPhaseEntered(stableContext, player);
+                PersistRuntimeSubEnchantmentState(i, sub);
+            }
+        }
+#else
+        public override async Task BeforePlayPhaseStart(PlayerChoiceContext choiceContext, Player player)
+        {
+            PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(choiceContext);
+            EnchantmentModel[] subEnchantments = BuildRuntimeSubEnchantments().ToArray();
+            for (int i = 0; i < subEnchantments.Length; i++)
+            {
+                EnchantmentModel sub = subEnchantments[i];
+                await sub.BeforePlayPhaseStart(stableContext, player);
+                PersistRuntimeSubEnchantmentState(i, sub);
+            }
+        }
+#endif
+
         public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
         {
             PlayerChoiceContext stableContext = GetStableSubEnchantmentContext(context);

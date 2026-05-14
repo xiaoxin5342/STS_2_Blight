@@ -25,7 +25,11 @@ public sealed class MeteorPower : PowerModel
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
+#if STS2_BETA105
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
+#else
     public override bool IsInstanced => true;
+#endif
 
     public override int DisplayAmount => DynamicVars[SkillsLeftKey].IntValue;
 

@@ -26,7 +26,11 @@ public sealed class BlightPrideCurse : CardModel
     {
     }
 
+#if STS2_BETA105
+    protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
+#else
     public override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
+#endif
     {
         CardModel copy = base.CombatState.CreateCard<BlightPrideCurse>(base.Owner);
         await BlightMod.Compat.BetaCompat.AddGeneratedCardToCombatCompat(copy, PileType.Draw, addedByPlayer: true, CardPilePosition.Top);

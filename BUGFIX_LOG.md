@@ -1,5 +1,26 @@
 # Bugfix Log
 
+## 2026-05-12 - Tezcataras's Ember Enchantment Not Working on 0-Cost Cards
+
+### Symptom
+- Tezcataras's Ember enchantment did not apply its effect to cards that already cost 0 (e.g., Clash).
+- The card would fail to become free and gain Eternal keyword.
+
+### Root Cause
+- File: `Scripts/Enchantments/CustomEnchantments/BlightTezcatarasEmberEnchantment.cs`
+- The `OnEnchant()` method used relative cost modification: `UpgradeBy(-Card.EnergyCost.GetWithModifiers(...))`
+- When the card already costs 0, this becomes `UpgradeBy(-0)`, which does nothing.
+
+### Fix
+- Changed the cost modification from relative (`UpgradeBy`) to absolute (`SetThisCombat(0)`)
+- This ensures the cost is always set to 0 regardless of the current value.
+
+### Validation
+- Code compiles without errors.
+- The fix is consistent with other cost-setting patterns in the codebase (e.g., `BlightSlitherEnchantment.cs`).
+
+---
+
 ## 2026-04-02 - Multiplayer Swift Enchantment State Divergence
 
 ### Symptom

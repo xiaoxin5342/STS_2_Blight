@@ -2,7 +2,7 @@ using BlightMod.Modifiers;
 using HarmonyLib;
 using System.Reflection;
 using MegaCrit.Sts2.Core.Models;
-#if STS2_BETA104
+#if STS2_BETA105
 using MegaCrit.Sts2.Core.Models.Powers;
 #endif
 using MegaCrit.Sts2.Core.Models.Singleton;
@@ -48,7 +48,7 @@ internal static class BlightEnemyStartBuffPoolScalePatch
 /// beta104 moved multiplayer power scaling into PowerCmd.Apply -> PowerModel.GetScaledAmountForMultiplayer.
 /// During our custom enemy-start buff application, return raw amount so scaling is applied exactly once by our modifier.
 /// </summary>
-#if STS2_BETA104
+#if STS2_BETA105
 [HarmonyPatch(typeof(PowerModel), nameof(PowerModel.GetScaledAmountForMultiplayer))]
 internal static class BlightEnemyStartBuffPoolPowerScalePatch
 {

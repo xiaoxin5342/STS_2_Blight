@@ -1,4 +1,5 @@
-﻿using BlightMod.AI;
+﻿#if !STS2_BETA105
+using BlightMod.AI;
 using BlightMod.AI.Buffs;
 using BlightMod.Core;
 using HarmonyLib;
@@ -43,4 +44,5 @@ public static class DoormakerMeteorPatch
         _ = BlightMod.Compat.BetaCompat.ApplyPower<MeteorPower>(doormaker.Creature, 1m, doormaker.Creature, null);
     }
 }
+#endif
 

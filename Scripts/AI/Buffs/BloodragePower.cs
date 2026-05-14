@@ -17,7 +17,7 @@ public sealed class BloodragePower : PowerModel
 
     public override PowerStackType StackType => PowerStackType.Single;
 
-    #if STS2_BETA104
+    #if STS2_BETA105
     public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     #else
     public override Task AfterAttack(AttackCommand command)
@@ -34,9 +34,16 @@ public sealed class BloodragePower : PowerModel
             return;
         }
 
+#if STS2_BETA105
+        decimal healAmount = command.Results
+            .SelectMany(r => r)
+            .Where(result => result.UnblockedDamage > 0)
+            .Sum(result => result.UnblockedDamage * HealRatio);
+#else
         decimal healAmount = command.Results
             .Where(result => result.UnblockedDamage > 0)
             .Sum(result => result.UnblockedDamage * HealRatio);
+#endif
 
         if (healAmount <= 0)
         {
